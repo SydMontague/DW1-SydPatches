@@ -38,7 +38,9 @@ extern "C"
         customRng1 = customRng1 * CUSTOM_RNG_FACTOR + CUSTOM_RNG_VALUE;
         customRng2 = customRng2 * CUSTOM_RNG_FACTOR + CUSTOM_RNG_VALUE;
 
-        return min + ((customRng1 >> 0x10 | customRng2 << 0x10) % (max - min)) + 1U;
+        const auto combined = (customRng1 >> 16) | (customRng2 << 16);
+        const auto range    = static_cast<uint32_t>(max) - min + 1;
+        return min + (combined % range);
     }
 
     void mapToWorldPosition(Vector* result, int16_t posX, int16_t posY, int32_t* hasValuePtr)

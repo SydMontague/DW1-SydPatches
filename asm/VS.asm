@@ -121,6 +121,13 @@
   .fill 0x80069c18-.
 .endarea
 
+.org 0x8006a7f0
+.area 0x8006ab40-.
+  .importobj "compiled/VSEFEProjectedSprite.lib"
+  .notice "VS EFE projected sprites space left: " + (0x8006ab40-.) + " bytes"
+  .fill 0x8006ab40-.
+.endarea
+
 .org 0x8006ab40
 .area 0x8006abb8-.
   .notice "VS EFE retired getTargetDigimonSize space left: " + (0x8006abb8-.) + " bytes"
@@ -304,6 +311,12 @@
   .fill 0x8006bb2c-.
 .endarea
 
+.org 0x8006bb2c
+.area 0x8006bc08-.
+  .notice "VS retired EFE centered sprite space left: " + (0x8006bc08-.) + " bytes"
+  .fill 0x8006bc08-.
+.endarea
+
 .org 0x8006bc08
 .area 0x8006bcc8-.
   .importobj "compiled/VSEFEVectorGeometry.lib"
@@ -338,6 +351,12 @@
   li.u a2, VS__tickVSInput
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
+
+; EFE sprite drawing subopcodes
+.org 0x80070b78
+  .word VS_renderCenteredSprite
+.org 0x80070c08
+  .word VS_renderProjectedSprite
 
 ; EFE model color subopcode
 .org 0x80070bc0
