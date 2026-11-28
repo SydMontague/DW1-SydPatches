@@ -121,6 +121,13 @@
   .fill 0x80073b48-.
 .endarea
 
+.org 0x80074720
+.area 0x80074a70-.
+  .importobj "compiled/STDEFEProjectedSprite.lib"
+  .notice "STD EFE projected sprites space left: " + (0x80074a70-.) + " bytes"
+  .fill 0x80074a70-.
+.endarea
+
 .org 0x80074a70
 .area 0x80074ae8-.
   .notice "STD EFE retired getTargetDigimonSize space left: " + (0x80074ae8-.) + " bytes"
@@ -304,12 +311,24 @@
   .fill 0x80075a5c-.
 .endarea
 
+.org 0x80075a5c
+.area 0x80075b38-.
+  .notice "STD retired EFE centered sprite space left: " + (0x80075b38-.) + " bytes"
+  .fill 0x80075b38-.
+.endarea
+
 .org 0x80075b38
 .area 0x80075bf8-.
   .importobj "compiled/STDEFEVectorGeometry.lib"
   .notice "STD EFE VectorGeometry space left: " + (0x80075bf8-.) + " bytes"
   .fill 0x80075bf8-.
 .endarea
+
+; EFE sprite drawing subopcodes
+.org 0x8007ab4c
+  .word STD_renderCenteredSprite
+.org 0x8007abdc
+  .word STD_renderProjectedSprite
 
 ; EFE model color subopcode
 .org 0x8007ab94

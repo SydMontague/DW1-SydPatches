@@ -121,6 +121,13 @@
   .fill 0x8006b53c-.
 .endarea
 
+.org 0x8006c114
+.area 0x8006c464-.
+  .importobj "compiled/BTLEFEProjectedSprite.lib"
+  .notice "BTL EFE projected sprites space left: " + (0x8006c464-.) + " bytes"
+  .fill 0x8006c464-.
+.endarea
+
 .org 0x8006c464
 .area 0x8006c4dc-.
   .notice "BTL EFE retired getTargetDigimonSize space left: " + (0x8006c4dc-.) + " bytes"
@@ -304,12 +311,24 @@
   .fill 0x8006d480-.
 .endarea
 
+.org 0x8006d480
+.area 0x8006d55c-.
+  .notice "BTL retired EFE centered sprite space left: " + (0x8006d55c-.) + " bytes"
+  .fill 0x8006d55c-.
+.endarea
+
 .org 0x8006d55c
 .area 0x8006d61c-.
   .importobj "compiled/BTLEFEVectorGeometry.lib"
   .notice "BTL EFE VectorGeometry space left: " + (0x8006d61c-.) + " bytes"
   .fill 0x8006d61c-.
 .endarea
+
+; EFE sprite drawing subopcodes
+.org 0x80073330
+  .word BTL_renderCenteredSprite
+.org 0x800733c0
+  .word BTL_renderProjectedSprite
 
 ; EFE model color subopcode
 .org 0x80073378
