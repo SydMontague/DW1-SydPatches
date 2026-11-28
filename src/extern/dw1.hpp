@@ -1821,7 +1821,7 @@ extern "C"
     extern PoopPile WORLD_POOP[100];
     extern uint8_t CURRENT_POOP_ID;
     extern uint8_t PARTNER_AREA_RESPONSE;
-    extern TamerItem TAMER_ITEM;
+    extern TamerItem THROWN_ITEM;
     extern uint8_t PARTNER_STATE;
     extern uint8_t PARTNER_SUB_STATE;
     extern uint32_t IS_NATURAL_DEATH;

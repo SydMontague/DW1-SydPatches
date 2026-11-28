@@ -23,6 +23,7 @@
 #include "InventoryUI.hpp"
 #include "ItemEffects.hpp"
 #include "ItemFunctions.hpp"
+#include "ItemSprite.hpp"
 #include "Map.hpp"
 #include "Math.hpp"
 #include "Model.hpp"
@@ -98,6 +99,7 @@ namespace
     GsDOBJ2 poopObject;
     GsCOORDINATE2 poopPosition;
 
+    ItemType feedingItem          = ItemType::NONE;
     uint8_t conditionBubbleType   = -1;
     uint8_t conditionBubbleId     = -1;
     uint16_t conditionBubbleTimer = 0;
@@ -1085,17 +1087,18 @@ namespace
     {
         if (instanceId != 0) return;
 
-        auto& pos                   = TAMER_ENTITY.posData[9].posMatrix.work.t;
-        TAMER_ITEM.spriteLocation.x = pos[0];
-        TAMER_ITEM.spriteLocation.y = pos[1];
-        TAMER_ITEM.spriteLocation.z = pos[2];
-        renderOverworldItem(&TAMER_ITEM);
+        const SVector pos = {
+            .x = static_cast<int16_t>(TAMER_ENTITY.posData[9].posMatrix.work.t[0]),
+            .y = static_cast<int16_t>(TAMER_ENTITY.posData[9].posMatrix.work.t[1]),
+            .z = static_cast<int16_t>(TAMER_ENTITY.posData[9].posMatrix.work.t[2]),
+        };
+        renderItemSprite(feedingItem, pos);
     }
 
     bool willRefuseItem()
     {
         auto type     = PARTNER_ENTITY.type;
-        auto itemType = TAMER_ITEM.type;
+        auto itemType = feedingItem;
 
         // key items
         if (itemType >= ItemType::BLUE_FLUTE && itemType <= ItemType::GEAR) return true;
@@ -1245,13 +1248,13 @@ namespace
                 Tamer_setState(0);
                 setCameraFollowPlayer();
 
-                auto func = ITEM_FUNCTIONS[static_cast<uint32_t>(TAMER_ITEM.type)];
-                if (func) func(TAMER_ITEM.type);
+                auto func = ITEM_FUNCTIONS[static_cast<uint32_t>(feedingItem)];
+                if (func) func(feedingItem);
 
                 // vanilla uses the inventory pointer to get the item type, but that's stupid
-                removeItem(TAMER_ITEM.type, 1);
-                handleFoodFeed(TAMER_ITEM.type);
-                TAMER_ITEM.type = ItemType::NONE;
+                removeItem(feedingItem, 1);
+                handleFoodFeed(feedingItem);
+                feedingItem = ItemType::NONE;
                 removeObject(ObjectID::FEEDING_ITEM, 0); // vanilla removes the THROWN_ITEM object here
                 break;
             }
@@ -1271,8 +1274,8 @@ namespace
                 if (TAMER_ENTITY.frameCount > TAMER_ENTITY.animFrame) return;
 
                 Tamer_setState(0);
-                PARTNER_STATE   = 1;
-                TAMER_ITEM.type = ItemType::NONE;
+                PARTNER_STATE = 1;
+                feedingItem   = ItemType::NONE;
                 removeObject(ObjectID::FEEDING_ITEM, 0); // vanilla removes the THROWN_ITEM object here
                 setCameraFollowPlayer();
 
@@ -1849,6 +1852,18 @@ namespace
 
 extern "C"
 {
+    void startFeedingItem(ItemType item)
+    {
+        if (feedingItem != ItemType::NONE) return;
+
+        feedingItem = item;
+        Tamer_setState(6);
+        Partner_setState(5);
+        removeObject(ObjectID::GAME_MENU, 0);
+        IS_IN_MENU = 0;
+        startGameTime();
+    }
+
     void setPartnerIdling()
     {
         startAnimation(&PARTNER_ENTITY, 0);

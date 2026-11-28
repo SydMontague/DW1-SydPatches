@@ -323,7 +323,7 @@
 .definelabel WORLD_POOP, 0x80138504
 .definelabel CURRENT_POOP_ID, 0x80134c58
 .definelabel PARTNER_AREA_RESPONSE, 0x80150c3e
-.definelabel TAMER_ITEM, 0x8013d4d0
+.definelabel THROWN_ITEM, 0x8013d4d0
 .definelabel PARTNER_STATE, 0x80134c5b
 .definelabel PARTNER_SUB_STATE, 0x80134c5c
 .definelabel GAME_STATE, 0x80134f0a
