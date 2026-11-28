@@ -5,6 +5,7 @@
 #include "Inventory.hpp"
 #include "InventoryUI.hpp"
 #include "ItemMenu.hpp"
+#include "ItemSprite.hpp"
 #include "RecycleShop.hpp"
 #include "Script.hpp"
 #include "Sound.hpp"

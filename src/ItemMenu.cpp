@@ -7,6 +7,7 @@
 #include "InventoryUI.hpp"
 #include "ItemDescriptionBox.hpp"
 #include "ItemMenuAmountBox.hpp"
+#include "ItemSprite.hpp"
 #include "MapData.hpp"
 #include "MusicNameList.hpp"
 #include "RecycleShop.hpp"

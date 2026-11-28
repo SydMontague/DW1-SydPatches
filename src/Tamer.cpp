@@ -1125,26 +1125,6 @@ extern "C"
         startAnimation(&TAMER_ENTITY, 0);
     }
 
-    void startFeedingItem(ItemType item)
-    {
-        if (TAMER_ITEM.type != ItemType::NONE) return;
-
-        TAMER_ITEM.type = item;
-        Tamer_setState(6);
-        Partner_setState(5);
-        removeObject(ObjectID::GAME_MENU, 0);
-        IS_IN_MENU = 0;
-        startGameTime();
-    }
-
-    void removeTamerItem()
-    {
-        if (TAMER_ITEM.type == ItemType::NONE) return;
-
-        removeObject(ObjectID::THROWN_ITEM, 0);
-        TAMER_ITEM.type = ItemType::NONE;
-    }
-
     void initializeTamerWaypoints()
     {
         TAMER_START_TILE_X     = getTileX(TAMER_ENTITY.posData->location.x);

@@ -4,6 +4,7 @@
 
 extern "C"
 {
+    void startFeedingItem(ItemType item);
     void initializeStatusObjects();
     void handlePoopWeightLoss(DigimonType type);
     void setFoodTimer(DigimonType type);
