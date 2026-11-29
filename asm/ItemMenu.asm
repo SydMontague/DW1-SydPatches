@@ -123,8 +123,8 @@
 ;  jal getItemMenuFromType
 ;.org 0x800fd254
 ;  jal getItemMenuFromType
-.org 0x80107144
-  jal getItemMenuFromType
+;.org 0x80107144
+;  jal getItemMenuFromType
 .org 0x80107e78
   jal getItemMenuFromType
 .org 0x80108174
@@ -171,8 +171,8 @@
 ;  jal updateItemMenuStrings
 ;.org 0x800fd514
 ;  jal updateItemMenuStrings
-.org 0x801071e4
-  jal updateItemMenuStrings
+;.org 0x801071e4
+;  jal updateItemMenuStrings
 .org 0x80107aa0
   jal updateItemMenuStrings
 .org 0x80107c30
@@ -188,8 +188,8 @@
 
 ;.org 0x800fcb10
 ;  jal initItemMenuBox
-.org 0x801071d4
-  jal initItemMenuBox
+;.org 0x801071d4
+;  jal initItemMenuBox
 .org 0x801076e8
   jal initItemMenuBox
 .org 0x80107764
@@ -367,6 +367,35 @@
   jal fillRecycleShopItemList
 .org 0x8010b844
   jal fillRecycleShopItemList
+
+.org 0x8010bab4
+  jal createCardMenu
+.org 0x8010bbb8
+  jal createCardMenu
+.org 0x8010bd54
+  jal createCardMenu
+
+.org 0x8010ba4c
+  jal hasAnyCardToBuy
+
+.org 0x8010b93c
+  jal showCardTextbox
+.org 0x8010b970
+  jal showCardTextbox
+.org 0x8010b9a4
+  jal showCardTextbox
+
+.org 0x8010b928
+  jal rollCard
+.org 0x8010b95c
+  jal rollCard
+.org 0x8010b990
+  jal rollCard
+
+.org 0x8010bb80
+  jal shopFillSellCardList
+.org 0x8010bd4c
+  jal shopFillSellCardList
 
 .close
 

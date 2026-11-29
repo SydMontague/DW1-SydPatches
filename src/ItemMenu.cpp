@@ -647,6 +647,21 @@ extern "C"
         }
     }
 
+    void createCardMenu()
+    {
+        RECT origin;
+        auto speaker = ITEM_MENU_TYPE == 4 ? 0xFD : readPStat(0xFE);
+        setupBoxOrigin(speaker, &origin);
+        auto menuType = getItemMenuFromType();
+
+        RECT target = ITEM_MENU_POS[ITEM_MENU_TYPE];
+        createTextbox(1, 0xF1, &ITEM_MENU_POS[ITEM_MENU_TYPE], &origin, tickCardMenu, renderCardMenu);
+        registerTextbox(1, 9, 6, 1, VRAMMode::FRONT_FULL);
+        initItemMenuBox(menuType, 1, 9);
+        updateItemMenuStrings(menuType, 9, 1);
+        SHOP_VARIABLE = 0;
+    }
+
     ItemMenuBox* getItemMenuFromType(void)
     {
         switch (ITEM_MENU_TYPE) {

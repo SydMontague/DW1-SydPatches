@@ -16,8 +16,8 @@
 ;  jal showMapHeadTextbox
 ;.org 0x800fe5d4
 ;  jal showMapHeadTextbox
-.org 0x80106fe4
-  jal showMapHeadTextbox
+;.org 0x80106fe4
+;  jal showMapHeadTextbox
 .org 0x801082e4
   jal showMapHeadTextbox
 .org 0x80108628
@@ -101,10 +101,10 @@
 .org 0x8010c434
   jal getScriptSection
 
-.org 0x80106f28
-  jal readPStat
-.org 0x80107130
-  jal readPStat
+;.org 0x80106f28
+;  jal readPStat
+;.org 0x80107130
+;  jal readPStat
 .org 0x80107668
   jal readPStat
 .org 0x801078fc
@@ -150,8 +150,8 @@
 .org 0x801130e4
   jal readPStat
 
-.org 0x80106fd0
-  jal writePStat
+;.org 0x80106fd0
+;  jal writePStat
 .org 0x801078a0
   jal writePStat
 .org 0x801078cc
@@ -198,17 +198,17 @@
 .org 0x8010cb18
   jal unsetTrigger
 
-.org 0x80106f34
-  jal getCardAmount
-.org 0x801070a0
-  jal getCardAmount
-.org 0x80107244
-  jal getCardAmount
+;.org 0x80106f34
+;  jal getCardAmount
+;.org 0x801070a0
+;  jal getCardAmount
+;.org 0x80107244
+;  jal getCardAmount
 .org 0x8010be74
   jal getCardAmount
   
-.org 0x80106fb4
-  jal setCardAmount
+;.org 0x80106fb4
+;  jal setCardAmount
 .org 0x8010be8c
   jal setCardAmount
 
