@@ -30,8 +30,8 @@
 ;  jal registerTextbox
 ;.org 0x80101ee0
 ;  jal registerTextbox
-.org 0x801071c4
-  jal registerTextbox
+;.org 0x801071c4
+;  jal registerTextbox
 .org 0x801076d8
   jal registerTextbox
 .org 0x80107754
@@ -136,8 +136,8 @@
 ;  jal createTextbox
 ;.org 0x80101ec8
 ;  jal createTextbox
-.org 0x801071ac
-  jal createTextbox
+;.org 0x801071ac
+;  jal createTextbox
 .org 0x801076c0
   jal createTextbox
 .org 0x8010773c
@@ -181,8 +181,8 @@
 ;  jal setupBoxOrigin
 ;.org 0x80101e10
 ;  jal setupBoxOrigin
-.org 0x8010713c
-  jal setupBoxOrigin
+;.org 0x8010713c
+;  jal setupBoxOrigin
 .org 0x80107674
   jal setupBoxOrigin
 .org 0x801076fc

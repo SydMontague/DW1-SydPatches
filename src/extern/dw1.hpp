@@ -1773,7 +1773,7 @@ extern "C"
     extern dtl::array<uint8_t*, 10> VHB_HEADER_ADDR;
     extern int32_t ACTIVE_MAP_SOUND_ID;
     extern CombatData* COMBAT_DATA_PTR;
-    extern CardEntry CARD_DATA[66];
+    extern dtl::array<CardEntry, 66> CARD_DATA;
     extern int16_t PLAYTIME_HOURS;
     extern int16_t PLAYTIME_MINUTES;
     extern int16_t MERIT;
@@ -2066,6 +2066,8 @@ extern "C"
     extern dtl::array<SVector, 177> CONDITION_FX_OFFSETS;
     extern uint16_t ACTIVE_MAP_SCRIPT;
 
+    void tickCardMenu(int32_t);
+    void renderCardMenu(int32_t);
     void openSaveMachine();
     void gameClearSave();
     void openMeritShop();
