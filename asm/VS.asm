@@ -11,36 +11,12 @@
 
 ; Keep the vanilla sound clear function before the replacement stop operation.
 .org 0x80063600
-.area 0x80063664-.
-  .importobj "compiled/VSEFESound.lib"
-  .notice "VS EFE stop sounds space left: " + (0x80063664-.) + " bytes"
-  .fill 0x80063664-.
-.endarea
-
-.org 0x80063664
-.area 0x80063fb8-.
-  .importobj "compiled/VSEFELifecycle.lib"
-  .notice "VS EFE lifecycle space left: " + (0x80063fb8-.) + " bytes"
-  .fill 0x80063fb8-.
-.endarea
-
-.org 0x80063fb8
-.area 0x800640c8-.
-  .notice "VS retired EFE UV tick space left: " + (0x800640c8-.) + " bytes"
-  .fill 0x800640c8-.
-.endarea
-
-.org 0x800640c8
-.area 0x80064628-.
-  .importobj "compiled/VSEFEParticles.lib"
-  .notice "VS reclaimed EFE particles space left: " + (0x80064628-.) + " bytes"
-  .fill 0x80064628-.
-.endarea
-
-.org 0x80064628
 .area 0x80064950-.
+  .importobj "compiled/VSEFESound.lib"
+  .importobj "compiled/VSEFELifecycle.lib"
+  .importobj "compiled/VSEFEParticles.lib"
   .importobj "compiled/VSEFEUVAnimation.lib"
-  .notice "VS EFE UV animation space left: " + (0x80064950-.) + " bytes"
+  .notice "VS EFE sound, lifecycle, particles and UV animation space left: " + (0x80064950-.) + " bytes"
   .fill 0x80064950-.
 .endarea
 
@@ -58,170 +34,19 @@
 .endarea
 
 .org 0x80064c6c
-.area 0x800653a8-.
-  .importobj "compiled/VSEFEAttackCollision.lib"
-  .notice "VS EFE attack and collision space left: " + (0x800653a8-.) + " bytes"
-  .fill 0x800653a8-.
-.endarea
-
-; Both palette uploads and the retired screen-space draw between them.
-.org 0x80066b30
-.area 0x80066f70-.
-  .importobj "compiled/VSEFEPalette.lib"
-  .notice "VS EFE palette uploads space left: " + (0x80066f70-.) + " bytes"
-  .fill 0x80066f70-.
-.endarea
-
-; Reuse the vanilla YXZ draw and the adjoining retired camera rotation command.
-.org 0x80066f70
-.area 0x80067170-.
-  .importobj "compiled/VSEFEModelDraw.lib"
-  .notice "VS EFE model drawing space left: " + (0x80067170-.) + " bytes"
-  .fill 0x80067170-.
-.endarea
-
-.org 0x80067170
-.area 0x80067294-.
-  .importobj "compiled/VSEFEEntityQueries.lib"
-  .notice "VS EFE entity queries space left: " + (0x80067294-.) + " bytes"
-  .fill 0x80067294-.
-.endarea
-
-.org 0x80068d64
-.area 0x800690c8-.
-  .importobj "compiled/VSEFEVectorArithmetic.lib"
-  .notice "VS EFE vector arithmetic space left: " + (0x800690c8-.) + " bytes"
-  .fill 0x800690c8-.
-.endarea
-
-.org 0x80069168
-.area 0x800692bc-.
-  .importobj "compiled/VSEFEHitEntity.lib"
-  .notice "VS EFE hit entity queries space left: " + (0x800692bc-.) + " bytes"
-  .fill 0x800692bc-.
-.endarea
-
-.org 0x80069584
-.area 0x80069a48-.
-  .importobj "compiled/VSEFERotation.lib"
-  .notice "VS EFE Rotation space left: " + (0x80069a48-.) + " bytes"
-  .fill 0x80069a48-.
-.endarea
-
-.org 0x80069a48
-.area 0x80069a90-.
-  .notice "VS retired EFE UV timer space left: " + (0x80069a90-.) + " bytes"
-  .fill 0x80069a90-.
-.endarea
-
-.org 0x80069a90
-.area 0x80069c18-.
-  .importobj "compiled/VSEFETargetCollision.lib"
-  .notice "VS EFE target collision space left: " + (0x80069c18-.) + " bytes"
-  .fill 0x80069c18-.
-.endarea
-
-.org 0x8006a7f0
-.area 0x8006ab40-.
-  .importobj "compiled/VSEFEProjectedSprite.lib"
-  .notice "VS EFE projected sprites space left: " + (0x8006ab40-.) + " bytes"
-  .fill 0x8006ab40-.
-.endarea
-
-.org 0x8006ab40
-.area 0x8006abb8-.
-  .notice "VS EFE retired getTargetDigimonSize space left: " + (0x8006abb8-.) + " bytes"
-  .fill 0x8006abb8-.
-.endarea
-
-.org 0x8006b0a4
-.area 0x8006b3e4-.
-  .importobj "compiled/VSEFETargetSelection.lib"
-  .importobj "compiled/VSEFEModelColor.lib"
-  .notice "VS EFE target selection, slot release and model coloring space left: " + (0x8006b3e4-.) + " bytes"
-  .fill 0x8006b3e4-.
-.endarea
-
-.org 0x8006b8b8
-.area 0x8006b9e4-.
-  .notice "VS retired EFE default and target attacks space left: " + (0x8006b9e4-.) + " bytes"
-  .fill 0x8006b9e4-.
-.endarea
-
-.org 0x8006bcc8
-.area 0x8006be5c-.
-  .notice "VS retired EFE world model draw space left: " + (0x8006be5c-.) + " bytes"
-  .fill 0x8006be5c-.
-.endarea
-
-.org 0x8006be5c
-.area 0x8006bea8-.
-  .notice "VS retired EFE subeffect setup space left: " + (0x8006bea8-.) + " bytes"
-  .fill 0x8006bea8-.
-.endarea
-
-.org 0x8006bea8
-.area 0x8006bfa8-.
-  .notice "VS retired EFE UV setup space left: " + (0x8006bfa8-.) + " bytes"
-  .fill 0x8006bfa8-.
-.endarea
-
-.org 0x8006c040
-.area 0x8006c1bc-.
-  .importobj "compiled/VSEFESubEffect.lib"
-  .notice "VS EFE subeffects space left: " + (0x8006c1bc-.) + " bytes"
-  .fill 0x8006c1bc-.
-.endarea
-
-.org 0x8006c1bc
-.area 0x8006cd28-.
-  .importobj "compiled/VSEFEAddressOperand.lib"
-  .importobj "compiled/VSEFEDispatch.lib"
-  .importobj "compiled/VSEFEIndexedOperand.lib"
-  .importobj "compiled/VSEFEControl.lib"
-  .importobj "compiled/VSEFEOperands.lib"
-  .importobj "compiled/VSEFEArithmetic.lib"
-  .notice "VS EFE operands, control and arithmetic space left: " + (0x8006cd28-.) + " bytes"
-  .fill 0x8006cd28-.
-.endarea
-
-.org 0x8006cd28
-.area 0x8006cdf8-.
-  .importobj "compiled/VSEFEInitialize.lib"
-  .notice "VS EFE initialize space left: " + (0x8006cdf8-.) + " bytes"
-  .fill 0x8006cdf8-.
-.endarea
-
-.org 0x8006d218
-.area 0x8006d394-.
-  .importobj "compiled/VSEFERun.lib"
-  .notice "VS EFERun space left: " + (0x8006d394-.) + " bytes"
-  .fill 0x8006d394-.
-.endarea
-
-.org 0x80070e94
-.area 0x80070f34-.
-  .notice "VS retired EFE operator table space left: " + (0x80070f34-.) + " bytes"
-  .fill 0x80070f34-.
-.endarea
-
-.org 0x8006e624
-.area 0x8006e6d4-.
-  .notice "VS retired aura model coloring space left: " + (0x8006e6d4-.) + " bytes"
-  .fill 0x8006e6d4-.
-.endarea
-
-; Angle and transform commands share these reclaimed regions.
-.org 0x800653a8
 .area 0x80065434-.
-  .notice "VS EFE retired faceTargetEntity space left: " + (0x80065434-.) + " bytes"
+  .importobj "compiled/VSEFEAttackCollision.lib"
+  .notice "VS EFE attack collision space left: " + (0x80065434-.) + " bytes"
   .fill 0x80065434-.
 .endarea
 
-.org 0x80067294
+.org 0x80066b30
 .area 0x80067500-.
+  .importobj "compiled/VSEFEPalette.lib"
+  .importobj "compiled/VSEFEModelDraw.lib"
+  .importobj "compiled/VSEFEEntityQueries.lib"
   .importobj "compiled/VSEFEBonePosition.lib"
-  .notice "VS EFE BonePosition space left: " + (0x80067500-.) + " bytes"
+  .notice "VS EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80067500-.) + " bytes"
   .fill 0x80067500-.
 .endarea
 
@@ -239,35 +64,21 @@
 .endarea
 
 .org 0x800688e8
-.area 0x80068d64-.
-  .importobj "compiled/VSEFEMovement.lib"
-  .notice "VS EFE Movement space left: " + (0x80068d64-.) + " bytes"
-  .fill 0x80068d64-.
-.endarea
-
-.org 0x800690c8
-.area 0x80069168-.
-  .notice "VS EFE retired normalizeRotationAngles space left: " + (0x80069168-.) + " bytes"
-  .fill 0x80069168-.
-.endarea
-
-.org 0x800692bc
 .area 0x80069334-.
-  .notice "VS EFE retired getVectorEulerAngles space left: " + (0x80069334-.) + " bytes"
+  .importobj "compiled/VSEFEMovement.lib"
+  .importobj "compiled/VSEFEVectorArithmetic.lib"
+  .importobj "compiled/VSEFEHitEntity.lib"
+  .notice "VS EFE movement, vector arithmetic and hit queries space left: " + (0x80069334-.) + " bytes"
   .fill 0x80069334-.
 .endarea
 
 .org 0x800693b0
-.area 0x80069584-.
-  .importobj "compiled/VSEFEBoneTransform.lib"
-  .notice "VS EFE BoneTransform space left: " + (0x80069584-.) + " bytes"
-  .fill 0x80069584-.
-.endarea
-
-.org 0x80069c18
 .area 0x80069db8-.
+  .importobj "compiled/VSEFEBoneTransform.lib"
+  .importobj "compiled/VSEFERotation.lib"
+  .importobj "compiled/VSEFETargetCollision.lib"
   .importobj "compiled/VSEFEBoneQuery.lib"
-  .notice "VS EFE BoneQuery space left: " + (0x80069db8-.) + " bytes"
+  .notice "VS EFE bone transforms, rotation and target collision space left: " + (0x80069db8-.) + " bytes"
   .fill 0x80069db8-.
 .endarea
 
@@ -278,50 +89,64 @@
 .endarea
 
 .org 0x8006a688
-.area 0x8006a7f0-.
+.area 0x8006b04c-.
   .importobj "compiled/VSEFETrigonometry.lib"
-  .notice "VS EFE Trigonometry space left: " + (0x8006a7f0-.) + " bytes"
-  .fill 0x8006a7f0-.
+  .importobj "compiled/VSEFEProjectedSprite.lib"
+  .importobj "compiled/VSEFEParticleFlash.lib"
+  .importobj "compiled/VSEFEScreenSprite.lib"
+  .notice "VS EFE trigonometry and sprites space left: " + (0x8006b04c-.) + " bytes"
+  .fill 0x8006b04c-.
 .endarea
 
-.org 0x8006ad30
-.area 0x8006ae08-.
-  .notice "VS EFE retired projectPositionToScreen space left: " + (0x8006ae08-.) + " bytes"
-  .fill 0x8006ae08-.
-.endarea
-
-.org 0x8006b3e4
+.org 0x8006b0a4
 .area 0x8006b738-.
+  .importobj "compiled/VSEFETargetSelection.lib"
+  .importobj "compiled/VSEFEModelColor.lib"
   .importobj "compiled/VSEFEEntityTransform.lib"
   .importobj "compiled/VSEFEProjection.lib"
-  .notice "VS EFE EntityTransform and Projection space left: " + (0x8006b738-.) + " bytes"
+  .notice "VS EFE target selection, model color, entity transforms and projection space left: " + (0x8006b738-.) + " bytes"
   .fill 0x8006b738-.
 .endarea
 
 .org 0x8006b75c
-.area 0x8006b8b8-.
+.area 0x8006bfa8-.
   .importobj "compiled/VSEFEParentTransfer.lib"
-  .notice "VS EFE ParentTransfer space left: " + (0x8006b8b8-.) + " bytes"
-  .fill 0x8006b8b8-.
-.endarea
-
-.org 0x8006b9e4
-.area 0x8006bb2c-.
-  .notice "VS EFE retired setTransformToTargetBone space left: " + (0x8006bb2c-.) + " bytes"
-  .fill 0x8006bb2c-.
-.endarea
-
-.org 0x8006bb2c
-.area 0x8006bc08-.
-  .notice "VS retired EFE centered sprite space left: " + (0x8006bc08-.) + " bytes"
-  .fill 0x8006bc08-.
-.endarea
-
-.org 0x8006bc08
-.area 0x8006bcc8-.
   .importobj "compiled/VSEFEVectorGeometry.lib"
-  .notice "VS EFE VectorGeometry space left: " + (0x8006bcc8-.) + " bytes"
-  .fill 0x8006bcc8-.
+  .notice "VS EFE parent transfers and vector geometry space left: " + (0x8006bfa8-.) + " bytes"
+  .fill 0x8006bfa8-.
+.endarea
+
+.org 0x8006c040
+.area 0x8006cdf8-.
+  .importobj "compiled/VSEFESubEffect.lib"
+  .importobj "compiled/VSEFEAddressOperand.lib"
+  .importobj "compiled/VSEFEDispatch.lib"
+  .importobj "compiled/VSEFEIndexedOperand.lib"
+  .importobj "compiled/VSEFEControl.lib"
+  .importobj "compiled/VSEFEOperands.lib"
+  .importobj "compiled/VSEFEArithmetic.lib"
+  .importobj "compiled/VSEFEInitialize.lib"
+  .notice "VS EFE subeffects, interpreter and initialization space left: " + (0x8006cdf8-.) + " bytes"
+  .fill 0x8006cdf8-.
+.endarea
+
+.org 0x8006d218
+.area 0x8006d394-.
+  .importobj "compiled/VSEFERun.lib"
+  .notice "VS EFERun space left: " + (0x8006d394-.) + " bytes"
+  .fill 0x8006d394-.
+.endarea
+
+.org 0x8006e624
+.area 0x8006e6d4-.
+  .notice "VS retired aura model coloring space left: " + (0x8006e6d4-.) + " bytes"
+  .fill 0x8006e6d4-.
+.endarea
+
+.org 0x80070e94
+.area 0x80070f34-.
+  .notice "VS retired EFE operator table space left: " + (0x80070f34-.) + " bytes"
+  .fill 0x80070f34-.
 .endarea
 
 ; VS__combatMain
@@ -355,6 +180,10 @@
 ; EFE sprite drawing subopcodes
 .org 0x80070b78
   .word VS_renderCenteredSprite
+.org 0x80070be8
+  .word VS_renderScreenSprite
+.org 0x80070bf8
+  .word VS_renderParticleFlashSprite
 .org 0x80070c08
   .word VS_renderProjectedSprite
 

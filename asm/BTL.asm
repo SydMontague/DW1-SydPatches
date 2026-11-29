@@ -11,36 +11,12 @@
 
 ; Keep the vanilla sound clear function before the replacement stop operation.
 .org 0x80064e48
-.area 0x80064eac-.
-  .importobj "compiled/BTLEFESound.lib"
-  .notice "BTL EFE stop sounds space left: " + (0x80064eac-.) + " bytes"
-  .fill 0x80064eac-.
-.endarea
-
-.org 0x80064eac
-.area 0x80065800-.
-  .importobj "compiled/BTLEFELifecycle.lib"
-  .notice "BTL EFE lifecycle space left: " + (0x80065800-.) + " bytes"
-  .fill 0x80065800-.
-.endarea
-
-.org 0x80065800
-.area 0x80065910-.
-  .notice "BTL retired EFE UV tick space left: " + (0x80065910-.) + " bytes"
-  .fill 0x80065910-.
-.endarea
-
-.org 0x80065910
-.area 0x80065e70-.
-  .importobj "compiled/BTLEFEParticles.lib"
-  .notice "BTL reclaimed EFE particles space left: " + (0x80065e70-.) + " bytes"
-  .fill 0x80065e70-.
-.endarea
-
-.org 0x80065e70
 .area 0x80066198-.
+  .importobj "compiled/BTLEFESound.lib"
+  .importobj "compiled/BTLEFELifecycle.lib"
+  .importobj "compiled/BTLEFEParticles.lib"
   .importobj "compiled/BTLEFEUVAnimation.lib"
-  .notice "BTL EFE UV animation space left: " + (0x80066198-.) + " bytes"
+  .notice "BTL EFE sound, lifecycle, particles and UV animation space left: " + (0x80066198-.) + " bytes"
   .fill 0x80066198-.
 .endarea
 
@@ -58,170 +34,19 @@
 .endarea
 
 .org 0x800665a4
-.area 0x80066ce0-.
-  .importobj "compiled/BTLEFEAttackCollision.lib"
-  .notice "BTL EFE attack and collision space left: " + (0x80066ce0-.) + " bytes"
-  .fill 0x80066ce0-.
-.endarea
-
-; Both palette uploads and the retired screen-space draw between them.
-.org 0x800684c8
-.area 0x80068908-.
-  .importobj "compiled/BTLEFEPalette.lib"
-  .notice "BTL EFE palette uploads space left: " + (0x80068908-.) + " bytes"
-  .fill 0x80068908-.
-.endarea
-
-; Reuse the vanilla YXZ draw and the adjoining retired camera rotation command.
-.org 0x80068908
-.area 0x80068b08-.
-  .importobj "compiled/BTLEFEModelDraw.lib"
-  .notice "BTL EFE model drawing space left: " + (0x80068b08-.) + " bytes"
-  .fill 0x80068b08-.
-.endarea
-
-.org 0x80068b08
-.area 0x80068c2c-.
-  .importobj "compiled/BTLEFEEntityQueries.lib"
-  .notice "BTL EFE entity queries space left: " + (0x80068c2c-.) + " bytes"
-  .fill 0x80068c2c-.
-.endarea
-
-.org 0x8006a688
-.area 0x8006a9ec-.
-  .importobj "compiled/BTLEFEVectorArithmetic.lib"
-  .notice "BTL EFE vector arithmetic space left: " + (0x8006a9ec-.) + " bytes"
-  .fill 0x8006a9ec-.
-.endarea
-
-.org 0x8006aa8c
-.area 0x8006abe0-.
-  .importobj "compiled/BTLEFEHitEntity.lib"
-  .notice "BTL EFE hit entity queries space left: " + (0x8006abe0-.) + " bytes"
-  .fill 0x8006abe0-.
-.endarea
-
-.org 0x8006aea8
-.area 0x8006b36c-.
-  .importobj "compiled/BTLEFERotation.lib"
-  .notice "BTL EFE Rotation space left: " + (0x8006b36c-.) + " bytes"
-  .fill 0x8006b36c-.
-.endarea
-
-.org 0x8006b36c
-.area 0x8006b3b4-.
-  .notice "BTL retired EFE UV timer space left: " + (0x8006b3b4-.) + " bytes"
-  .fill 0x8006b3b4-.
-.endarea
-
-.org 0x8006b3b4
-.area 0x8006b53c-.
-  .importobj "compiled/BTLEFETargetCollision.lib"
-  .notice "BTL EFE target collision space left: " + (0x8006b53c-.) + " bytes"
-  .fill 0x8006b53c-.
-.endarea
-
-.org 0x8006c114
-.area 0x8006c464-.
-  .importobj "compiled/BTLEFEProjectedSprite.lib"
-  .notice "BTL EFE projected sprites space left: " + (0x8006c464-.) + " bytes"
-  .fill 0x8006c464-.
-.endarea
-
-.org 0x8006c464
-.area 0x8006c4dc-.
-  .notice "BTL EFE retired getTargetDigimonSize space left: " + (0x8006c4dc-.) + " bytes"
-  .fill 0x8006c4dc-.
-.endarea
-
-.org 0x8006c9f8
-.area 0x8006cd38-.
-  .importobj "compiled/BTLEFETargetSelection.lib"
-  .importobj "compiled/BTLEFEModelColor.lib"
-  .notice "BTL EFE target selection, slot release and model coloring space left: " + (0x8006cd38-.) + " bytes"
-  .fill 0x8006cd38-.
-.endarea
-
-.org 0x8006d20c
-.area 0x8006d338-.
-  .notice "BTL retired EFE default and target attacks space left: " + (0x8006d338-.) + " bytes"
-  .fill 0x8006d338-.
-.endarea
-
-.org 0x8006d61c
-.area 0x8006d7b0-.
-  .notice "BTL retired EFE world model draw space left: " + (0x8006d7b0-.) + " bytes"
-  .fill 0x8006d7b0-.
-.endarea
-
-.org 0x8006d7b0
-.area 0x8006d7fc-.
-  .notice "BTL retired EFE subeffect setup space left: " + (0x8006d7fc-.) + " bytes"
-  .fill 0x8006d7fc-.
-.endarea
-
-.org 0x8006d7fc
-.area 0x8006d8fc-.
-  .notice "BTL retired EFE UV setup space left: " + (0x8006d8fc-.) + " bytes"
-  .fill 0x8006d8fc-.
-.endarea
-
-.org 0x8006d994
-.area 0x8006db10-.
-  .importobj "compiled/BTLEFESubEffect.lib"
-  .notice "BTL EFE subeffects space left: " + (0x8006db10-.) + " bytes"
-  .fill 0x8006db10-.
-.endarea
-
-.org 0x8006db10
-.area 0x8006e67c-.
-  .importobj "compiled/BTLEFEAddressOperand.lib"
-  .importobj "compiled/BTLEFEDispatch.lib"
-  .importobj "compiled/BTLEFEIndexedOperand.lib"
-  .importobj "compiled/BTLEFEControl.lib"
-  .importobj "compiled/BTLEFEOperands.lib"
-  .importobj "compiled/BTLEFEArithmetic.lib"
-  .notice "BTL EFE operands, control and arithmetic space left: " + (0x8006e67c-.) + " bytes"
-  .fill 0x8006e67c-.
-.endarea
-
-.org 0x8006e67c
-.area 0x8006e74c-.
-  .importobj "compiled/BTLEFEInitialize.lib"
-  .notice "BTL EFE initialize space left: " + (0x8006e74c-.) + " bytes"
-  .fill 0x8006e74c-.
-.endarea
-
-.org 0x8006eba8
-.area 0x8006ed24-.
-  .importobj "compiled/BTLEFERun.lib"
-  .notice "BTL EFERun space left: " + (0x8006ed24-.) + " bytes"
-  .fill 0x8006ed24-.
-.endarea
-
-.org 0x8007364c
-.area 0x800736ec-.
-  .notice "BTL retired EFE operator table space left: " + (0x800736ec-.) + " bytes"
-  .fill 0x800736ec-.
-.endarea
-
-.org 0x8006ffb4
-.area 0x80070064-.
-  .notice "BTL retired aura model coloring space left: " + (0x80070064-.) + " bytes"
-  .fill 0x80070064-.
-.endarea
-
-; Angle and transform commands share these reclaimed regions.
-.org 0x80066ce0
 .area 0x80066d6c-.
-  .notice "BTL EFE retired faceTargetEntity space left: " + (0x80066d6c-.) + " bytes"
+  .importobj "compiled/BTLEFEAttackCollision.lib"
+  .notice "BTL EFE attack collision space left: " + (0x80066d6c-.) + " bytes"
   .fill 0x80066d6c-.
 .endarea
 
-.org 0x80068c2c
+.org 0x800684c8
 .area 0x80068e98-.
+  .importobj "compiled/BTLEFEPalette.lib"
+  .importobj "compiled/BTLEFEModelDraw.lib"
+  .importobj "compiled/BTLEFEEntityQueries.lib"
   .importobj "compiled/BTLEFEBonePosition.lib"
-  .notice "BTL EFE BonePosition space left: " + (0x80068e98-.) + " bytes"
+  .notice "BTL EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80068e98-.) + " bytes"
   .fill 0x80068e98-.
 .endarea
 
@@ -239,35 +64,21 @@
 .endarea
 
 .org 0x8006a20c
-.area 0x8006a688-.
-  .importobj "compiled/BTLEFEMovement.lib"
-  .notice "BTL EFE Movement space left: " + (0x8006a688-.) + " bytes"
-  .fill 0x8006a688-.
-.endarea
-
-.org 0x8006a9ec
-.area 0x8006aa8c-.
-  .notice "BTL EFE retired normalizeRotationAngles space left: " + (0x8006aa8c-.) + " bytes"
-  .fill 0x8006aa8c-.
-.endarea
-
-.org 0x8006abe0
 .area 0x8006ac58-.
-  .notice "BTL EFE retired getVectorEulerAngles space left: " + (0x8006ac58-.) + " bytes"
+  .importobj "compiled/BTLEFEMovement.lib"
+  .importobj "compiled/BTLEFEVectorArithmetic.lib"
+  .importobj "compiled/BTLEFEHitEntity.lib"
+  .notice "BTL EFE movement, vector arithmetic and hit queries space left: " + (0x8006ac58-.) + " bytes"
   .fill 0x8006ac58-.
 .endarea
 
 .org 0x8006acd4
-.area 0x8006aea8-.
-  .importobj "compiled/BTLEFEBoneTransform.lib"
-  .notice "BTL EFE BoneTransform space left: " + (0x8006aea8-.) + " bytes"
-  .fill 0x8006aea8-.
-.endarea
-
-.org 0x8006b53c
 .area 0x8006b6dc-.
+  .importobj "compiled/BTLEFEBoneTransform.lib"
+  .importobj "compiled/BTLEFERotation.lib"
+  .importobj "compiled/BTLEFETargetCollision.lib"
   .importobj "compiled/BTLEFEBoneQuery.lib"
-  .notice "BTL EFE BoneQuery space left: " + (0x8006b6dc-.) + " bytes"
+  .notice "BTL EFE bone transforms, rotation and target collision space left: " + (0x8006b6dc-.) + " bytes"
   .fill 0x8006b6dc-.
 .endarea
 
@@ -278,55 +89,73 @@
 .endarea
 
 .org 0x8006bfac
-.area 0x8006c114-.
+.area 0x8006c9a0-.
   .importobj "compiled/BTLEFETrigonometry.lib"
-  .notice "BTL EFE Trigonometry space left: " + (0x8006c114-.) + " bytes"
-  .fill 0x8006c114-.
+  .importobj "compiled/BTLEFEProjectedSprite.lib"
+  .importobj "compiled/BTLEFEParticleFlash.lib"
+  .importobj "compiled/BTLEFEScreenSprite.lib"
+  .notice "BTL EFE trigonometry and sprites space left: " + (0x8006c9a0-.) + " bytes"
+  .fill 0x8006c9a0-.
 .endarea
 
-.org 0x8006c654
-.area 0x8006c72c-.
-  .notice "BTL EFE retired projectPositionToScreen space left: " + (0x8006c72c-.) + " bytes"
-  .fill 0x8006c72c-.
-.endarea
-
-.org 0x8006cd38
+.org 0x8006c9f8
 .area 0x8006d08c-.
+  .importobj "compiled/BTLEFETargetSelection.lib"
+  .importobj "compiled/BTLEFEModelColor.lib"
   .importobj "compiled/BTLEFEEntityTransform.lib"
   .importobj "compiled/BTLEFEProjection.lib"
-  .notice "BTL EFE EntityTransform and Projection space left: " + (0x8006d08c-.) + " bytes"
+  .notice "BTL EFE target selection, model color, entity transforms and projection space left: " + (0x8006d08c-.) + " bytes"
   .fill 0x8006d08c-.
 .endarea
 
 .org 0x8006d0b0
-.area 0x8006d20c-.
+.area 0x8006d8fc-.
   .importobj "compiled/BTLEFEParentTransfer.lib"
-  .notice "BTL EFE ParentTransfer space left: " + (0x8006d20c-.) + " bytes"
-  .fill 0x8006d20c-.
-.endarea
-
-.org 0x8006d338
-.area 0x8006d480-.
-  .notice "BTL EFE retired setTransformToTargetBone space left: " + (0x8006d480-.) + " bytes"
-  .fill 0x8006d480-.
-.endarea
-
-.org 0x8006d480
-.area 0x8006d55c-.
-  .notice "BTL retired EFE centered sprite space left: " + (0x8006d55c-.) + " bytes"
-  .fill 0x8006d55c-.
-.endarea
-
-.org 0x8006d55c
-.area 0x8006d61c-.
   .importobj "compiled/BTLEFEVectorGeometry.lib"
-  .notice "BTL EFE VectorGeometry space left: " + (0x8006d61c-.) + " bytes"
-  .fill 0x8006d61c-.
+  .notice "BTL EFE parent transfers and vector geometry space left: " + (0x8006d8fc-.) + " bytes"
+  .fill 0x8006d8fc-.
+.endarea
+
+.org 0x8006d994
+.area 0x8006e74c-.
+  .importobj "compiled/BTLEFESubEffect.lib"
+  .importobj "compiled/BTLEFEAddressOperand.lib"
+  .importobj "compiled/BTLEFEDispatch.lib"
+  .importobj "compiled/BTLEFEIndexedOperand.lib"
+  .importobj "compiled/BTLEFEControl.lib"
+  .importobj "compiled/BTLEFEOperands.lib"
+  .importobj "compiled/BTLEFEArithmetic.lib"
+  .importobj "compiled/BTLEFEInitialize.lib"
+  .notice "BTL EFE subeffects, interpreter and initialization space left: " + (0x8006e74c-.) + " bytes"
+  .fill 0x8006e74c-.
+.endarea
+
+.org 0x8006eba8
+.area 0x8006ed24-.
+  .importobj "compiled/BTLEFERun.lib"
+  .notice "BTL EFERun space left: " + (0x8006ed24-.) + " bytes"
+  .fill 0x8006ed24-.
+.endarea
+
+.org 0x8006ffb4
+.area 0x80070064-.
+  .notice "BTL retired aura model coloring space left: " + (0x80070064-.) + " bytes"
+  .fill 0x80070064-.
+.endarea
+
+.org 0x8007364c
+.area 0x800736ec-.
+  .notice "BTL retired EFE operator table space left: " + (0x800736ec-.) + " bytes"
+  .fill 0x800736ec-.
 .endarea
 
 ; EFE sprite drawing subopcodes
 .org 0x80073330
   .word BTL_renderCenteredSprite
+.org 0x800733a0
+  .word BTL_renderScreenSprite
+.org 0x800733b0
+  .word BTL_renderParticleFlashSprite
 .org 0x800733c0
   .word BTL_renderProjectedSprite
 

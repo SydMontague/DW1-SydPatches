@@ -24,9 +24,6 @@
 .org 0x8005cca8
   jal createParticleFX
 
-.org 0x8006c63c
-  jal renderParticleFlash
-
 .org 0x80069d3c
   jal getRViewCopy
 
@@ -38,8 +35,6 @@
 .org 0x800693e0
   jal getDrawingOffsetCopy
 .org 0x80069d50
-  jal getDrawingOffsetCopy
-.org 0x8006c8b4
   jal getDrawingOffsetCopy
 .org 0x8006e9a8
   jal getDrawingOffsetCopy
@@ -98,9 +93,6 @@
 .org 0x80064d38
   jal createParticleFX
 
-.org 0x80074c48
-  jal renderParticleFlash
-
 .org 0x80077464
   jal translateConditionFXToEntity
 .org 0x80077840
@@ -143,9 +135,6 @@
   jal createParticleFX
 .org 0x8005c88c
   jal createParticleFX
-
-.org 0x8006ad18
-  jal renderParticleFlash
 
 .org 0x8006d534
   jal translateConditionFXToEntity

@@ -11,36 +11,12 @@
 
 ; Keep the vanilla sound clear function before the replacement stop operation.
 .org 0x8006d530
-.area 0x8006d594-.
-  .importobj "compiled/STDEFESound.lib"
-  .notice "STD EFE stop sounds space left: " + (0x8006d594-.) + " bytes"
-  .fill 0x8006d594-.
-.endarea
-
-.org 0x8006d594
-.area 0x8006dee8-.
-  .importobj "compiled/STDEFELifecycle.lib"
-  .notice "STD EFE lifecycle space left: " + (0x8006dee8-.) + " bytes"
-  .fill 0x8006dee8-.
-.endarea
-
-.org 0x8006dee8
-.area 0x8006dff8-.
-  .notice "STD retired EFE UV tick space left: " + (0x8006dff8-.) + " bytes"
-  .fill 0x8006dff8-.
-.endarea
-
-.org 0x8006dff8
-.area 0x8006e558-.
-  .importobj "compiled/STDEFEParticles.lib"
-  .notice "STD reclaimed EFE particles space left: " + (0x8006e558-.) + " bytes"
-  .fill 0x8006e558-.
-.endarea
-
-.org 0x8006e558
 .area 0x8006e880-.
+  .importobj "compiled/STDEFESound.lib"
+  .importobj "compiled/STDEFELifecycle.lib"
+  .importobj "compiled/STDEFEParticles.lib"
   .importobj "compiled/STDEFEUVAnimation.lib"
-  .notice "STD EFE UV animation space left: " + (0x8006e880-.) + " bytes"
+  .notice "STD EFE sound, lifecycle, particles and UV animation space left: " + (0x8006e880-.) + " bytes"
   .fill 0x8006e880-.
 .endarea
 
@@ -58,170 +34,19 @@
 .endarea
 
 .org 0x8006eb9c
-.area 0x8006f2d8-.
-  .importobj "compiled/STDEFEAttackCollision.lib"
-  .notice "STD EFE attack and collision space left: " + (0x8006f2d8-.) + " bytes"
-  .fill 0x8006f2d8-.
-.endarea
-
-; Both palette uploads and the retired screen-space draw between them.
-.org 0x80070a60
-.area 0x80070ea0-.
-  .importobj "compiled/STDEFEPalette.lib"
-  .notice "STD EFE palette uploads space left: " + (0x80070ea0-.) + " bytes"
-  .fill 0x80070ea0-.
-.endarea
-
-; Reuse the vanilla YXZ draw and the adjoining retired camera rotation command.
-.org 0x80070ea0
-.area 0x800710a0-.
-  .importobj "compiled/STDEFEModelDraw.lib"
-  .notice "STD EFE model drawing space left: " + (0x800710a0-.) + " bytes"
-  .fill 0x800710a0-.
-.endarea
-
-.org 0x800710a0
-.area 0x800711c4-.
-  .importobj "compiled/STDEFEEntityQueries.lib"
-  .notice "STD EFE entity queries space left: " + (0x800711c4-.) + " bytes"
-  .fill 0x800711c4-.
-.endarea
-
-.org 0x80072c94
-.area 0x80072ff8-.
-  .importobj "compiled/STDEFEVectorArithmetic.lib"
-  .notice "STD EFE vector arithmetic space left: " + (0x80072ff8-.) + " bytes"
-  .fill 0x80072ff8-.
-.endarea
-
-.org 0x80073098
-.area 0x800731ec-.
-  .importobj "compiled/STDEFEHitEntity.lib"
-  .notice "STD EFE hit entity queries space left: " + (0x800731ec-.) + " bytes"
-  .fill 0x800731ec-.
-.endarea
-
-.org 0x800734b4
-.area 0x80073978-.
-  .importobj "compiled/STDEFERotation.lib"
-  .notice "STD EFE Rotation space left: " + (0x80073978-.) + " bytes"
-  .fill 0x80073978-.
-.endarea
-
-.org 0x80073978
-.area 0x800739c0-.
-  .notice "STD retired EFE UV timer space left: " + (0x800739c0-.) + " bytes"
-  .fill 0x800739c0-.
-.endarea
-
-.org 0x800739c0
-.area 0x80073b48-.
-  .importobj "compiled/STDEFETargetCollision.lib"
-  .notice "STD EFE target collision space left: " + (0x80073b48-.) + " bytes"
-  .fill 0x80073b48-.
-.endarea
-
-.org 0x80074720
-.area 0x80074a70-.
-  .importobj "compiled/STDEFEProjectedSprite.lib"
-  .notice "STD EFE projected sprites space left: " + (0x80074a70-.) + " bytes"
-  .fill 0x80074a70-.
-.endarea
-
-.org 0x80074a70
-.area 0x80074ae8-.
-  .notice "STD EFE retired getTargetDigimonSize space left: " + (0x80074ae8-.) + " bytes"
-  .fill 0x80074ae8-.
-.endarea
-
-.org 0x80074fd4
-.area 0x80075314-.
-  .importobj "compiled/STDEFETargetSelection.lib"
-  .importobj "compiled/STDEFEModelColor.lib"
-  .notice "STD EFE target selection, slot release and model coloring space left: " + (0x80075314-.) + " bytes"
-  .fill 0x80075314-.
-.endarea
-
-.org 0x800757e8
-.area 0x80075914-.
-  .notice "STD retired EFE default and target attacks space left: " + (0x80075914-.) + " bytes"
-  .fill 0x80075914-.
-.endarea
-
-.org 0x80075bf8
-.area 0x80075d8c-.
-  .notice "STD retired EFE world model draw space left: " + (0x80075d8c-.) + " bytes"
-  .fill 0x80075d8c-.
-.endarea
-
-.org 0x80075d8c
-.area 0x80075dd8-.
-  .notice "STD retired EFE subeffect setup space left: " + (0x80075dd8-.) + " bytes"
-  .fill 0x80075dd8-.
-.endarea
-
-.org 0x80075dd8
-.area 0x80075ed8-.
-  .notice "STD retired EFE UV setup space left: " + (0x80075ed8-.) + " bytes"
-  .fill 0x80075ed8-.
-.endarea
-
-.org 0x80075f70
-.area 0x800760ec-.
-  .importobj "compiled/STDEFESubEffect.lib"
-  .notice "STD EFE subeffects space left: " + (0x800760ec-.) + " bytes"
-  .fill 0x800760ec-.
-.endarea
-
-.org 0x800760ec
-.area 0x80076c58-.
-  .importobj "compiled/STDEFEAddressOperand.lib"
-  .importobj "compiled/STDEFEDispatch.lib"
-  .importobj "compiled/STDEFEIndexedOperand.lib"
-  .importobj "compiled/STDEFEControl.lib"
-  .importobj "compiled/STDEFEOperands.lib"
-  .importobj "compiled/STDEFEArithmetic.lib"
-  .notice "STD EFE operands, control and arithmetic space left: " + (0x80076c58-.) + " bytes"
-  .fill 0x80076c58-.
-.endarea
-
-.org 0x80076c58
-.area 0x80076d28-.
-  .importobj "compiled/STDEFEInitialize.lib"
-  .notice "STD EFE initialize space left: " + (0x80076d28-.) + " bytes"
-  .fill 0x80076d28-.
-.endarea
-
-.org 0x80077148
-.area 0x800772c4-.
-  .importobj "compiled/STDEFERun.lib"
-  .notice "STD EFERun space left: " + (0x800772c4-.) + " bytes"
-  .fill 0x800772c4-.
-.endarea
-
-.org 0x8007ae68
-.area 0x8007af08-.
-  .notice "STD retired EFE operator table space left: " + (0x8007af08-.) + " bytes"
-  .fill 0x8007af08-.
-.endarea
-
-.org 0x80078554
-.area 0x80078604-.
-  .notice "STD retired aura model coloring space left: " + (0x80078604-.) + " bytes"
-  .fill 0x80078604-.
-.endarea
-
-; Angle and transform commands share these reclaimed regions.
-.org 0x8006f2d8
 .area 0x8006f364-.
-  .notice "STD EFE retired faceTargetEntity space left: " + (0x8006f364-.) + " bytes"
+  .importobj "compiled/STDEFEAttackCollision.lib"
+  .notice "STD EFE attack collision space left: " + (0x8006f364-.) + " bytes"
   .fill 0x8006f364-.
 .endarea
 
-.org 0x800711c4
+.org 0x80070a60
 .area 0x80071430-.
+  .importobj "compiled/STDEFEPalette.lib"
+  .importobj "compiled/STDEFEModelDraw.lib"
+  .importobj "compiled/STDEFEEntityQueries.lib"
   .importobj "compiled/STDEFEBonePosition.lib"
-  .notice "STD EFE BonePosition space left: " + (0x80071430-.) + " bytes"
+  .notice "STD EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80071430-.) + " bytes"
   .fill 0x80071430-.
 .endarea
 
@@ -239,35 +64,21 @@
 .endarea
 
 .org 0x80072818
-.area 0x80072c94-.
-  .importobj "compiled/STDEFEMovement.lib"
-  .notice "STD EFE Movement space left: " + (0x80072c94-.) + " bytes"
-  .fill 0x80072c94-.
-.endarea
-
-.org 0x80072ff8
-.area 0x80073098-.
-  .notice "STD EFE retired normalizeRotationAngles space left: " + (0x80073098-.) + " bytes"
-  .fill 0x80073098-.
-.endarea
-
-.org 0x800731ec
 .area 0x80073264-.
-  .notice "STD EFE retired getVectorEulerAngles space left: " + (0x80073264-.) + " bytes"
+  .importobj "compiled/STDEFEMovement.lib"
+  .importobj "compiled/STDEFEVectorArithmetic.lib"
+  .importobj "compiled/STDEFEHitEntity.lib"
+  .notice "STD EFE movement, vector arithmetic and hit queries space left: " + (0x80073264-.) + " bytes"
   .fill 0x80073264-.
 .endarea
 
 .org 0x800732e0
-.area 0x800734b4-.
-  .importobj "compiled/STDEFEBoneTransform.lib"
-  .notice "STD EFE BoneTransform space left: " + (0x800734b4-.) + " bytes"
-  .fill 0x800734b4-.
-.endarea
-
-.org 0x80073b48
 .area 0x80073ce8-.
+  .importobj "compiled/STDEFEBoneTransform.lib"
+  .importobj "compiled/STDEFERotation.lib"
+  .importobj "compiled/STDEFETargetCollision.lib"
   .importobj "compiled/STDEFEBoneQuery.lib"
-  .notice "STD EFE BoneQuery space left: " + (0x80073ce8-.) + " bytes"
+  .notice "STD EFE bone transforms, rotation and target collision space left: " + (0x80073ce8-.) + " bytes"
   .fill 0x80073ce8-.
 .endarea
 
@@ -278,55 +89,73 @@
 .endarea
 
 .org 0x800745b8
-.area 0x80074720-.
+.area 0x80074f7c-.
   .importobj "compiled/STDEFETrigonometry.lib"
-  .notice "STD EFE Trigonometry space left: " + (0x80074720-.) + " bytes"
-  .fill 0x80074720-.
+  .importobj "compiled/STDEFEProjectedSprite.lib"
+  .importobj "compiled/STDEFEParticleFlash.lib"
+  .importobj "compiled/STDEFEScreenSprite.lib"
+  .notice "STD EFE trigonometry and sprites space left: " + (0x80074f7c-.) + " bytes"
+  .fill 0x80074f7c-.
 .endarea
 
-.org 0x80074c60
-.area 0x80074d38-.
-  .notice "STD EFE retired projectPositionToScreen space left: " + (0x80074d38-.) + " bytes"
-  .fill 0x80074d38-.
-.endarea
-
-.org 0x80075314
+.org 0x80074fd4
 .area 0x80075668-.
+  .importobj "compiled/STDEFETargetSelection.lib"
+  .importobj "compiled/STDEFEModelColor.lib"
   .importobj "compiled/STDEFEEntityTransform.lib"
   .importobj "compiled/STDEFEProjection.lib"
-  .notice "STD EFE EntityTransform and Projection space left: " + (0x80075668-.) + " bytes"
+  .notice "STD EFE target selection, model color, entity transforms and projection space left: " + (0x80075668-.) + " bytes"
   .fill 0x80075668-.
 .endarea
 
 .org 0x8007568c
-.area 0x800757e8-.
+.area 0x80075ed8-.
   .importobj "compiled/STDEFEParentTransfer.lib"
-  .notice "STD EFE ParentTransfer space left: " + (0x800757e8-.) + " bytes"
-  .fill 0x800757e8-.
-.endarea
-
-.org 0x80075914
-.area 0x80075a5c-.
-  .notice "STD EFE retired setTransformToTargetBone space left: " + (0x80075a5c-.) + " bytes"
-  .fill 0x80075a5c-.
-.endarea
-
-.org 0x80075a5c
-.area 0x80075b38-.
-  .notice "STD retired EFE centered sprite space left: " + (0x80075b38-.) + " bytes"
-  .fill 0x80075b38-.
-.endarea
-
-.org 0x80075b38
-.area 0x80075bf8-.
   .importobj "compiled/STDEFEVectorGeometry.lib"
-  .notice "STD EFE VectorGeometry space left: " + (0x80075bf8-.) + " bytes"
-  .fill 0x80075bf8-.
+  .notice "STD EFE parent transfers and vector geometry space left: " + (0x80075ed8-.) + " bytes"
+  .fill 0x80075ed8-.
+.endarea
+
+.org 0x80075f70
+.area 0x80076d28-.
+  .importobj "compiled/STDEFESubEffect.lib"
+  .importobj "compiled/STDEFEAddressOperand.lib"
+  .importobj "compiled/STDEFEDispatch.lib"
+  .importobj "compiled/STDEFEIndexedOperand.lib"
+  .importobj "compiled/STDEFEControl.lib"
+  .importobj "compiled/STDEFEOperands.lib"
+  .importobj "compiled/STDEFEArithmetic.lib"
+  .importobj "compiled/STDEFEInitialize.lib"
+  .notice "STD EFE subeffects, interpreter and initialization space left: " + (0x80076d28-.) + " bytes"
+  .fill 0x80076d28-.
+.endarea
+
+.org 0x80077148
+.area 0x800772c4-.
+  .importobj "compiled/STDEFERun.lib"
+  .notice "STD EFERun space left: " + (0x800772c4-.) + " bytes"
+  .fill 0x800772c4-.
+.endarea
+
+.org 0x80078554
+.area 0x80078604-.
+  .notice "STD retired aura model coloring space left: " + (0x80078604-.) + " bytes"
+  .fill 0x80078604-.
+.endarea
+
+.org 0x8007ae68
+.area 0x8007af08-.
+  .notice "STD retired EFE operator table space left: " + (0x8007af08-.) + " bytes"
+  .fill 0x8007af08-.
 .endarea
 
 ; EFE sprite drawing subopcodes
 .org 0x8007ab4c
   .word STD_renderCenteredSprite
+.org 0x8007abbc
+  .word STD_renderScreenSprite
+.org 0x8007abcc
+  .word STD_renderParticleFlashSprite
 .org 0x8007abdc
   .word STD_renderProjectedSprite
 
