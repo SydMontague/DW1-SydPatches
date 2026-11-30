@@ -211,6 +211,18 @@ template<class T> constexpr auto clamp(T val, decltype(val) min, decltype(val) m
     return val;
 }
 
+constexpr int32_t interpolateClamped(int32_t lo, int32_t hi, int32_t time, int32_t start, int32_t end)
+{
+    if (hi < lo) {
+        const auto tmp = lo;
+        lo             = hi;
+        hi             = tmp;
+    }
+    if (time <= lo || lo == hi) return start;
+    if (time >= hi) return end;
+    return start + (time - lo) * (end - start) / (hi - lo);
+}
+
 template<class T> constexpr auto ring(T val, decltype(val) min, decltype(val) max) -> decltype(val)
 {
     if (max < min) return val;

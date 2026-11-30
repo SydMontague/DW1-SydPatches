@@ -40,6 +40,13 @@
   .fill 0x80065434-.
 .endarea
 
+.org 0x80065b8c
+.area 0x800664ac-.
+  .importobj "compiled/VSEFERibbon.lib"
+  .notice "VS EFE ribbon space left: " + (0x800664ac-.) + " bytes"
+  .fill 0x800664ac-.
+.endarea
+
 .org 0x80066b30
 .area 0x80067500-.
   .importobj "compiled/VSEFEPalette.lib"
@@ -176,6 +183,14 @@
   li.u a2, VS__tickVSInput
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
+
+; EFE ribbon subopcodes
+.org 0x80070de0
+  .word VS_initializeRibbonPoints
+.org 0x80070de8
+  .word VS_tickRibbonPoints
+.org 0x80070df0
+  .word VS_renderRibbonStrip
 
 ; EFE sprite drawing subopcodes
 .org 0x80070b78
