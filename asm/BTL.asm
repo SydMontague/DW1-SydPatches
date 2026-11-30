@@ -40,6 +40,13 @@
   .fill 0x80066d6c-.
 .endarea
 
+.org 0x80067524
+.area 0x80067e44-.
+  .importobj "compiled/BTLEFERibbon.lib"
+  .notice "BTL EFE ribbon space left: " + (0x80067e44-.) + " bytes"
+  .fill 0x80067e44-.
+.endarea
+
 .org 0x800684c8
 .area 0x80068e98-.
   .importobj "compiled/BTLEFEPalette.lib"
@@ -148,6 +155,14 @@
   .notice "BTL retired EFE operator table space left: " + (0x800736ec-.) + " bytes"
   .fill 0x800736ec-.
 .endarea
+
+; EFE ribbon subopcodes
+.org 0x80073598
+  .word BTL_initializeRibbonPoints
+.org 0x800735a0
+  .word BTL_tickRibbonPoints
+.org 0x800735a8
+  .word BTL_renderRibbonStrip
 
 ; EFE sprite drawing subopcodes
 .org 0x80073330

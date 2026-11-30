@@ -1,5 +1,4 @@
 #include "../Math.hpp"
-#include "../extern/dtl/algorithm.hpp"
 #include "Operands.hpp"
 
 using namespace EFEOperands;
@@ -26,8 +25,6 @@ extern "C"
         auto hi    = pop();
         auto lo    = pop();
         auto* out  = popPointer<int32_t>();
-        if (hi < lo) dtl::swap(lo, hi);
-        time = clamp(time, lo, hi);
-        *out = lo == hi ? start : start + (time - lo) * (end - start) / (hi - lo);
+        *out       = interpolateClamped(lo, hi, time, start, end);
     }
 }

@@ -40,6 +40,13 @@
   .fill 0x8006f364-.
 .endarea
 
+.org 0x8006fabc
+.area 0x800703dc-.
+  .importobj "compiled/STDEFERibbon.lib"
+  .notice "STD EFE ribbon space left: " + (0x800703dc-.) + " bytes"
+  .fill 0x800703dc-.
+.endarea
+
 .org 0x80070a60
 .area 0x80071430-.
   .importobj "compiled/STDEFEPalette.lib"
@@ -148,6 +155,14 @@
   .notice "STD retired EFE operator table space left: " + (0x8007af08-.) + " bytes"
   .fill 0x8007af08-.
 .endarea
+
+; EFE ribbon subopcodes
+.org 0x8007adb4
+  .word STD_initializeRibbonPoints
+.org 0x8007adbc
+  .word STD_tickRibbonPoints
+.org 0x8007adc4
+  .word STD_renderRibbonStrip
 
 ; EFE sprite drawing subopcodes
 .org 0x8007ab4c
