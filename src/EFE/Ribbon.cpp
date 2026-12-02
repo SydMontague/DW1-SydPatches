@@ -2,6 +2,7 @@
 #include "../Matrix.hpp"
 #include "../extern/dtl/array.hpp"
 #include "Loading.hpp"
+#include "Types.hpp"
 
 namespace
 {
@@ -22,13 +23,7 @@ namespace
         SVector bottom;
     };
 
-    struct UV
-    {
-        uint8_t u;
-        uint8_t v;
-    };
-
-    constexpr dtl::array<UV, 4> RIBBON_UVS = {{{104, 0}, {135, 0}, {104, 31}, {135, 31}}};
+    constexpr dtl::array<TextureUV, 4> RIBBON_UVS = {{{104, 0}, {135, 0}, {104, 31}, {135, 31}}};
     constexpr dtl::array<RGB8, 3> RIBBON_COLORS = {{{124, 124, 124}, {0, 124, 124}, {60, 124, 60}}};
 
     RibbonEdge getRibbonEdge(const RibbonPoint& point)
@@ -102,13 +97,15 @@ extern "C"
         setRibbonTransform(instance, scale);
 
         const auto color = getRibbonColor(instance.frame);
-        auto offsetCorner = [&](UV corner) {
+        auto offsetCorner = [&](TextureUV corner) {
             corner.u += texture.pixelOffsetX;
             corner.v += texture.pixelOffsetY;
             return corner;
         };
-        const dtl::array<UV, 4> uv = {{offsetCorner(RIBBON_UVS[0]), offsetCorner(RIBBON_UVS[1]),
-                                       offsetCorner(RIBBON_UVS[2]), offsetCorner(RIBBON_UVS[3])}};
+        const dtl::array<TextureUV, 4> uv = {{offsetCorner(RIBBON_UVS[0]),
+                                              offsetCorner(RIBBON_UVS[1]),
+                                              offsetCorner(RIBBON_UVS[2]),
+                                              offsetCorner(RIBBON_UVS[3])}};
 
         auto previous = getRibbonEdge(points[0]);
         for (int i = 1; i < POINT_COUNT; ++i) {

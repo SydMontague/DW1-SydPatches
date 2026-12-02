@@ -4,6 +4,12 @@
 
 struct Entity;
 
+struct TextureUV
+{
+    uint8_t u;
+    uint8_t v;
+};
+
 // Fixed records shared with the vanilla EFE engine.
 struct EFEInstance
 {

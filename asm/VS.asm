@@ -41,10 +41,11 @@
 .endarea
 
 .org 0x80065b8c
-.area 0x800664ac-.
+.area 0x80066b10-.
   .importobj "compiled/VSEFERibbon.lib"
-  .notice "VS EFE ribbon space left: " + (0x800664ac-.) + " bytes"
-  .fill 0x800664ac-.
+  .importobj "compiled/VSEFERadialWaves.lib"
+  .notice "VS EFE ribbon and radial waves space left: " + (0x80066b10-.) + " bytes"
+  .fill 0x80066b10-.
 .endarea
 
 .org 0x80066b30
@@ -156,6 +157,12 @@
   .fill 0x80070f34-.
 .endarea
 
+.org 0x80070f5c
+.area 0x80070f74-.
+  .notice "VS retired radial wave UVs space left: " + (0x80070f74-.) + " bytes"
+  .fill 0x80070f74-.
+.endarea
+
 ; VS__combatMain
 .org 0x80058238
   jal VS__combatMain
@@ -184,7 +191,9 @@
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
 
-; EFE ribbon subopcodes
+; EFE radial waves and ribbon subopcodes
+.org 0x80070dd8
+  .word VS_renderRadialWaves
 .org 0x80070de0
   .word VS_initializeRibbonPoints
 .org 0x80070de8
