@@ -41,10 +41,11 @@
 .endarea
 
 .org 0x8006fabc
-.area 0x800703dc-.
+.area 0x80070a40-.
   .importobj "compiled/STDEFERibbon.lib"
-  .notice "STD EFE ribbon space left: " + (0x800703dc-.) + " bytes"
-  .fill 0x800703dc-.
+  .importobj "compiled/STDEFERadialWaves.lib"
+  .notice "STD EFE ribbon and radial waves space left: " + (0x80070a40-.) + " bytes"
+  .fill 0x80070a40-.
 .endarea
 
 .org 0x80070a60
@@ -156,7 +157,15 @@
   .fill 0x8007af08-.
 .endarea
 
-; EFE ribbon subopcodes
+.org 0x8007af30
+.area 0x8007af48-.
+  .notice "STD retired radial wave UVs space left: " + (0x8007af48-.) + " bytes"
+  .fill 0x8007af48-.
+.endarea
+
+; EFE radial waves and ribbon subopcodes
+.org 0x8007adac
+  .word STD_renderRadialWaves
 .org 0x8007adb4
   .word STD_initializeRibbonPoints
 .org 0x8007adbc

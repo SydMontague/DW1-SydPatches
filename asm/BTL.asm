@@ -41,10 +41,11 @@
 .endarea
 
 .org 0x80067524
-.area 0x80067e44-.
+.area 0x800684a8-.
   .importobj "compiled/BTLEFERibbon.lib"
-  .notice "BTL EFE ribbon space left: " + (0x80067e44-.) + " bytes"
-  .fill 0x80067e44-.
+  .importobj "compiled/BTLEFERadialWaves.lib"
+  .notice "BTL EFE ribbon and radial waves space left: " + (0x800684a8-.) + " bytes"
+  .fill 0x800684a8-.
 .endarea
 
 .org 0x800684c8
@@ -156,7 +157,15 @@
   .fill 0x800736ec-.
 .endarea
 
-; EFE ribbon subopcodes
+.org 0x80073714
+.area 0x8007372c-.
+  .notice "BTL retired radial wave UVs space left: " + (0x8007372c-.) + " bytes"
+  .fill 0x8007372c-.
+.endarea
+
+; EFE radial waves and ribbon subopcodes
+.org 0x80073590
+  .word BTL_renderRadialWaves
 .org 0x80073598
   .word BTL_initializeRibbonPoints
 .org 0x800735a0
