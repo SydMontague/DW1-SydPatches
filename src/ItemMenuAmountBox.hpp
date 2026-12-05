@@ -2,7 +2,4 @@
 
 #include "extern/libgpu.hpp"
 
-extern "C"
-{
-    void createItemMenuAmountBox(RECT* rect);
-}
+void createItemMenuAmountBox(RECT rect);

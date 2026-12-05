@@ -76,7 +76,7 @@ namespace
                     playSound(0, 3);
                 }
                 else {
-                    auto menu   = getItemMenuFromType();
+                    auto menu   = getItemMenuFromType(ITEM_MENU_TYPE);
                     auto amount = getCardAmount(cardType);
                     setCardAmount(cardType, amount + 1);
                     MONEY -= CARD_PRICES[CARD_DATA[cardType].rarity];
@@ -110,31 +110,28 @@ namespace
     }
 } // namespace
 
-extern "C"
+int32_t createSingleCardConfirmBox(RECT rect)
 {
-    int32_t createSingleCardConfirmBox(RECT* rect)
-    {
-        auto menu      = getItemMenuFromType();
-        auto entry     = (menu->scrollOffset + menu->cursorOffset) * 2;
-        SHOP_ITEM_TYPE = menu->itemList[entry];
-        auto amount    = menu->itemList[entry + 1];
+    auto menu      = getItemMenuFromType(ITEM_MENU_TYPE);
+    auto entry     = (menu->scrollOffset + menu->cursorOffset) * 2;
+    SHOP_ITEM_TYPE = menu->itemList[entry];
+    auto amount    = menu->itemList[entry + 1];
 
-        if (ITEM_MENU_TYPE == 5) amount = amount & 0x80;
+    if (ITEM_MENU_TYPE == 5) amount = amount & 0x80;
 
-        if (SHOP_ITEM_TYPE == 0xFF || amount == 0) {
-            playSound(0, 11);
-            return 0;
-        }
-
-        ITEM_MENU_SUB_TEXTBOX_LINE = (TEXTBOX_DATA[0].activeBufferId ^ 1) * TEXTBOX_DATA[0].lineCount;
-
-        rect->x += UI_BOX_DATA[1].finalPos.x;
-        rect->y += UI_BOX_DATA[1].finalPos.y + menu->cursorOffset * 18;
-        createTextbox(3, 0xC1, &final, rect, tickSingleCardShop, renderSingleCardShop);
-        registerTextbox(3, ITEM_MENU_SUB_TEXTBOX_LINE, 2, 0, VRAMMode::FRONT_FULL);
-        showMapheadTextbox(0, 0xFF, 3, 1240);
-        SHOP_AMOUNT = 0;
-        playSound(0, 3);
-        return 1;
+    if (SHOP_ITEM_TYPE == 0xFF || amount == 0) {
+        playSound(0, 11);
+        return 0;
     }
+
+    ITEM_MENU_SUB_TEXTBOX_LINE = (TEXTBOX_DATA[0].activeBufferId ^ 1) * TEXTBOX_DATA[0].lineCount;
+
+    rect.x += UI_BOX_DATA[1].finalPos.x;
+    rect.y += UI_BOX_DATA[1].finalPos.y + menu->cursorOffset * 18;
+    createTextbox(3, 0xC1, &final, &rect, tickSingleCardShop, renderSingleCardShop);
+    registerTextbox(3, ITEM_MENU_SUB_TEXTBOX_LINE, 2, 0, VRAMMode::FRONT_FULL);
+    showMapheadTextbox(0, 0xFF, 3, 1240);
+    SHOP_AMOUNT = 0;
+    playSound(0, 3);
+    return 1;
 }

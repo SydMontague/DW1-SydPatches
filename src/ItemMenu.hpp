@@ -5,7 +5,7 @@
 extern "C"
 {
     bool isItemMenuBoxBusy(ItemMenuBox* box);
-    ItemMenuBox* getItemMenuFromType(void);
+    ItemMenuBox* getItemMenuFromType(uint8_t type);
     void itemMenuCursorTop(ItemMenuBox* menu, int32_t count, int32_t mode);
     void itemMenuCursorBottom(ItemMenuBox* menu, int32_t count, int32_t mode);
     void itemMenuCursorUp(ItemMenuBox* menu, int32_t mode);
@@ -25,3 +25,4 @@ extern "C"
 }
 
 void renderCardSprite(uint8_t cardId, int16_t posX, int16_t posY, int32_t depth);
+bool handleItemMenuScrollInput(ItemMenuBox* menu, int32_t count, int32_t mode);

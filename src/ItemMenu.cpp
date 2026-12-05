@@ -88,7 +88,7 @@ namespace
 
     bool readSelectedItemMerit()
     {
-        auto menu      = getItemMenuFromType();
+        auto menu      = getItemMenuFromType(ITEM_MENU_TYPE);
         auto item      = menu->scrollOffset + menu->cursorOffset;
         auto& entry    = reinterpret_cast<ItemMenuSellEntry*>(menu->itemList)[item];
         SHOP_ITEM_TYPE = entry.itemType;
@@ -172,7 +172,7 @@ namespace
     }
     void tickItemMenu(int32_t)
     {
-        auto menu = getItemMenuFromType();
+        auto menu = getItemMenuFromType(ITEM_MENU_TYPE);
 
         if (isItemMenuBoxBusy(menu)) return;
         if (UI_BOX_DATA[3].state != 0) return;
@@ -182,13 +182,12 @@ namespace
         if (SCRIPT_STATE_2 != 1) return;
 
         if (isKeyDown(InputButtons::BUTTON_CROSS)) {
-            RECT rect = ITEM_MENU_DESCRIPTION_RECTS[ITEM_MENU_TYPE];
             if (ITEM_MENU_TYPE == 5)
-                createSingleCardConfirmBox(&rect);
+                createSingleCardConfirmBox(ITEM_MENU_DESCRIPTION_RECTS[ITEM_MENU_TYPE]);
             else if (ITEM_MENU_TYPE == 7)
                 readSelectedItemMerit();
             else
-                createItemMenuAmountBox(&rect);
+                createItemMenuAmountBox(ITEM_MENU_DESCRIPTION_RECTS[ITEM_MENU_TYPE]);
         }
         else if (isKeyDown(InputButtons::BUTTON_TRIANGLE)) {
             if (ITEM_MENU_TYPE == 7)
@@ -204,17 +203,8 @@ namespace
                 SCRIPT_STATE_2 = 8;
             playSound(0, 4);
         }
-        else if (isKeyDown(InputButtons::BUTTON_UP)) {
-            if (isKeyPressed(InputButtons::BUTTON_R1))
-                itemMenuCursorTop(menu, 9, 0);
-            else
-                itemMenuCursorUp(menu, 0);
-        }
-        else if (isKeyDown(InputButtons::BUTTON_DOWN)) {
-            if (isKeyPressed(InputButtons::BUTTON_R1))
-                itemMenuCursorBottom(menu, 9, 0);
-            else
-                itemMenuCursorDown(menu, 0);
+        else if (handleItemMenuScrollInput(menu, 9, 0)) {
+            // nothing to do
         }
         else if (isKeyDown(InputButtons::BUTTON_START)) {
             RECT rect = ITEM_MENU_DESCRIPTION_RECTS[ITEM_MENU_TYPE];
@@ -241,7 +231,7 @@ namespace
             if (ITEM_MENU_TYPE != 0) renderItemMenuSprite(1, 3, x + 182, itemPosY);
         }
 
-        auto menu = getItemMenuFromType();
+        auto menu = getItemMenuFromType(ITEM_MENU_TYPE);
         renderItemMenuScrollBar(menu);
         renderSelectionCursor(x + 5, y + menu->cursorOffset * 18 + 17, selectionCursorWidths[ITEM_MENU_TYPE], 18, 5);
         renderItemMenuItemList(menu, x + 26, y + 19, x + 8, y + 18, 0);
@@ -508,6 +498,74 @@ namespace
             menu->stringOffset[i] = stringOffset + i;
     }
 
+    void createMeritCardTradeDialogue()
+    {
+        auto menu      = getItemMenuFromType(ITEM_MENU_TYPE);
+        auto offset    = (menu->scrollOffset + menu->cursorOffset) * 2;
+        SHOP_ITEM_TYPE = menu->itemList[offset];
+        if (SHOP_ITEM_TYPE == 0xFF || menu->itemList[offset + 1] == 0) {
+            playSound(0, 11);
+            return;
+        }
+
+        const auto& card = CARD_DATA[SHOP_ITEM_TYPE];
+        SHOP_VARIABLE    = card.meritValue;
+
+        showMapheadTextbox(card.rarity + 7, readPStat(0xFE), 0, 0x4D4);
+        SCRIPT_STATE_2      = 1;
+        SCRIPT_NEXT_STATE_2 = 7;
+        SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+        playSound(0, 3);
+    }
+
+    void tickCardMenu(int32_t)
+    {
+        auto menu = getItemMenuFromType(ITEM_MENU_TYPE);
+        if (isItemMenuBoxBusy(menu)) return;
+        if (UI_BOX_DATA[3].state != 0) return;
+        if (UI_BOX_DATA[1].state != 1) return;
+        if (!isXPressedAfterDialogue()) return;
+        if (SHOP_VARIABLE != 0) return;
+
+        if (isKeyDown(InputButtons::BUTTON_CROSS)) {
+            if (ITEM_MENU_TYPE == 3)
+                createSingleCardConfirmBox(ITEM_MENU_DESCRIPTION_RECTS[3]);
+            else if (ITEM_MENU_TYPE == 6)
+                createMeritCardTradeDialogue();
+            else
+                createItemMenuAmountBox(ITEM_MENU_DESCRIPTION_RECTS[ITEM_MENU_TYPE]);
+        }
+        else if (isKeyDown(InputButtons::BUTTON_TRIANGLE)) {
+            SCRIPT_STATE_2 = ITEM_MENU_TYPE == 6 ? 10 : 4;
+            playSound(0, 4);
+        }
+        else
+            handleItemMenuScrollInput(menu, 9, 1);
+    }
+
+    void renderCardMenu(int32_t)
+    {
+        constexpr dtl::array<int16_t, 8> selectionCursorWidths{170, 202, 202, 170, 202, 146, 146, 170};
+        auto baseX = UI_BOX_DATA[1].finalPos.x;
+        auto baseY = UI_BOX_DATA[1].finalPos.y;
+
+        renderItemMenuSprite(1, 0, baseX + 8, baseY + 5);
+        if (ITEM_MENU_TYPE == 6)
+            renderItemMenuSprite(1, 3, baseX + 0x80, baseY + 5);
+        else {
+            renderItemMenuSprite(1, 1, baseX + 0x80, baseY + 5);
+            if (ITEM_MENU_TYPE == 4) renderItemMenuSprite(1, 3, baseX + 0xB6, baseY + 5);
+        }
+
+        auto menu = getItemMenuFromType(ITEM_MENU_TYPE);
+        renderItemMenuScrollBar(menu);
+        renderSelectionCursor(baseX + 5,
+                              baseY + menu->cursorOffset * 18 + 17,
+                              selectionCursorWidths[ITEM_MENU_TYPE],
+                              18,
+                              5);
+        renderItemMenuItemList(menu, baseX + 26, baseY + 19, baseX + 8, baseY + 18, 1);
+    }
 } // namespace
 
 extern "C"
@@ -873,7 +931,7 @@ extern "C"
 
         RECT box;
         setupBoxOrigin(speaker, &box);
-        auto* menu = getItemMenuFromType();
+        auto* menu = getItemMenuFromType(ITEM_MENU_TYPE);
         createTextbox(1, 0xF1, &ITEM_MENU_POS[ITEM_MENU_TYPE], &box, tickItemMenu, renderItemMenu);
         registerTextbox(1, 9, 6, true, VRAMMode::FRONT_FULL);
         initItemMenuBox(menu, 1, 9);
@@ -928,7 +986,7 @@ extern "C"
         RECT origin;
         auto speaker = ITEM_MENU_TYPE == 4 ? 0xFD : readPStat(0xFE);
         setupBoxOrigin(speaker, &origin);
-        auto menuType = getItemMenuFromType();
+        auto menuType = getItemMenuFromType(ITEM_MENU_TYPE);
 
         RECT target = ITEM_MENU_POS[ITEM_MENU_TYPE];
         createTextbox(1, 0xF1, &ITEM_MENU_POS[ITEM_MENU_TYPE], &origin, tickCardMenu, renderCardMenu);
@@ -938,9 +996,9 @@ extern "C"
         SHOP_VARIABLE = 0;
     }
 
-    ItemMenuBox* getItemMenuFromType(void)
+    ItemMenuBox* getItemMenuFromType(uint8_t type)
     {
-        switch (ITEM_MENU_TYPE) {
+        switch (type) {
             case 0:
             case 2:
             case 3:
@@ -1297,4 +1355,24 @@ void renderCardSprite(uint8_t cardId, int16_t posX, int16_t posY, int32_t depth)
     setPosDataPolyFT4(prim, posX, posY, 12, 12);
     libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + depth, prim);
     libgs_GsSetWorkBase(prim + 1);
+}
+
+bool handleItemMenuScrollInput(ItemMenuBox* menu, int32_t count, int32_t mode)
+{
+    if (isKeyDown(InputButtons::BUTTON_UP)) {
+        if (isKeyPressed(InputButtons::BUTTON_R1))
+            itemMenuCursorTop(menu, count, mode);
+        else
+            itemMenuCursorUp(menu, mode);
+        return true;
+    }
+    else if (isKeyDown(InputButtons::BUTTON_DOWN)) {
+        if (isKeyPressed(InputButtons::BUTTON_R1))
+            itemMenuCursorBottom(menu, count, mode);
+        else
+            itemMenuCursorDown(menu, mode);
+        return true;
+    }
+
+    return false;
 }
