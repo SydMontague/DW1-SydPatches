@@ -221,12 +221,12 @@
 ;  jal playSound
 ;.org 0x80103db8
 ;  jal playSound
-.org 0x80107fe0
-  jal playSound
-.org 0x80108304
-  jal playSound
-.org 0x80108318
-  jal playSound
+;.org 0x80107fe0
+;  jal playSound
+;.org 0x80108304
+;  jal playSound
+;.org 0x80108318
+;  jal playSound
 .org 0x80108408
   jal playSound
 .org 0x80108430

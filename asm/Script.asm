@@ -18,8 +18,8 @@
 ;  jal showMapHeadTextbox
 ;.org 0x80106fe4
 ;  jal showMapHeadTextbox
-.org 0x801082e4
-  jal showMapHeadTextbox
+;.org 0x801082e4
+;  jal showMapHeadTextbox
 .org 0x80108628
   jal showMapHeadTextbox
 .org 0x80108680
@@ -117,8 +117,8 @@
 ;  jal readPStat
 ;.org 0x80107d5c
 ;  jal readPStat
-.org 0x801082d0
-  jal readPStat
+;.org 0x801082d0
+;  jal readPStat
 .org 0x80109234
   jal readPStat
 .org 0x801092c4
