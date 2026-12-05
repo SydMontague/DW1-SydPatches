@@ -90,10 +90,10 @@ namespace
     {
         auto menu      = getItemMenuFromType();
         auto item      = menu->scrollOffset + menu->cursorOffset;
-        auto entry     = reinterpret_cast<ItemMenuSellEntry*>(menu->itemList[item]);
-        SHOP_ITEM_TYPE = entry->itemType;
+        auto& entry    = reinterpret_cast<ItemMenuSellEntry*>(menu->itemList)[item];
+        SHOP_ITEM_TYPE = entry.itemType;
 
-        if (static_cast<ItemType>(SHOP_ITEM_TYPE) == ItemType::NONE || entry->amount == 0) {
+        if (static_cast<ItemType>(SHOP_ITEM_TYPE) == ItemType::NONE || entry.amount == 0) {
             playSound(0, 11);
             return false;
         }
@@ -107,7 +107,6 @@ namespace
 
     void shopFillBuyItemList()
     {
-        auto size                 = INVENTORY_SIZE;
         bool hasSpace             = false;
         auto itemList             = reinterpret_cast<ItemMenuBuyEntry*>(ITEM_MENU_LEFT->itemList);
         ITEM_MENU_LEFT->itemCount = 0;
@@ -495,10 +494,59 @@ namespace
         terminateString(line, withNewLine);
     }
 
+    void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset)
+    {
+        if (menu->isInitialized) return;
+
+        menu->isInitialized = true;
+        menu->textboxId     = textboxId;
+        menu->scrollOffset  = 0;
+        menu->cursorOffset  = 0;
+        menu->prevScroll    = 0;
+        menu->prevCursor    = 0;
+        for (auto i = 0; i < menu->numSlots; i++)
+            menu->stringOffset[i] = stringOffset + i;
+    }
+
 } // namespace
 
 extern "C"
 {
+    void shopFillMeritItemList()
+    {
+        auto itemList              = reinterpret_cast<ItemMenuBuyEntry*>(ITEM_MENU_RIGHT->itemList);
+        bool hasSpace              = false;
+        ITEM_MENU_RIGHT->itemCount = 0;
+
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
+                hasSpace = true;
+                break;
+            }
+        }
+
+        // TODO use reflections once possible
+        for (auto i = 0; i < 128; i++) {
+            auto itemType    = static_cast<ItemType>(i);
+            const auto& item = getItem(itemType);
+            auto merit       = item->meritValue;
+            if (merit == 0) continue;
+
+            ITEM_MENU_RIGHT->itemCount++;
+            itemList->itemType = static_cast<uint8_t>(itemType);
+            itemList->buyable  = true;
+
+            if (MERIT < merit)
+                itemList->buyable = false;
+            else {
+                auto itemCount = getItemCount(itemType);
+                if (itemCount == 99 || (!hasSpace && itemCount == 0)) itemList->buyable = false;
+            }
+
+            itemList++;
+        }
+    }
+
     void allocateItemMenuBox(ItemMenuBox** data,
                              uint32_t bufferSize,
                              int32_t numSlots,
@@ -533,20 +581,6 @@ extern "C"
     void showShopkeepSelection(int32_t boxId, int32_t speaker, int32_t selectionCount, uint32_t* result)
     {
         showMapheadSelection(boxId, speaker, selectionCount, result, 0xFF);
-    }
-
-    void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset)
-    {
-        if (menu->isInitialized) return;
-
-        menu->isInitialized = true;
-        menu->textboxId     = textboxId;
-        menu->scrollOffset  = 0;
-        menu->cursorOffset  = 0;
-        menu->prevScroll    = 0;
-        menu->prevCursor    = 0;
-        for (auto i = 0; i < menu->numSlots; i++)
-            menu->stringOffset[i] = stringOffset + i;
     }
 
     [[gnu::optimize("Os")]]
@@ -589,6 +623,248 @@ extern "C"
         if (box == nullptr) return true;
 
         return flipTextboxPage(box->textboxId);
+    }
+
+    void itemKeeperFillItemList()
+    {
+        bool hasSpace             = false;
+        auto leftItr              = ITEM_MENU_LEFT->itemList;
+        ITEM_MENU_LEFT->itemCount = 0;
+
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
+                hasSpace = true;
+                break;
+            }
+        }
+
+        // TODO use reflections once possible
+        for (auto i = 0; i < 128; i++) {
+            auto count = GAME_STATE_DATA.bank[i];
+            if (count == 0) continue;
+            ITEM_MENU_LEFT->itemCount++;
+            leftItr[0] = i;
+            leftItr[1] = count;
+
+            auto current = getItemCount(static_cast<ItemType>(i));
+            if (hasSpace || (current != 0 && current != 99)) leftItr[1] |= 0x80;
+
+            leftItr += 2;
+        }
+
+        auto rightItr              = ITEM_MENU_RIGHT->itemList;
+        ITEM_MENU_RIGHT->itemCount = INVENTORY_SIZE;
+
+        // TODO use reflections once possible
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            auto type = INVENTORY_ITEM_TYPES[i];
+
+            if (type == ItemType::NONE) {
+                rightItr[0] = 0xFF;
+                rightItr[1] = 0;
+            }
+            else {
+                rightItr[0] = static_cast<uint8_t>(type);
+                rightItr[1] = INVENTORY_ITEM_AMOUNTS[i];
+                if (GAME_STATE_DATA.bank[static_cast<uint8_t>(type)] != 99) rightItr[1] |= 0x80;
+            }
+
+            rightItr += 2;
+        }
+    }
+
+    void createItemKeeperWindow()
+    {
+        {
+            constexpr RECT final = {
+                .x      = -152,
+                .y      = -98,
+                .width  = 148,
+                .height = 127,
+            };
+            RECT origin;
+            setupBoxOrigin(readPStat(0xFE), &origin);
+
+            createTextbox(1, 0xE1, &final, &origin, tickItemKeeperWindow, renderKeeperBoxLeft);
+            registerTextbox(1, 9, 6, 1, VRAMMode::FRONT_HALF);
+            initItemMenuBox(ITEM_MENU_LEFT, 1, 10);
+            updateKeeperTextbox(0);
+        }
+        {
+            constexpr RECT final = {
+                .x      = 0,
+                .y      = -98,
+                .width  = 148,
+                .height = 127,
+            };
+            RECT origin;
+            setupBoxOrigin(0xFD, &origin);
+            createTextbox(2, 0xE1, &final, &origin, nullptr, renderKeeperBoxRight);
+            registerTextbox(2, 9, 6, 1, VRAMMode::END_HALF);
+            initItemMenuBox(ITEM_MENU_RIGHT, 2, 10);
+            updateKeeperTextbox(1);
+        }
+    }
+
+    void jukeboxFillTitleList()
+    {
+        auto trackCount           = isTriggerSet(50) ? 63 : 62;
+        auto itr                  = ITEM_MENU_LEFT->itemList;
+        ITEM_MENU_LEFT->itemCount = trackCount;
+        writePStat(249, 0xFF);
+        JUKEBOX_SELECTED_TRACK = 0xFF;
+
+        for (auto i = 0; i < trackCount; i++) {
+            itr[0] = i;
+            itr += 2;
+
+            const auto& entry = JUKEBOX_ENTRIES[i];
+            if (entry.font == ACTIVE_BGM_FONT && entry.track == ACTIVE_BGM_TRACK) {
+                writePStat(249, i);
+                JUKEBOX_SELECTED_TRACK = i;
+            }
+        }
+    }
+
+    void createJukeboxMenu()
+    {
+        constexpr RECT final{
+            .x      = -71,
+            .y      = -98,
+            .width  = 222,
+            .height = 129,
+        };
+        RECT origin;
+        auto speaker = readPStat(0xFE);
+        setupBoxOrigin(speaker, &origin);
+        createTextbox(1, 0xF1, &final, &origin, tickJukeboxMenu, renderJukeboxMenu);
+        registerTextbox(1, 9, 6, 1, VRAMMode::FRONT_FULL);
+
+        if (!ITEM_MENU_LEFT->isInitialized) {
+            ITEM_MENU_LEFT->isInitialized = 1;
+            ITEM_MENU_LEFT->textboxId     = 1;
+            auto scroll                   = JUKEBOX_SELECTED_TRACK - ITEM_MENU_LEFT->numSlots;
+            if (scroll < 0) {
+                ITEM_MENU_LEFT->scrollOffset = 0;
+                ITEM_MENU_LEFT->cursorOffset = JUKEBOX_SELECTED_TRACK;
+            }
+            else {
+                ITEM_MENU_LEFT->scrollOffset = scroll + 1;
+                ITEM_MENU_LEFT->cursorOffset = ITEM_MENU_LEFT->numSlots - 1;
+            }
+
+            ITEM_MENU_LEFT->prevScroll = ITEM_MENU_LEFT->scrollOffset;
+            ITEM_MENU_LEFT->prevCursor = ITEM_MENU_LEFT->cursorOffset;
+            for (auto i = 0; i < ITEM_MENU_LEFT->numSlots; i++)
+                ITEM_MENU_LEFT->stringOffset[i] = 9 + i;
+        }
+
+        updateItemMenuStrings(ITEM_MENU_LEFT, 9, 2);
+    }
+
+    void birdraFillTargetList()
+    {
+        auto itr                  = ITEM_MENU_LEFT->itemList;
+        ITEM_MENU_LEFT->itemCount = 0;
+
+        for (auto i = 0; i < BIRDRA_TRANSPORT_TARGETS.size(); i++) {
+            const auto& target = BIRDRA_TRANSPORT_TARGETS[i];
+            if (!isTriggerSet(target.trigger)) continue;
+
+            ITEM_MENU_LEFT->itemCount++;
+            itr[0] = MONEY < target.price ? i : (i | 0x80);
+            itr += 2;
+        }
+    }
+
+    void createBirdraTransportMenu()
+    {
+        constexpr RECT final = {
+            .x      = -71,
+            .y      = -100,
+            .width  = 222,
+            .height = 129,
+        };
+        RECT origin;
+        setupBoxOrigin(readPStat(0xFE), &origin);
+
+        createTextbox(1, 0xF1, &final, &origin, tickBirdraTransportWindow, renderBirdraTransportWindow);
+        registerTextbox(1, 9, 6, 1, VRAMMode::FRONT_FULL);
+        initItemMenuBox(ITEM_MENU_LEFT, 1, 9);
+        updateItemMenuStrings(ITEM_MENU_LEFT, 9, 3);
+        SHOP_VARIABLE = 0;
+    }
+
+    void mojyaTradeFillItemList()
+    {
+        constexpr dtl::array<ItemType, 9> GIVE_ITEMS{
+            ItemType::DIGIMUSHROOM,
+            ItemType::SUPERCARROT,
+            ItemType::HAPPYMUSHROOM,
+            ItemType::GIANT_MEAT,
+            ItemType::BLACK_TROUT,
+            ItemType::SPEED_DISK,
+            ItemType::OMNIPOTENT,
+            ItemType::MEDIUM_RECOVERY,
+            ItemType::DIGIANCHOVY,
+        };
+
+        constexpr dtl::array<ItemType, 9> GET_ITEMS{
+            ItemType::MEDIUM_RECOVERY,
+            ItemType::OMNIPOTENT,
+            ItemType::HAIR_GROWER,
+            ItemType::AUTOPILOT,
+            ItemType::RESTORE,
+            ItemType::MEDICINE,
+            ItemType::SUPER_OFFENSE_DISK,
+            ItemType::SUPER_DEFENSE_DISK,
+            ItemType::SUPER_SPEED_DISK,
+        };
+
+        ITEM_MENU_TYPE             = readPStat(249) * 3;
+        auto leftItr               = ITEM_MENU_LEFT->itemList;
+        auto rightItr              = ITEM_MENU_RIGHT->itemList;
+        ITEM_MENU_LEFT->itemCount  = 3;
+        ITEM_MENU_RIGHT->itemCount = 3;
+
+        for (auto i = 0; i < 3; i++) {
+            auto give = GIVE_ITEMS[ITEM_MENU_TYPE + i];
+
+            leftItr[0] = static_cast<uint8_t>(give);
+            if (getItemCount(give) != 0) leftItr[0] |= 0x80;
+            rightItr[0] = static_cast<uint8_t>(GET_ITEMS[ITEM_MENU_TYPE + i]);
+
+            leftItr += 2;
+            rightItr += 2;
+        }
+    }
+
+    void createMojyaTradeMenu()
+    {
+        constexpr RECT final = {
+            .x      = -88,
+            .y      = -80,
+            .width  = 223,
+            .height = 83,
+        };
+        RECT origin;
+        setupBoxOrigin(readPStat(0xFE), &origin);
+
+        createTextbox(1, 0xE1, &final, &origin, tickMojyaTradeMenu, renderMojyaTradeMenu);
+        registerTextbox(1, 9, 4, 1, VRAMMode::FRONT_FULL);
+        initItemMenuBox(ITEM_MENU_LEFT, 1, 10);
+        updateMojyaTradeStrings();
+    }
+
+    void setMojyaItemTradedTrigger()
+    {
+        setTrigger(ITEM_MENU_TYPE + ITEM_MENU_LEFT->scrollOffset + ITEM_MENU_LEFT->cursorOffset + 5);
+
+        // TODO check if trigger 14 is even used anywhere
+        for (auto i = 0; i < 9; i++)
+            if (!isTriggerSet(i + 5)) return;
+
+        setTrigger(14);
     }
 
     void createItemMenu()
