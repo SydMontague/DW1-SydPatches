@@ -33,8 +33,8 @@
 ;  jal stopBGM
 ;.org 0x80106be0
 ;  jal stopBGM
-.org 0x801078dc
-  jal stopBGM
+;.org 0x801078dc
+;  jal stopBGM
 .org 0x80109254
   jal stopBGM
 

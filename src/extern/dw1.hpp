@@ -1625,7 +1625,7 @@ extern "C"
     {
         dtl::array<uint8_t, 6> dailySingleCards{};
         dtl::array<uint8_t, 78> recycleItems{};
-        dtl::array<ItemType, 128> bank{};
+        dtl::array<uint8_t, 128> bank{};
         dtl::array<uint8_t, 33> cards{};
         dtl::array<uint8_t, 100> triggers{}; // bitset
         dtl::array<uint8_t, 256> pstats{};
@@ -1685,6 +1685,12 @@ extern "C"
         int16_t unk2;
     };
 
+    struct JukeboxEntry
+    {
+        uint8_t font;
+        uint8_t track;
+    };
+
     static_assert(sizeof(BirdraTarget) == 8);
     static_assert(sizeof(GameState) == 0x29C);
     static_assert(sizeof(ItemMenuBuyEntry) == 2);
@@ -1699,6 +1705,8 @@ extern "C"
     extern EvolutionPath EVO_PATHS_DATA[];
     extern EvoRequirements EVO_REQ_DATA[];
 
+    extern dtl::array<JukeboxEntry, 63> JUKEBOX_ENTRIES;
+    extern uint8_t JUKEBOX_SELECTED_TRACK;
     extern dtl::array<BirdraTarget, 6> BIRDRA_TRANSPORT_TARGETS;
     extern uint8_t* ARRAY_SECTION_START;
     extern size_t ARRAY_SECTION_OFFSET;
@@ -2066,6 +2074,17 @@ extern "C"
     extern dtl::array<SVector, 177> CONDITION_FX_OFFSETS;
     extern uint16_t ACTIVE_MAP_SCRIPT;
 
+    void tickMojyaTradeMenu(int32_t);
+    void renderMojyaTradeMenu(int32_t);
+    void updateMojyaTradeStrings();
+    void tickBirdraTransportWindow(int32_t);
+    void renderBirdraTransportWindow(int32_t);
+    void tickJukeboxMenu(int32_t);
+    void renderJukeboxMenu(int32_t);
+    void updateKeeperTextbox(int32_t side);
+    void tickItemKeeperWindow(int32_t);
+    void renderKeeperBoxLeft(int32_t);
+    void renderKeeperBoxRight(int32_t);
     void tickCardMenu(int32_t);
     void renderCardMenu(int32_t);
     void openSaveMachine();

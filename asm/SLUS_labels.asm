@@ -24,8 +24,21 @@
 .definelabel gameClearSave,             0x801139ac
 .definelabel tickCardMenu,              0x80107e6c
 .definelabel renderCardMenu,            0x80108090
+.definelabel updateKeeperTextbox,       0x80108610
+.definelabel tickItemKeeperWindow,      0x80108334
+.definelabel renderKeeperBoxLeft,       0x80108604
+.definelabel renderKeeperBoxRight,      0x801086d4
+.definelabel tickJukeboxMenu,           0x801091dc
+.definelabel renderJukeboxMenu,         0x801093e4
+.definelabel tickBirdraTransportWindow, 0x801094f0
+.definelabel renderBirdraTransportWindow,0x801096e8
+.definelabel tickMojyaTradeMenu,        0x801097f4
+.definelabel renderMojyaTradeMenu,      0x801099e8
+.definelabel updateMojyaTradeStrings,   0x80109bbc
 
 
+.definelabel JUKEBOX_ENTRIES, 0x801303b8
+.definelabel JUKEBOX_SELECTED_TRACK, 0x80134f8f
 .definelabel MAPHEAD_SCRIPT_PTR, 0x80134fac
 .definelabel TEXTBOX_LINES_BUFFER, 0x801be174
 .definelabel MAPHEAD_SCRIPT_BUFFER, 0x801b1d30
