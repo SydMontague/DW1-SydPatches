@@ -40,11 +40,12 @@
   .fill 0x80065434-.
 .endarea
 
-.org 0x80065b8c
+.org 0x8006564c
 .area 0x80066b10-.
+  .importobj "compiled/VSEFERingTube.lib"
   .importobj "compiled/VSEFERibbon.lib"
   .importobj "compiled/VSEFERadialWaves.lib"
-  .notice "VS EFE ribbon and radial waves space left: " + (0x80066b10-.) + " bytes"
+  .notice "VS EFE ring tube, ribbon and radial waves space left: " + (0x80066b10-.) + " bytes"
   .fill 0x80066b10-.
 .endarea
 
@@ -191,7 +192,7 @@
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
 
-; EFE radial waves and ribbon subopcodes
+; EFE radial wave, ribbon and ring tube subopcodes
 .org 0x80070dd8
   .word VS_renderRadialWaves
 .org 0x80070de0
@@ -200,6 +201,8 @@
   .word VS_tickRibbonPoints
 .org 0x80070df0
   .word VS_renderRibbonStrip
+.org 0x80070df8
+  .word VS_renderRingTube
 
 ; EFE sprite drawing subopcodes
 .org 0x80070b78

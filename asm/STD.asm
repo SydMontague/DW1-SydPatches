@@ -40,11 +40,12 @@
   .fill 0x8006f364-.
 .endarea
 
-.org 0x8006fabc
+.org 0x8006f57c
 .area 0x80070a40-.
+  .importobj "compiled/STDEFERingTube.lib"
   .importobj "compiled/STDEFERibbon.lib"
   .importobj "compiled/STDEFERadialWaves.lib"
-  .notice "STD EFE ribbon and radial waves space left: " + (0x80070a40-.) + " bytes"
+  .notice "STD EFE ring tube, ribbon and radial waves space left: " + (0x80070a40-.) + " bytes"
   .fill 0x80070a40-.
 .endarea
 
@@ -163,7 +164,7 @@
   .fill 0x8007af48-.
 .endarea
 
-; EFE radial waves and ribbon subopcodes
+; EFE radial wave, ribbon and ring tube subopcodes
 .org 0x8007adac
   .word STD_renderRadialWaves
 .org 0x8007adb4
@@ -172,6 +173,8 @@
   .word STD_tickRibbonPoints
 .org 0x8007adc4
   .word STD_renderRibbonStrip
+.org 0x8007adcc
+  .word STD_renderRingTube
 
 ; EFE sprite drawing subopcodes
 .org 0x8007ab4c
