@@ -173,10 +173,10 @@
 ;  jal updateItemMenuStrings
 ;.org 0x801071e4
 ;  jal updateItemMenuStrings
-.org 0x80107aa0
-  jal updateItemMenuStrings
-.org 0x80107c30
-  jal updateItemMenuStrings
+;.org 0x80107aa0
+;  jal updateItemMenuStrings
+;.org 0x80107c30
+;  jal updateItemMenuStrings
 .org 0x80108664
   jal updateItemMenuStrings
 .org 0x801086bc
@@ -185,19 +185,6 @@
   jal updateItemMenuStrings
 .org 0x80109c0c
   jal updateItemMenuStrings
-
-;.org 0x800fcb10
-;  jal initItemMenuBox
-;.org 0x801071d4
-;  jal initItemMenuBox
-.org 0x801076e8
-  jal initItemMenuBox
-.org 0x80107764
-  jal initItemMenuBox
-.org 0x80107c20
-  jal initItemMenuBox
-.org 0x80107ddc
-  jal initItemMenuBox
 
 ;.org 0x800fac18
 ;  jal createItemMenuAmountBox
@@ -396,6 +383,48 @@
   jal shopFillSellCardList
 .org 0x8010bd4c
   jal shopFillSellCardList
+
+.org 0x8010bd94
+  jal shopFillMeritItemList
+
+.org 0x801087a0
+  jal itemKeeperFillItemList
+.org 0x80108864
+  jal itemKeeperFillItemList
+.org 0x80108974
+  jal itemKeeperFillItemList
+.org 0x80108a68
+  jal itemKeeperFillItemList
+.org 0x80108b70
+  jal itemKeeperFillItemList
+.org 0x80108c54
+  jal itemKeeperFillItemList
+.org 0x8010c0a8
+  jal itemKeeperFillItemList
+
+.org 0x8010c0b0
+  jal createItemKeeperWindow
+
+.org 0x8010c1b0
+  jal jukeboxFillTitleList
+
+.org 0x8010c214
+  jal createJukeboxMenu
+  
+.org 0x8010c304
+  jal birdraFillTargetList
+
+.org 0x8010c350
+  jal createBirdraTransportMenu
+
+.org 0x8010c540
+  jal mojyaTradeFillItemList
+
+.org 0x8010c5a0
+  jal createMojyaTradeMenu
+
+.org 0x8010c66c
+  jal setMojyaItemTradedTrigger
 
 .close
 

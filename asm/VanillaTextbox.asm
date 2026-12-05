@@ -32,16 +32,16 @@
 ;  jal registerTextbox
 ;.org 0x801071c4
 ;  jal registerTextbox
-.org 0x801076d8
-  jal registerTextbox
-.org 0x80107754
-  jal registerTextbox
-.org 0x8010796c
-  jal registerTextbox
-.org 0x80107c10
-  jal registerTextbox
-.org 0x80107dcc
-  jal registerTextbox
+;.org 0x801076d8
+;  jal registerTextbox
+;.org 0x80107754
+;  jal registerTextbox
+;.org 0x8010796c
+;  jal registerTextbox
+;.org 0x80107c10
+;  jal registerTextbox
+;.org 0x80107dcc
+;  jal registerTextbox
 .org 0x80109d00
   jal registerTextbox
 .org 0x80109ea8
@@ -138,16 +138,16 @@
 ;  jal createTextbox
 ;.org 0x801071ac
 ;  jal createTextbox
-.org 0x801076c0
-  jal createTextbox
-.org 0x8010773c
-  jal createTextbox
-.org 0x80107954
-  jal createTextbox
-.org 0x80107bf8
-  jal createTextbox
-.org 0x80107db4
-  jal createTextbox
+;.org 0x801076c0
+;  jal createTextbox
+;.org 0x8010773c
+;  jal createTextbox
+;.org 0x80107954
+;  jal createTextbox
+;.org 0x80107bf8
+;  jal createTextbox
+;.org 0x80107db4
+;  jal createTextbox
 .org 0x80109ce8
   jal createTextbox
 .org 0x80109e90
@@ -183,16 +183,16 @@
 ;  jal setupBoxOrigin
 ;.org 0x8010713c
 ;  jal setupBoxOrigin
-.org 0x80107674
-  jal setupBoxOrigin
-.org 0x801076fc
-  jal setupBoxOrigin
-.org 0x80107908
-  jal setupBoxOrigin
-.org 0x80107bac
-  jal setupBoxOrigin
-.org 0x80107d68
-  jal setupBoxOrigin
+;.org 0x80107674
+;  jal setupBoxOrigin
+;.org 0x801076fc
+;  jal setupBoxOrigin
+;.org 0x80107908
+;  jal setupBoxOrigin
+;.org 0x80107bac
+;  jal setupBoxOrigin
+;.org 0x80107d68
+;  jal setupBoxOrigin
 
 .org 0x80109ccc
   li v0, tickScriptDialogueBox

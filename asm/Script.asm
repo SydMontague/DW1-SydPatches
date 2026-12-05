@@ -105,18 +105,18 @@
 ;  jal readPStat
 ;.org 0x80107130
 ;  jal readPStat
-.org 0x80107668
-  jal readPStat
-.org 0x801078fc
-  jal readPStat
-.org 0x801079a0
-  jal readPStat
-.org 0x80107ba0
-  jal readPStat
-.org 0x80107c6c
-  jal readPStat
-.org 0x80107d5c
-  jal readPStat
+;.org 0x80107668
+;  jal readPStat
+;.org 0x801078fc
+;  jal readPStat
+;.org 0x801079a0
+;  jal readPStat
+;.org 0x80107ba0
+;  jal readPStat
+;.org 0x80107c6c
+;  jal readPStat
+;.org 0x80107d5c
+;  jal readPStat
 .org 0x801082d0
   jal readPStat
 .org 0x80109234
@@ -152,10 +152,10 @@
 
 ;.org 0x80106fd0
 ;  jal writePStat
-.org 0x801078a0
-  jal writePStat
-.org 0x801078cc
-  jal writePStat
+;.org 0x801078a0
+;  jal writePStat
+;.org 0x801078cc
+;  jal writePStat
 .org 0x801092bc
   jal writePStat
 .org 0x801098b0
@@ -181,17 +181,10 @@
 .org 0x80113400
   jal writePStat
 
-.org 0x80107790
-  jal isTriggerSet
-.org 0x80107af4
-  jal isTriggerSet
-.org 0x80107e34
-  jal isTriggerSet
-
-.org 0x80107e24
-  jal setTrigger
-.org 0x80107e54
-  jal setTrigger
+;.org 0x80107e24
+;  jal setTrigger
+;.org 0x80107e54
+;  jal setTrigger
 .org 0x8010c7e0
   jal setTrigger
 
