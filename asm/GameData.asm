@@ -46,12 +46,12 @@
 .endarea
 
 .org 0x800ec520
-.area 0x80107e6c-.
+.area 0x80108334-.
   .importobj "compiled/CustomUI.lib"
   .importobj "compiled/Cave5.lib"
 
-  .notice "Cave5 Empty space left: " + (0x80107e6c-.) + " bytes"
-  .fill 0x80107e6c-.
+  .notice "Cave5 Empty space left: " + (0x80108334-.) + " bytes"
+  .fill 0x80108334-.
 .endarea
 
 ;;; Initialized memory, in vanilla only for data

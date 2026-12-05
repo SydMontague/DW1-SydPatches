@@ -22,8 +22,6 @@
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c
 .definelabel gameClearSave,             0x801139ac
-.definelabel tickCardMenu,              0x80107e6c
-.definelabel renderCardMenu,            0x80108090
 .definelabel updateKeeperTextbox,       0x80108610
 .definelabel tickItemKeeperWindow,      0x80108334
 .definelabel renderKeeperBoxLeft,       0x80108604

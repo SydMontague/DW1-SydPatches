@@ -2085,8 +2085,6 @@ extern "C"
     void tickItemKeeperWindow(int32_t);
     void renderKeeperBoxLeft(int32_t);
     void renderKeeperBoxRight(int32_t);
-    void tickCardMenu(int32_t);
-    void renderCardMenu(int32_t);
     void openSaveMachine();
     void gameClearSave();
     void openMeritShop();

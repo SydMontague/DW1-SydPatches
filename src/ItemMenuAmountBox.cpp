@@ -203,63 +203,60 @@ namespace
 
 } // namespace
 
-extern "C"
+void createItemMenuAmountBox(RECT* rect)
 {
-    void createItemMenuAmountBox(RECT* rect)
-    {
-        auto menu      = getItemMenuFromType();
-        auto entry     = (menu->scrollOffset + menu->cursorOffset) * 2;
-        SHOP_ITEM_TYPE = menu->itemList[entry];
-        auto amount    = menu->itemList[entry + 1];
+    auto menu      = getItemMenuFromType(ITEM_MENU_TYPE);
+    auto entry     = (menu->scrollOffset + menu->cursorOffset) * 2;
+    SHOP_ITEM_TYPE = menu->itemList[entry];
+    auto amount    = menu->itemList[entry + 1];
 
-        if (SHOP_ITEM_TYPE == 0xFF) {
+    if (SHOP_ITEM_TYPE == 0xFF) {
+        playSound(0, 11);
+        return;
+    }
+
+    if (ITEM_MENU_TYPE >= 3) {
+        SHOP_ITEM_PRICE = CARD_PRICES[CARD_DATA[SHOP_ITEM_TYPE].rarity] / 2;
+        MAX_SHOP_AMOUNT = amount;
+    }
+    else if (ITEM_MENU_TYPE == 1) {
+        if ((amount & 0x80) == 0) {
             playSound(0, 11);
             return;
         }
-
-        if (ITEM_MENU_TYPE >= 3) {
-            SHOP_ITEM_PRICE = CARD_PRICES[CARD_DATA[SHOP_ITEM_TYPE].rarity] / 2;
-            MAX_SHOP_AMOUNT = amount;
+        SHOP_ITEM_PRICE = getItem(static_cast<ItemType>(SHOP_ITEM_TYPE))->value / 2;
+        MAX_SHOP_AMOUNT = amount & 0x7F;
+    }
+    else {
+        if (ITEM_MENU_TYPE == 0) {
+            if (amount == 0) {
+                playSound(0, 11);
+                return;
+            }
+            MAX_SHOP_AMOUNT = 99;
         }
-        else if (ITEM_MENU_TYPE == 1) {
+        else {
             if ((amount & 0x80) == 0) {
                 playSound(0, 11);
                 return;
             }
-            SHOP_ITEM_PRICE = getItem(static_cast<ItemType>(SHOP_ITEM_TYPE))->value / 2;
             MAX_SHOP_AMOUNT = amount & 0x7F;
         }
-        else {
-            if (ITEM_MENU_TYPE == 0) {
-                if (amount == 0) {
-                    playSound(0, 11);
-                    return;
-                }
-                MAX_SHOP_AMOUNT = 99;
-            }
-            else {
-                if ((amount & 0x80) == 0) {
-                    playSound(0, 11);
-                    return;
-                }
-                MAX_SHOP_AMOUNT = amount & 0x7F;
-            }
 
-            SHOP_ITEM_PRICE = getItem(static_cast<ItemType>(SHOP_ITEM_TYPE))->value;
-            auto count      = getItemCount(static_cast<ItemType>(SHOP_ITEM_TYPE));
-            MAX_SHOP_AMOUNT = dtl::min(99U - count, static_cast<uint32_t>(MAX_SHOP_AMOUNT));
-            MAX_SHOP_AMOUNT = dtl::clamp(MONEY / SHOP_ITEM_PRICE, 0, static_cast<int32_t>(MAX_SHOP_AMOUNT));
-        }
-
-        SHOP_AMOUNT = 1;
-        // vanilla sets NAMING_CURRENT_LETTER, but never uses it?
-        ITEM_MENU_SUB_TEXTBOX_LINE = (TEXTBOX_DATA[0].activeBufferId ^ 1) * TEXTBOX_DATA[0].lineCount;
-
-        rect->x += UI_BOX_DATA[1].finalPos.x;
-        rect->y += UI_BOX_DATA[1].finalPos.y + menu->cursorOffset * 18;
-        createTextbox(3, 0xC1, &final, rect, tickItemMenuAmountBox, renderItemMenuAmountBox);
-        registerTextbox(3, ITEM_MENU_SUB_TEXTBOX_LINE, 1, 0, VRAMMode::FRONT_FULL);
-        updateItemMenuAmountBoxString();
-        playSound(0, 3);
+        SHOP_ITEM_PRICE = getItem(static_cast<ItemType>(SHOP_ITEM_TYPE))->value;
+        auto count      = getItemCount(static_cast<ItemType>(SHOP_ITEM_TYPE));
+        MAX_SHOP_AMOUNT = dtl::min(99U - count, static_cast<uint32_t>(MAX_SHOP_AMOUNT));
+        MAX_SHOP_AMOUNT = dtl::clamp(MONEY / SHOP_ITEM_PRICE, 0, static_cast<int32_t>(MAX_SHOP_AMOUNT));
     }
+
+    SHOP_AMOUNT = 1;
+    // vanilla sets NAMING_CURRENT_LETTER, but never uses it?
+    ITEM_MENU_SUB_TEXTBOX_LINE = (TEXTBOX_DATA[0].activeBufferId ^ 1) * TEXTBOX_DATA[0].lineCount;
+
+    rect->x += UI_BOX_DATA[1].finalPos.x;
+    rect->y += UI_BOX_DATA[1].finalPos.y + menu->cursorOffset * 18;
+    createTextbox(3, 0xC1, &final, rect, tickItemMenuAmountBox, renderItemMenuAmountBox);
+    registerTextbox(3, ITEM_MENU_SUB_TEXTBOX_LINE, 1, 0, VRAMMode::FRONT_FULL);
+    updateItemMenuAmountBoxString();
+    playSound(0, 3);
 }
