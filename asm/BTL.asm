@@ -40,11 +40,12 @@
   .fill 0x80066d6c-.
 .endarea
 
-.org 0x80067524
+.org 0x80066f84
 .area 0x800684a8-.
+  .importobj "compiled/BTLEFERingTube.lib"
   .importobj "compiled/BTLEFERibbon.lib"
   .importobj "compiled/BTLEFERadialWaves.lib"
-  .notice "BTL EFE ribbon and radial waves space left: " + (0x800684a8-.) + " bytes"
+  .notice "BTL EFE ring tube, ribbon and radial waves space left: " + (0x800684a8-.) + " bytes"
   .fill 0x800684a8-.
 .endarea
 
@@ -163,7 +164,7 @@
   .fill 0x8007372c-.
 .endarea
 
-; EFE radial waves and ribbon subopcodes
+; EFE radial wave, ribbon and ring tube subopcodes
 .org 0x80073590
   .word BTL_renderRadialWaves
 .org 0x80073598
@@ -172,6 +173,8 @@
   .word BTL_tickRibbonPoints
 .org 0x800735a8
   .word BTL_renderRibbonStrip
+.org 0x800735b0
+  .word BTL_renderRingTube
 
 ; EFE sprite drawing subopcodes
 .org 0x80073330

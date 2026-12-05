@@ -128,8 +128,6 @@
   jal sin
 .org 0x8005e4e8
   jal sin
-.org 0x80067138
-  jal sin
 .org 0x8006ef48
   jal sin
 .org 0x8006f2b4
@@ -137,8 +135,6 @@
 .org 0x80070254
   jal sin
 
-.org 0x800670f8
-  jal cos
 .org 0x8006f2f8
   jal cos
 .org 0x80070120
@@ -186,8 +182,6 @@
 .org 0x800726f8
   jal lerp
 
-.org 0x8006715c
-  jal worldPosToScreenPos
 .org 0x8006e96c
   jal worldPosToScreenPos
 .org 0x8006e998
@@ -349,8 +343,6 @@
   jal sin
 .org 0x8006632c
   jal sin
-.org 0x8006f730
-  jal sin
 .org 0x800774e8
   jal sin
 .org 0x80077854
@@ -358,8 +350,6 @@
 .org 0x800787f4
   jal sin
 
-.org 0x8006f6f0
-  jal cos
 .org 0x80077898
   jal cos
 .org 0x800786c0
@@ -413,8 +403,6 @@
 .org 0x80078760
   jal lerp
 
-.org 0x8006f754
-  jal worldPosToScreenPos
 .org 0x80076f38
   jal worldPosToScreenPos
 .org 0x80076f60
@@ -506,8 +494,6 @@
   jal sin
 .org 0x8005dd10
   jal sin
-.org 0x80065800
-  jal sin
 .org 0x8006d5b8
   jal sin
 .org 0x8006d924
@@ -515,8 +501,6 @@
 .org 0x8006e8c4
   jal sin
 
-.org 0x800657c0
-  jal cos
 .org 0x8006d968
   jal cos
 .org 0x8006e790
@@ -570,8 +554,6 @@
 .org 0x8006e830
   jal lerp
 
-.org 0x80065824
-  jal worldPosToScreenPos
 .org 0x8006d008
   jal worldPosToScreenPos
 .org 0x8006d030
