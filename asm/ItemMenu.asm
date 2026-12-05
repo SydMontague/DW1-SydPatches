@@ -109,28 +109,6 @@
 .org 0x8010c348
   jal createShopBitsBox
 
-;.org 0x800fab3c
-;  jal getItemMenuFromType
-;.org 0x800faef8
-;  jal getItemMenuFromType
-;.org 0x800fafb8
-;  jal getItemMenuFromType
-;.org 0x800fb9b8
-;  jal getItemMenuFromType
-;.org 0x800fca80
-;  jal getItemMenuFromType
-;.org 0x800fcfc8
-;  jal getItemMenuFromType
-;.org 0x800fd254
-;  jal getItemMenuFromType
-;.org 0x80107144
-;  jal getItemMenuFromType
-.org 0x80107e78
-  jal getItemMenuFromType
-.org 0x80108174
-  jal getItemMenuFromType
-.org 0x8010823c
-  jal getItemMenuFromType
 
 ;.org 0x800fc6b4
 ;  jal createItemMenu
@@ -152,8 +130,8 @@
 ;  jal isItemMenuBoxBusy
 ;.org 0x800fdcf4
 ;  jal isItemMenuBoxBusy
-.org 0x80107e84
-  jal isItemMenuBoxBusy
+;.org 0x80107e84
+;  jal isItemMenuBoxBusy
 .org 0x80108344
   jal isItemMenuBoxBusy
 .org 0x80108350
@@ -186,20 +164,10 @@
 .org 0x80109c0c
   jal updateItemMenuStrings
 
-;.org 0x800fac18
-;  jal createItemMenuAmountBox
-.org 0x80107f98
-  jal createItemMenuAmountBox
-
-;.org 0x800fac38
-;  jal createSingleCardConfirmBox
-.org 0x80107f3c
-  jal createSingleCardConfirmBox
-
 ;.org 0x800facf8
 ;  jal itemMenuCursorTop
-.org 0x8010801c
-  jal itemMenuCursorTop
+;.org 0x8010801c
+;  jal itemMenuCursorTop
 .org 0x80109368
   jal itemMenuCursorTop
 .org 0x8010966c
@@ -207,8 +175,8 @@
 
 ;.org 0x800fad08
 ;  jal itemMenuCursorUp
-.org 0x8010802c
-  jal itemMenuCursorUp
+;.org 0x8010802c
+;  jal itemMenuCursorUp
 .org 0x80108540
   jal itemMenuCursorUp
 .org 0x8010937c
@@ -220,8 +188,8 @@
 
 ;.org 0x800fad44
 ;  jal itemMenuCursorBottom
-.org 0x80108068
-  jal itemMenuCursorBottom
+;.org 0x80108068
+;  jal itemMenuCursorBottom
 .org 0x801093b8
   jal itemMenuCursorBottom
 .org 0x801096bc
@@ -229,8 +197,8 @@
 
 ;.org 0x800fad54
 ;  jal itemMenuCursorDown
-.org 0x80108078
-  jal itemMenuCursorDown
+;.org 0x80108078
+;  jal itemMenuCursorDown
 .org 0x80108590
   jal itemMenuCursorDown
 .org 0x801093cc
@@ -255,14 +223,14 @@
 ;  jal renderItemMenuSprite
 ;.org 0x800faef0
 ;  jal renderItemMenuSprite
-.org 0x801080e4
-  jal renderItemMenuSprite
-.org 0x80108114
-  jal renderItemMenuSprite
-.org 0x80108144
-  jal renderItemMenuSprite
-.org 0x8010816c
-  jal renderItemMenuSprite
+;.org 0x801080e4
+;  jal renderItemMenuSprite
+;.org 0x80108114
+;  jal renderItemMenuSprite
+;.org 0x80108144
+;  jal renderItemMenuSprite
+;.org 0x8010816c
+;  jal renderItemMenuSprite
 .org 0x80108fb8
   jal renderItemMenuSprite
 .org 0x80108ff4
@@ -278,8 +246,8 @@
 
 ;.org 0x800faf04
 ;  jal renderItemMenuScrollBar
-.org 0x80108180
-  jal renderItemMenuScrollBar
+;.org 0x80108180
+;  jal renderItemMenuScrollBar
 .org 0x80108ffc
   jal renderItemMenuScrollBar
 .org 0x80109464
@@ -289,8 +257,8 @@
 
 ;.org 0x800faf8c
 ;  jal renderItemMenuItemList
-.org 0x8010820c
-  jal renderItemMenuItemList
+;.org 0x8010820c
+;  jal renderItemMenuItemList
 .org 0x801091a4
   jal renderItemMenuItemList
 .org 0x801094cc
