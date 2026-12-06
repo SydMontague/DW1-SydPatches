@@ -34,10 +34,11 @@
 .endarea
 
 .org 0x8006eb9c
-.area 0x8006f364-.
+.area 0x8006f57c-.
   .importobj "compiled/STDEFEAttackCollision.lib"
-  .notice "STD EFE attack collision space left: " + (0x8006f364-.) + " bytes"
-  .fill 0x8006f364-.
+  .importobj "compiled/STDEFEScreenOverlay.lib"
+  .notice "STD EFE attack collision and screen overlay space left: " + (0x8006f57c-.) + " bytes"
+  .fill 0x8006f57c-.
 .endarea
 
 .org 0x8006f57c
@@ -164,7 +165,7 @@
   .fill 0x8007af48-.
 .endarea
 
-; EFE radial wave, ribbon and ring tube subopcodes
+; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x8007adac
   .word STD_renderRadialWaves
 .org 0x8007adb4
@@ -175,6 +176,8 @@
   .word STD_renderRibbonStrip
 .org 0x8007adcc
   .word STD_renderRingTube
+.org 0x8007add4
+  .word STD_renderScreenOverlay
 
 ; EFE sprite drawing subopcodes
 .org 0x8007ab4c

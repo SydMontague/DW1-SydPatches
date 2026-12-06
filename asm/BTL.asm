@@ -34,10 +34,11 @@
 .endarea
 
 .org 0x800665a4
-.area 0x80066d6c-.
+.area 0x80066f84-.
   .importobj "compiled/BTLEFEAttackCollision.lib"
-  .notice "BTL EFE attack collision space left: " + (0x80066d6c-.) + " bytes"
-  .fill 0x80066d6c-.
+  .importobj "compiled/BTLEFEScreenOverlay.lib"
+  .notice "BTL EFE attack collision and screen overlay space left: " + (0x80066f84-.) + " bytes"
+  .fill 0x80066f84-.
 .endarea
 
 .org 0x80066f84
@@ -164,7 +165,7 @@
   .fill 0x8007372c-.
 .endarea
 
-; EFE radial wave, ribbon and ring tube subopcodes
+; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x80073590
   .word BTL_renderRadialWaves
 .org 0x80073598
@@ -175,6 +176,8 @@
   .word BTL_renderRibbonStrip
 .org 0x800735b0
   .word BTL_renderRingTube
+.org 0x800735b8
+  .word BTL_renderScreenOverlay
 
 ; EFE sprite drawing subopcodes
 .org 0x80073330
