@@ -34,10 +34,11 @@
 .endarea
 
 .org 0x80064c6c
-.area 0x80065434-.
+.area 0x8006564c-.
   .importobj "compiled/VSEFEAttackCollision.lib"
-  .notice "VS EFE attack collision space left: " + (0x80065434-.) + " bytes"
-  .fill 0x80065434-.
+  .importobj "compiled/VSEFEScreenOverlay.lib"
+  .notice "VS EFE attack collision and screen overlay space left: " + (0x8006564c-.) + " bytes"
+  .fill 0x8006564c-.
 .endarea
 
 .org 0x8006564c
@@ -192,7 +193,7 @@
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
 
-; EFE radial wave, ribbon and ring tube subopcodes
+; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x80070dd8
   .word VS_renderRadialWaves
 .org 0x80070de0
@@ -203,6 +204,8 @@
   .word VS_renderRibbonStrip
 .org 0x80070df8
   .word VS_renderRingTube
+.org 0x80070e00
+  .word VS_renderScreenOverlay
 
 ; EFE sprite drawing subopcodes
 .org 0x80070b78
