@@ -28,8 +28,8 @@
 ;  jal registerTextbox
 ;.org 0x80107dcc
 ;  jal registerTextbox
-.org 0x80109d00
-  jal registerTextbox
+;.org 0x80109d00
+;  jal registerTextbox
 .org 0x80109ea8
   jal registerTextbox
 .org 0x80109fc4
@@ -134,8 +134,8 @@
 ;  jal createTextbox
 ;.org 0x80107db4
 ;  jal createTextbox
-.org 0x80109ce8
-  jal createTextbox
+;.org 0x80109ce8
+;  jal createTextbox
 .org 0x80109e90
   jal createTextbox
 .org 0x80109fac
@@ -180,11 +180,48 @@
 ;.org 0x80107d68
 ;  jal setupBoxOrigin
 
-.org 0x80109ccc
-  li v0, tickScriptDialogueBox
+.org 0x8010c7f8
+  jal setupNewGameDialogueBox
+.org 0x8010ca34
+  jal setupNewGameDialogueBox
 
-.org 0x80109cd8
-  li v0, renderScriptDialogueBox
+.org 0x8010c804
+  jal showNewgameDialogue
+.org 0x8010c818
+  jal showNewgameDialogue
+.org 0x8010c840
+  jal showNewgameDialogue
+.org 0x8010c854
+  jal showNewgameDialogue
+.org 0x8010c868
+  jal showNewgameDialogue
+.org 0x8010c8c0
+  jal showNewgameDialogue
+.org 0x8010c8e8
+  jal showNewgameDialogue
+.org 0x8010c8fc
+  jal showNewgameDialogue
+.org 0x8010ca54
+  jal showNewgameDialogue
+.org 0x8010ca64
+  jal showNewgameDialogue
+.org 0x8010ca8c
+  jal showNewgameDialogue
+.org 0x8010cae0
+  jal showNewgameDialogue
+.org 0x8010cb00
+  jal showNewgameDialogue
+
+.org 0x8010c82c
+  jal showNewgameSelection
+.org 0x8010c87c
+  jal showNewgameSelection
+.org 0x8010c8d4
+  jal showNewgameSelection
+.org 0x8010ca78
+  jal showNewgameSelection
+.org 0x8010cacc
+  jal showNewgameSelection
 
 .close
 

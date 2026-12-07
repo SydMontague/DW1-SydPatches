@@ -259,19 +259,6 @@ namespace
         for (auto i = 0; i < box.lineCount; i++)
             renderStringNew(0, posX, posY + i * 13, 252, 12, 704, uvY + i * 12, 6, 1);
     }
-} // namespace
-
-extern "C"
-{
-    void renderConfirmPrompt(int32_t instanceId)
-    {
-        const auto& box  = UI_BOX_DATA[instanceId];
-        const auto posX  = box.finalPos.x + 239;
-        const auto posY  = box.finalPos.y + 43;
-        const auto index = (TEXTBOX_OPEN_TIMER / 4) % 3;
-
-        INDICATOR_FRAMES[index].render(posX, posY, 6 - instanceId, 0x40);
-    }
 
     void tickScriptDialogueBox(int32_t id)
     {
@@ -338,6 +325,28 @@ extern "C"
         }
 
         if (TEXTBOX_SHOULD_RENDER) renderConfirmPrompt(0);
+    }
+
+    ScreenPos getJijimonPosition()
+    {
+        for (const auto* entity : ENTITY_TABLE.table) {
+            if (entity->type == DigimonType::JIJIMON) return getScreenPosition(*entity, 1);
+        }
+
+        return {};
+    }
+} // namespace
+
+extern "C"
+{
+    void renderConfirmPrompt(int32_t instanceId)
+    {
+        const auto& box  = UI_BOX_DATA[instanceId];
+        const auto posX  = box.finalPos.x + 239;
+        const auto posY  = box.finalPos.y + 43;
+        const auto index = (TEXTBOX_OPEN_TIMER / 4) % 3;
+
+        INDICATOR_FRAMES[index].render(posX, posY, 6 - instanceId, 0x40);
     }
 
     bool setupBoxOrigin(int32_t speaker, RECT* result)
@@ -555,6 +564,44 @@ extern "C"
         box.tickFunction   = tickFunction;
         box.renderFunction = renderFunction;
         setFreshDialogue();
+    }
+
+    void setupNewGameDialogueBox()
+    {
+        DRAW_STRING2_IS_FIXED_WIDTH = false;
+        auto pos                    = getJijimonPosition();
+
+        RECT origin{
+            .x      = pos.screenX,
+            .y      = pos.screenY,
+            .width  = 10,
+            .height = 10,
+        };
+        constexpr RECT final{
+            .x      = -130,
+            .y      = -78,
+            .width  = 262,
+            .height = 59,
+        };
+        createTextbox(0, 0x81, &final, &origin, tickScriptDialogueBox, renderScriptDialogueBox);
+        registerTextbox(0, 0, 4, 1, VRAMMode::FRONT_FULL);
+    }
+
+    void showNewGameDialogue(uint32_t line, uint16_t nextState)
+    {
+        showMapheadTextbox(line, 0xFE, 0, 0x4D6);
+        SCRIPT_STATE_2      = 1;
+        SCRIPT_NEXT_STATE_2 = nextState;
+        SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+    }
+
+    void showNewGameSelection(uint32_t line, uint16_t nextState)
+    {
+        uint32_t usePreviousSelection = 0;
+        showMapheadSelection(line, 0xFE, 2, &usePreviousSelection, 0x4D6);
+        SCRIPT_STATE_2      = 1;
+        SCRIPT_NEXT_STATE_2 = nextState;
+        SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
     }
 }
 

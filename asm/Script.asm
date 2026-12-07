@@ -32,8 +32,8 @@
 ;  jal showMapHeadTextbox
 ;.org 0x80109bd0
 ;  jal showMapHeadTextbox
-.org 0x80109d34
-  jal showMapHeadTextbox
+;.org 0x80109d34
+;  jal showMapHeadTextbox
 .org 0x8010ba74
   jal showMapHeadTextbox
 .org 0x8010bac8
@@ -80,8 +80,8 @@
 
 ;.org 0x800fca24
 ;  jal showMapheadSelection
-.org 0x80109d80
-  jal showMapheadSelection
+;.org 0x80109d80
+;  jal showMapheadSelection
 .org 0x8010bd18
   jal showMapheadSelection
 .org 0x8010be08
