@@ -20,10 +20,10 @@
 ;  jal showMapHeadTextbox
 ;.org 0x801082e4
 ;  jal showMapHeadTextbox
-.org 0x80108628
-  jal showMapHeadTextbox
-.org 0x80108680
-  jal showMapHeadTextbox
+;.org 0x80108628
+;  jal showMapHeadTextbox
+;.org 0x80108680
+;  jal showMapHeadTextbox
 .org 0x801092d8
   jal showMapHeadTextbox
 .org 0x801095b8

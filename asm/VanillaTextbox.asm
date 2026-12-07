@@ -11,8 +11,8 @@
 ;  jal getVRAMModeCoords
 ;.org 0x801008e4
 ;  jal getVRAMModeCoords
-.org 0x80109078
-  jal getVRAMModeCoords
+;.org 0x80109078
+;  jal getVRAMModeCoords
 .org 0x80109a58
   jal getVRAMModeCoords
 

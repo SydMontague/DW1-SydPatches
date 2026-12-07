@@ -53,24 +53,24 @@
 ;  jal isKeyDown
 ;.org 0x8010803c
 ;  jal isKeyDown
-.org 0x801083ec
-  jal isKeyDown
-.org 0x80108418
-  jal isKeyDown
-.org 0x80108440
-  jal isKeyDown
-.org 0x8010847c
-  jal isKeyDown
-.org 0x801084a8
-  jal isKeyDown
-.org 0x801084d4
-  jal isKeyDown
-.org 0x80108500
-  jal isKeyDown
-.org 0x80108550
-  jal isKeyDown
-.org 0x801085a0
-  jal isKeyDown
+;.org 0x801083ec
+;  jal isKeyDown
+;.org 0x80108418
+;  jal isKeyDown
+;.org 0x80108440
+;  jal isKeyDown
+;.org 0x8010847c
+;  jal isKeyDown
+;.org 0x801084a8
+;  jal isKeyDown
+;.org 0x801084d4
+;  jal isKeyDown
+;.org 0x80108500
+;  jal isKeyDown
+;.org 0x80108550
+;  jal isKeyDown
+;.org 0x801085a0
+;  jal isKeyDown
 .org 0x80109284
   jal isKeyDown
 .org 0x80109314
@@ -130,8 +130,8 @@
 ;  jal isXPressedAfterDialogue
 ;.org 0x80107ebc
 ;  jal isXPressedAfterDialogue
-.org 0x801083ac
-  jal isXPressedAfterDialogue
+;.org 0x801083ac
+;  jal isXPressedAfterDialogue
 .org 0x80109224
   jal isXPressedAfterDialogue
 .org 0x80109538

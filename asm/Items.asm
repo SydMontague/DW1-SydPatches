@@ -15,12 +15,12 @@
 ;  jal removeItem
 ;.org 0x801040a8
 ;  jal removeItem
-.org 0x80108840
-  jal removeItem
-.org 0x80108a44
-  jal removeItem
-.org 0x80108c30
-  jal removeItem
+;.org 0x80108840
+;  jal removeItem
+;.org 0x80108a44
+;  jal removeItem
+;.org 0x80108c30
+;  jal removeItem
 .org 0x8010c664
   jal removeItem
 
@@ -28,12 +28,12 @@
 ;  jal giveItem
 ;.org 0x80102e6c
 ;  jal giveItem
-.org 0x80108798
-  jal giveItem
-.org 0x8010896c
-  jal giveItem
-.org 0x80108b68
-  jal giveItem
+;.org 0x80108798
+;  jal giveItem
+;.org 0x8010896c
+;  jal giveItem
+;.org 0x80108b68
+;  jal giveItem
 .org 0x8010bf3c
   jal giveItem
 .org 0x8010c648
@@ -49,14 +49,14 @@
 ;  jal getItemCount
 ;.org 0x80107cbc
 ;  jal getItemCount
-.org 0x80108760
-  jal getItemCount
-.org 0x80108828
-  jal getItemCount
-.org 0x80108930
-  jal getItemCount
-.org 0x80108b28
-  jal getItemCount
+;.org 0x80108760
+;  jal getItemCount
+;.org 0x80108828
+;  jal getItemCount
+;.org 0x80108930
+;  jal getItemCount
+;.org 0x80108b28
+;  jal getItemCount
 
 .close
 

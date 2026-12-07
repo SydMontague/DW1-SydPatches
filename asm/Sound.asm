@@ -227,20 +227,20 @@
 ;  jal playSound
 ;.org 0x80108318
 ;  jal playSound
-.org 0x80108408
-  jal playSound
-.org 0x80108430
-  jal playSound
-.org 0x8010845c
-  jal playSound
-.org 0x80108498
-  jal playSound
-.org 0x801084c4
-  jal playSound
-.org 0x801084f0
-  jal playSound
-.org 0x801085ec
-  jal playSound
+;.org 0x80108408
+;  jal playSound
+;.org 0x80108430
+;  jal playSound
+;.org 0x8010845c
+;  jal playSound
+;.org 0x80108498
+;  jal playSound
+;.org 0x801084c4
+;  jal playSound
+;.org 0x801084f0
+;  jal playSound
+;.org 0x801085ec
+;  jal playSound
 .org 0x80109304
   jal playSound
 .org 0x8010932c

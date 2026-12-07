@@ -2081,10 +2081,6 @@ extern "C"
     void renderBirdraTransportWindow(int32_t);
     void tickJukeboxMenu(int32_t);
     void renderJukeboxMenu(int32_t);
-    void updateKeeperTextbox(int32_t side);
-    void tickItemKeeperWindow(int32_t);
-    void renderKeeperBoxLeft(int32_t);
-    void renderKeeperBoxRight(int32_t);
     void openSaveMachine();
     void gameClearSave();
     void openMeritShop();

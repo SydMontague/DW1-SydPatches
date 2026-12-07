@@ -22,10 +22,6 @@
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c
 .definelabel gameClearSave,             0x801139ac
-.definelabel updateKeeperTextbox,       0x80108610
-.definelabel tickItemKeeperWindow,      0x80108334
-.definelabel renderKeeperBoxLeft,       0x80108604
-.definelabel renderKeeperBoxRight,      0x801086d4
 .definelabel tickJukeboxMenu,           0x801091dc
 .definelabel renderJukeboxMenu,         0x801093e4
 .definelabel tickBirdraTransportWindow, 0x801094f0
@@ -35,6 +31,7 @@
 .definelabel updateMojyaTradeStrings,   0x80109bbc
 
 
+.definelabel ITEM_KEEPER_ACTIVE_SIDE, 0x80134f90
 .definelabel JUKEBOX_ENTRIES, 0x801303b8
 .definelabel JUKEBOX_SELECTED_TRACK, 0x80134f8f
 .definelabel MAPHEAD_SCRIPT_PTR, 0x80134fac
