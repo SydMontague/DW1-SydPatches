@@ -35,10 +35,10 @@
 ;  jal renderString
 ;.org 0x8010911c
 ;  jal renderString
-.org 0x80109aec
-  jal renderString
-.org 0x80109b28
-  jal renderString
+;.org 0x80109aec
+;  jal renderString
+;.org 0x80109b28
+;  jal renderString
 .org 0x8010a50c
   jal renderString
 .org 0x8010a59c

@@ -22,13 +22,6 @@
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c
 .definelabel gameClearSave,             0x801139ac
-.definelabel tickJukeboxMenu,           0x801091dc
-.definelabel renderJukeboxMenu,         0x801093e4
-.definelabel tickBirdraTransportWindow, 0x801094f0
-.definelabel renderBirdraTransportWindow,0x801096e8
-.definelabel tickMojyaTradeMenu,        0x801097f4
-.definelabel renderMojyaTradeMenu,      0x801099e8
-.definelabel updateMojyaTradeStrings,   0x80109bbc
 
 
 .definelabel ITEM_KEEPER_ACTIVE_SIDE, 0x80134f90
