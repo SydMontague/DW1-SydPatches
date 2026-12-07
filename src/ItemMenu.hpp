@@ -22,7 +22,11 @@ extern "C"
     void terminateString(uint8_t* line, bool withNewLine);
     void openShop();
     void openDiscardItem();
+    void itemMenuCursorMoveToBottom(ItemMenuBox* menu);
+    void itemMenuCursorMoveToTop(ItemMenuBox* menu);
+    void updateItemMenuStrings(ItemMenuBox* menu, int32_t lineStart, int32_t mode);
 }
 
 void renderCardSprite(uint8_t cardId, int16_t posX, int16_t posY, int32_t depth);
 bool handleItemMenuScrollInput(ItemMenuBox* menu, int32_t count, int32_t mode);
+void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset);

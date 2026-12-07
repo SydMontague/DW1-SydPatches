@@ -273,8 +273,8 @@
 ;  jal renderSelectionCursor
 ;.org 0x801081cc
 ;  jal renderSelectionCursor
-.org 0x80109044
-  jal renderSelectionCursor
+;.org 0x80109044
+;  jal renderSelectionCursor
 .org 0x801094a0
   jal renderSelectionCursor
 .org 0x801097a4

@@ -19,6 +19,7 @@
 #include "VanillaTextbox.hpp"
 #include "constants.hpp"
 #include "extern/dtl/algorithm.hpp"
+#include "extern/dtl/optional.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/libgs.hpp"
@@ -484,20 +485,6 @@ namespace
         terminateString(line, withNewLine);
     }
 
-    void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset)
-    {
-        if (menu->isInitialized) return;
-
-        menu->isInitialized = true;
-        menu->textboxId     = textboxId;
-        menu->scrollOffset  = 0;
-        menu->cursorOffset  = 0;
-        menu->prevScroll    = 0;
-        menu->prevCursor    = 0;
-        for (auto i = 0; i < menu->numSlots; i++)
-            menu->stringOffset[i] = stringOffset + i;
-    }
-
     void createMeritCardTradeDialogue()
     {
         auto menu      = getItemMenuFromType(ITEM_MENU_TYPE);
@@ -681,87 +668,6 @@ extern "C"
         if (box == nullptr) return true;
 
         return flipTextboxPage(box->textboxId);
-    }
-
-    void itemKeeperFillItemList()
-    {
-        bool hasSpace             = false;
-        auto leftItr              = ITEM_MENU_LEFT->itemList;
-        ITEM_MENU_LEFT->itemCount = 0;
-
-        for (auto i = 0; i < INVENTORY_SIZE; i++) {
-            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
-                hasSpace = true;
-                break;
-            }
-        }
-
-        // TODO use reflections once possible
-        for (auto i = 0; i < 128; i++) {
-            auto count = GAME_STATE_DATA.bank[i];
-            if (count == 0) continue;
-            ITEM_MENU_LEFT->itemCount++;
-            leftItr[0] = i;
-            leftItr[1] = count;
-
-            auto current = getItemCount(static_cast<ItemType>(i));
-            if ((hasSpace || current != 0) && current < 99) leftItr[1] |= 0x80;
-
-            leftItr += 2;
-        }
-
-        auto rightItr              = ITEM_MENU_RIGHT->itemList;
-        ITEM_MENU_RIGHT->itemCount = INVENTORY_SIZE;
-
-        // TODO use reflections once possible
-        for (auto i = 0; i < INVENTORY_SIZE; i++) {
-            auto type = INVENTORY_ITEM_TYPES[i];
-
-            if (type == ItemType::NONE) {
-                rightItr[0] = 0xFF;
-                rightItr[1] = 0;
-            }
-            else {
-                rightItr[0] = static_cast<uint8_t>(type);
-                rightItr[1] = INVENTORY_ITEM_AMOUNTS[i];
-                if (GAME_STATE_DATA.bank[static_cast<uint8_t>(type)] != 99) rightItr[1] |= 0x80;
-            }
-
-            rightItr += 2;
-        }
-    }
-
-    void createItemKeeperWindow()
-    {
-        {
-            constexpr RECT final = {
-                .x      = -152,
-                .y      = -98,
-                .width  = 148,
-                .height = 127,
-            };
-            RECT origin;
-            setupBoxOrigin(readPStat(0xFE), &origin);
-
-            createTextbox(1, 0xE1, &final, &origin, tickItemKeeperWindow, renderKeeperBoxLeft);
-            registerTextbox(1, 9, 6, 1, VRAMMode::FRONT_HALF);
-            initItemMenuBox(ITEM_MENU_LEFT, 1, 10);
-            updateKeeperTextbox(0);
-        }
-        {
-            constexpr RECT final = {
-                .x      = 0,
-                .y      = -98,
-                .width  = 148,
-                .height = 127,
-            };
-            RECT origin;
-            setupBoxOrigin(0xFD, &origin);
-            createTextbox(2, 0xE1, &final, &origin, nullptr, renderKeeperBoxRight);
-            registerTextbox(2, 9, 6, 1, VRAMMode::END_HALF);
-            initItemMenuBox(ITEM_MENU_RIGHT, 2, 10);
-            updateKeeperTextbox(1);
-        }
     }
 
     void jukeboxFillTitleList()
@@ -1321,18 +1227,6 @@ extern "C"
         if (CURRENT_SCREEN == 131) playSound(0, 23);
     }
 
-    void renderKeeperTableBox(int32_t boxId, int32_t posX, int32_t posY, int32_t width, int32_t height)
-    {
-        auto minX  = posX + UI_BOX_DATA[boxId].finalPos.x;
-        auto minY  = posY + UI_BOX_DATA[boxId].finalPos.y;
-        auto maxX  = minX + width - 1;
-        auto maxY  = minY + height - 1;
-        auto depth = 6 - boxId;
-
-        drawLine3P(0xA08769, maxX, minY, minX, minY, minX, maxY, depth, 0);
-        drawLine3P(0x020202, minX, maxY, maxX, maxY, maxX, minY, depth, 0);
-    }
-
     void terminateString(uint8_t* line, bool withNewLine)
     {
         line[0] = 1;
@@ -1375,4 +1269,18 @@ bool handleItemMenuScrollInput(ItemMenuBox* menu, int32_t count, int32_t mode)
     }
 
     return false;
+}
+
+void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset)
+{
+    if (menu->isInitialized) return;
+
+    menu->isInitialized = true;
+    menu->textboxId     = textboxId;
+    menu->scrollOffset  = 0;
+    menu->cursorOffset  = 0;
+    menu->prevScroll    = 0;
+    menu->prevCursor    = 0;
+    for (auto i = 0; i < menu->numSlots; i++)
+        menu->stringOffset[i] = stringOffset + i;
 }
