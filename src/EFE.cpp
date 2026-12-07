@@ -3,6 +3,7 @@
 #include "GameObjects.hpp"
 #include "Math.hpp"
 #include "Tamer.hpp"
+#include "extern/dtl/array.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libcd.hpp"
 #include "extern/libgpu.hpp"
@@ -172,18 +173,22 @@ extern "C"
         libgpu_DrawSync(0);
     }
 
-    void EFE_modifySomeImage(int32_t scale)
+    void EFE_modifySomeImage(int32_t dim)
     {
-        RGB5551* input = reinterpret_cast<RGB5551*>(SOME_IMAGE_DATA);
+        const auto* input = reinterpret_cast<const RGB5551*>(SOME_IMAGE_DATA);
+        alignas(uint32_t) dtl::array<RGB5551, 0x700> output;
+        const auto factor = 255 - dim;
 
-        for (int32_t i = 0; i < 0x700; i++) {
-            input[i].red *= scale / 255;
-            input[i].blue *= scale / 255;
-            input[i].green *= scale / 255;
+        for (int32_t i = 0; i < output.size(); i++) {
+            auto entry  = input[i];
+            entry.red   = entry.red * factor / 255;
+            entry.green = entry.green * factor / 255;
+            entry.blue  = entry.blue * factor / 255;
+            output[i]   = entry;
         }
 
         RECT rect = {.x = 512, .y = 248, .width = 256, .height = 7};
-        libgpu_LoadImage(&rect, reinterpret_cast<uint32_t*>(SOME_IMAGE_DATA));
+        libgpu_LoadImage(&rect, output.data());
         libgpu_DrawSync(0);
     }
 
