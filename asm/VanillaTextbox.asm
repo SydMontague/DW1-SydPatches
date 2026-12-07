@@ -1,20 +1,6 @@
 .open "work/DIGIMON/SLUS_010.32",0x80090000
 .psx
 
-;.org 0x800fde44
-;  jal getVRAMModeCoords
-;.org 0x800ff240
-;  jal getVRAMModeCoords
-;.org 0x800ffab0
-;  jal getVRAMModeCoords
-;.org 0x80100304
-;  jal getVRAMModeCoords
-;.org 0x801008e4
-;  jal getVRAMModeCoords
-;.org 0x80109078
-;  jal getVRAMModeCoords
-.org 0x80109a58
-  jal getVRAMModeCoords
 
 ;.org 0x800fc9f4
 ;  jal registerTextbox

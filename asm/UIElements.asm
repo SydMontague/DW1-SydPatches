@@ -265,23 +265,6 @@
 .org 0x8010b348
   jal setPosDataPolyFT4
 
-;.org 0x800faf50
-;  jal renderSelectionCursor
-;.org 0x800fbbd0
-;  jal renderSelectionCursor
-;.org 0x800fffd8
-;  jal renderSelectionCursor
-;.org 0x801081cc
-;  jal renderSelectionCursor
-;.org 0x80109044
-;  jal renderSelectionCursor
-.org 0x801094a0
-  jal renderSelectionCursor
-.org 0x801097a4
-  jal renderSelectionCursor
-.org 0x80109b68
-  jal renderSelectionCursor
-
 .close
 
 

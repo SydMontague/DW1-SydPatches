@@ -496,13 +496,6 @@ extern "C"
         TEXTBOX_OPEN_TIMER++;
     }
 
-    void getVRAMModeCoords(VRAMMode mode, uint32_t* posX, uint32_t* width)
-    {
-        auto coords = getVRAMModeCordsNew(mode);
-        *posX       = coords.posX;
-        *width      = coords.width;
-    }
-
     void closeBox(int32_t id)
     {
         triggerBoxCloseFlag(id);

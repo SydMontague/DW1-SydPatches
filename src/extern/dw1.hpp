@@ -2074,13 +2074,6 @@ extern "C"
     extern dtl::array<SVector, 177> CONDITION_FX_OFFSETS;
     extern uint16_t ACTIVE_MAP_SCRIPT;
 
-    void tickMojyaTradeMenu(int32_t);
-    void renderMojyaTradeMenu(int32_t);
-    void updateMojyaTradeStrings();
-    void tickBirdraTransportWindow(int32_t);
-    void renderBirdraTransportWindow(int32_t);
-    void tickJukeboxMenu(int32_t);
-    void renderJukeboxMenu(int32_t);
     void openSaveMachine();
     void gameClearSave();
     void openMeritShop();

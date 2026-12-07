@@ -24,14 +24,14 @@
 ;  jal showMapHeadTextbox
 ;.org 0x80108680
 ;  jal showMapHeadTextbox
-.org 0x801092d8
-  jal showMapHeadTextbox
-.org 0x801095b8
-  jal showMapHeadTextbox
-.org 0x801098cc
-  jal showMapHeadTextbox
-.org 0x80109bd0
-  jal showMapHeadTextbox
+;.org 0x801092d8
+;  jal showMapHeadTextbox
+;.org 0x801095b8
+;  jal showMapHeadTextbox
+;.org 0x801098cc
+;  jal showMapHeadTextbox
+;.org 0x80109bd0
+;  jal showMapHeadTextbox
 .org 0x80109d34
   jal showMapHeadTextbox
 .org 0x8010ba74
@@ -119,16 +119,16 @@
 ;  jal readPStat
 ;.org 0x801082d0
 ;  jal readPStat
-.org 0x80109234
-  jal readPStat
-.org 0x801092c4
-  jal readPStat
-.org 0x801095a4
-  jal readPStat
-.org 0x80109848
-  jal readPStat
-.org 0x801098b8
-  jal readPStat
+;.org 0x80109234
+;  jal readPStat
+;.org 0x801092c4
+;  jal readPStat
+;.org 0x801095a4
+;  jal readPStat
+;.org 0x80109848
+;  jal readPStat
+;.org 0x801098b8
+;  jal readPStat
 .org 0x8010b654
   jal readPStat
 .org 0x8010b9e4
@@ -156,10 +156,10 @@
 ;  jal writePStat
 ;.org 0x801078cc
 ;  jal writePStat
-.org 0x801092bc
-  jal writePStat
-.org 0x801098b0
-  jal writePStat
+;.org 0x801092bc
+;  jal writePStat
+;.org 0x801098b0
+;  jal writePStat
 .org 0x8010b934
   jal writePStat
 .org 0x8010b968

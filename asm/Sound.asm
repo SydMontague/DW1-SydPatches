@@ -35,8 +35,8 @@
 ;  jal stopBGM
 ;.org 0x801078dc
 ;  jal stopBGM
-.org 0x80109254
-  jal stopBGM
+;.org 0x80109254
+;  jal stopBGM
 
 ;.org 0x800e7524
 ;  jal playMusic
@@ -64,8 +64,8 @@
 ;  jal playMusic
 ;.org 0x80106bf0
 ;  jal playMusic
-.org 0x8010927c
-  jal playMusic
+;.org 0x8010927c
+;  jal playMusic
 
 ;.org 0x800daf8c
 ;  jal playSound
@@ -241,22 +241,22 @@
 ;  jal playSound
 ;.org 0x801085ec
 ;  jal playSound
-.org 0x80109304
-  jal playSound
-.org 0x8010932c
-  jal playSound
-.org 0x801095f4
-  jal playSound
-.org 0x80109604
-  jal playSound
-.org 0x80109630
-  jal playSound
-.org 0x801098ec
-  jal playSound
-.org 0x801098fc
-  jal playSound
-.org 0x80109928
-  jal playSound
+;.org 0x80109304
+;  jal playSound
+;.org 0x8010932c
+;  jal playSound
+;.org 0x801095f4
+;  jal playSound
+;.org 0x80109604
+;  jal playSound
+;.org 0x80109630
+;  jal playSound
+;.org 0x801098ec
+;  jal playSound
+;.org 0x801098fc
+;  jal playSound
+;.org 0x80109928
+;  jal playSound
 .org 0x8010a0e4
   jal playSound
 ;.org 0x8010a1d8
