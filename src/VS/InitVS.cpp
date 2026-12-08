@@ -449,7 +449,7 @@ namespace
         }
     }
 
-    int32_t VS__deinitializeCombat(int32_t lostP1, int32_t lostP2)
+    void VS__deinitializeCombat(int32_t result)
     {
         PARTNER_ENTITY.stats.chargeMode  = VS__CHARGE_MODES[0];
         NPC_ENTITIES[0].stats.chargeMode = VS__CHARGE_MODES[1];
@@ -458,8 +458,7 @@ namespace
 
         for (int32_t i = 0; i <= ENEMY_COUNT; i++) {
             auto* fighter = &COMBAT_DATA_PTR->fighter[i];
-            auto* entity =
-                reinterpret_cast<DigimonEntity*>(ENTITY_TABLE.getEntityById(COMBAT_DATA_PTR->player.entityIds[i]));
+            auto* entity  = getFighterEntity(i);
             removeEntityText(i);
             VS__resetFlatten(i);
             VS__removeAllStatusFX(entity, fighter);
@@ -476,7 +475,7 @@ namespace
             entity->stats.speed = INITIAL_COMBAT_STATS[i].speed;
         }
 
-        if (lostP1 == lostP2) {
+        if (result == 2) {
             if (VS__TIMER != 0) {
                 stopBGM();
                 stopSound();
@@ -488,8 +487,7 @@ namespace
             }
         }
         else {
-            auto winningEntity =
-                reinterpret_cast<DigimonEntity*>(ENTITY_TABLE.getEntityById(COMBAT_DATA_PTR->player.entityIds[lostP1]));
+            auto* winningEntity = getFighterEntity(result == -1 ? 1 : 0);
             startAnimation(winningEntity, 0x2A);
             winningEntity->animFlag |= 2;
             stopBGM();
@@ -516,7 +514,6 @@ namespace
         stopSound();
 
         GAME_STATE = 0;
-        return lostP1 == lostP2 ? 2 : lostP1;
     }
 
     void VS__loadTextures()
@@ -551,7 +548,7 @@ void VS__resetFlatten(int combatId)
 
 extern "C"
 {
-    void VS__combatMain()
+    int32_t VS__combatMain()
     {
         VS__PAUSING_PLAYER = 0;
         COMBAT_AREA_X      = 0;
@@ -561,11 +558,8 @@ extern "C"
         VS__combatInit();
         VS__combatSetup();
 
-        auto result = 0;
-        while (true) {
-            auto result = VS__checkEndCondition();
-            if (result != 0) break;
-
+        int32_t result;
+        while (result = VS__checkEndCondition(), result == 0) {
             VS__tickDigimonAI(0);
             VS__tickDigimonAI(1);
             VS__tickBattle();
@@ -575,15 +569,11 @@ extern "C"
 
         removePauseBox();
 
-        if (result == -1)
-            VS__deinitializeCombat(1, 0);
-        else if (result == 1)
-            VS__deinitializeCombat(0, 1);
-        else
-            VS__deinitializeCombat(1, 1);
+        VS__deinitializeCombat(result);
 
         stopBGM();
         VS__removeWinLossWindow();
+        return result;
     }
 
     void VS__tickVSInput(int32_t playerId)
