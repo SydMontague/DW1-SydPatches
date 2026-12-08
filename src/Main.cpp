@@ -860,7 +860,7 @@ extern "C"
 
         writePStat(1, prosperity);
 
-        if (readPStat(3) > 22) return;
+        if (readPStat(3) <= 22) return;
         if (isTriggerSet(37)) unsetTrigger(37);
         if (isTriggerSet(38)) unsetTrigger(38);
         if (isTriggerSet(39)) unsetTrigger(39);
