@@ -104,12 +104,16 @@ extern "C"
         reinitializeAfterTournament();
         unsetTrigger(0x25);
 
-        auto result2 = readPStat(3) == 5 ? 2 : 3;
+        auto cup          = readPStat(3);
+        auto requiredWins = cup == 5 ? 2 : 3;
 
-        if (result2 == wins)
+        if (wins == requiredWins) {
             TOURNAMENTS_WON = enforceStatsLimits(ScriptStats::TOURNAMENTS_WON, TOURNAMENTS_WON + 1);
-        else
+            setTrigger(cup + 15);
+        }
+        else {
             TOURNAMENTS_LOST = enforceStatsLimits(ScriptStats::TOURNAMENTS_LOST, TOURNAMENTS_LOST + 1);
+        }
 
         TOURNAMENT_WINS = enforceStatsLimits(ScriptStats::TOURNAMENT_WINS, TOURNAMENT_WINS + wins);
         writePStat(255, wins);
