@@ -94,6 +94,12 @@ for mode in BTL STD VS; do
         -DEFE_renderParticleEmitters=${mode}_renderParticleEmitters
 done
 
+# Battle draws over the field tiles. Both arena overlays dim their scenery palette.
+"$MIPS_CXX" BTL/EFEScreenFade.cpp -o ../compiled/BTLEFEScreenFade.lib $FLAGS
+for mode in STD VS; do
+    "$MIPS_CXX" EFE/ArenaScreenFade.cpp -o "../compiled/${mode}EFEScreenFade.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
+done
+
 # Shared engine source, emitted only in its owning overlay.
 for mode in BTL STD VS; do
     "$MIPS_CXX" "${mode}/EFEControl.cpp" -o "../compiled/${mode}EFEControl.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"

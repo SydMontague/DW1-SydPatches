@@ -33,6 +33,13 @@
   .fill 0x8006eb38-.
 .endarea
 
+.org 0x8006eb80
+.area 0x8006eb9c-.
+  .importobj "compiled/STDEFEScreenFade.lib"
+  .notice "STD EFE screen fade space left: " + (0x8006eb9c-.) + " bytes"
+  .fill 0x8006eb9c-.
+.endarea
+
 .org 0x8006eb9c
 .area 0x8006f57c-.
   .importobj "compiled/STDEFEAttackCollision.lib"
@@ -178,6 +185,10 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE screen fade subopcode
+.org 0x8007adfc
+  .word STD_renderScreenFade
 
 ; EFE sprite drawing subopcodes
 .org 0x8007ab4c

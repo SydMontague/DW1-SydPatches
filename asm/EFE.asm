@@ -88,9 +88,6 @@
 .org 0x8006e89c
   jal EFE_downloadSomeImage
 
-.org 0x8006eb94
-  j EFE_modifySomeImage
-
 ; STD_loadEFEImmediate
 .org 0x8007ae20
   .word STD_loadEFEImmediate
@@ -174,9 +171,6 @@
 
 .org 0x8006496c
   jal EFE_downloadSomeImage
-
-.org 0x80064c64
-  j EFE_modifySomeImage
 
 ; VS_loadEFEImmediate
 .org 0x80070e4c

@@ -33,6 +33,13 @@
   .fill 0x80066414-.
 .endarea
 
+.org 0x8006645c
+.area 0x800665a4-.
+  .importobj "compiled/BTLEFEScreenFade.lib"
+  .notice "BTL EFE screen fade space left: " + (0x800665a4-.) + " bytes"
+  .fill 0x800665a4-.
+.endarea
+
 .org 0x800665a4
 .area 0x80066f84-.
   .importobj "compiled/BTLEFEAttackCollision.lib"
@@ -178,6 +185,10 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE screen fade subopcode
+.org 0x800735e0
+  .word BTL_renderScreenFade
 
 ; EFE sprite drawing subopcodes
 .org 0x80073330
