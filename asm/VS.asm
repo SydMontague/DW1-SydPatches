@@ -33,6 +33,13 @@
   .fill 0x80064c08-.
 .endarea
 
+.org 0x80064c50
+.area 0x80064c6c-.
+  .importobj "compiled/VSEFEScreenFade.lib"
+  .notice "VS EFE screen fade space left: " + (0x80064c6c-.) + " bytes"
+  .fill 0x80064c6c-.
+.endarea
+
 .org 0x80064c6c
 .area 0x8006564c-.
   .importobj "compiled/VSEFEAttackCollision.lib"
@@ -206,6 +213,10 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE screen fade subopcode
+.org 0x80070e28
+  .word VS_renderScreenFade
 
 ; EFE sprite drawing subopcodes
 .org 0x80070b78
