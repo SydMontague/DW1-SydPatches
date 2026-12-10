@@ -577,6 +577,7 @@
 .definelabel VS__SELECTED_P2, 0x800716ad
 .definelabel INTRO_TARGET_POS, 0x80071744
 .definelabel VS__INTRO_DIGIMON_NAMES, 0x8006ff20
+.definelabel VS_CURRENT_BATTLE, 0x80135264
 
 // libapi
 .definelabel libapi_malloc3, 0x80090f84

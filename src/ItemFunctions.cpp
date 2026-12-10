@@ -10,6 +10,7 @@
 #include "Partner.hpp"
 #include "Script.hpp"
 #include "Tamer.hpp"
+#include "constants.hpp"
 #include "extern/BTL.hpp"
 #include "extern/dw1.hpp"
 
@@ -360,7 +361,7 @@ namespace
         }
 
         addEnergy(data.energy);
-        addTiredness(-data.tiredness);
+        addTiredness(data.tiredness);
         addHappiness(data.happiness);
         addDiscipline(data.discipline);
         addWeight(data.weight);
@@ -369,14 +370,14 @@ namespace
         handleItemSickness(data.sicknessChance);
         addLifetime(data.lifetime);
 
-        addWithLimit(&PARTNER_ENTITY.stats.hp, data.addedHP, 9999);
-        addWithLimit(&PARTNER_ENTITY.stats.mp, data.addedMP, 9999);
-        addWithLimit(&PARTNER_ENTITY.stats.currentHP, data.healedHP, 9999);
-        addWithLimit(&PARTNER_ENTITY.stats.currentMP, data.healedMP, 9999);
-        addWithLimit(&PARTNER_ENTITY.stats.off, data.addedOffense, 999);
-        addWithLimit(&PARTNER_ENTITY.stats.def, data.addedDefense, 999);
-        addWithLimit(&PARTNER_ENTITY.stats.speed, data.addedSpeed, 999);
-        addWithLimit(&PARTNER_ENTITY.stats.brain, data.addedBrain, 999);
+        addWithLimit(&PARTNER_ENTITY.stats.hp, data.addedHP, HP_MAX);
+        addWithLimit(&PARTNER_ENTITY.stats.mp, data.addedMP, MP_MAX);
+        addWithLimit(&PARTNER_ENTITY.stats.currentHP, data.healedHP, PARTNER_ENTITY.stats.hp);
+        addWithLimit(&PARTNER_ENTITY.stats.currentMP, data.healedMP, PARTNER_ENTITY.stats.mp);
+        addWithLimit(&PARTNER_ENTITY.stats.off, data.addedOffense, OFF_MAX);
+        addWithLimit(&PARTNER_ENTITY.stats.def, data.addedDefense, DEF_MAX);
+        addWithLimit(&PARTNER_ENTITY.stats.speed, data.addedSpeed, SPEED_MAX);
+        addWithLimit(&PARTNER_ENTITY.stats.brain, data.addedBrain, BRAIN_MAX);
     }
 
     void handleEvoItem(ItemType item)

@@ -63,7 +63,7 @@ extern "C"
         }
 
         libgpu_LoadImage(&rect2, reinterpret_cast<uint32_t*>(bla.data()));
-        libgpu_LoadImage(&rect2, reinterpret_cast<uint32_t*>(bla.data() + 16));
-        libgpu_LoadImage(&rect2, reinterpret_cast<uint32_t*>(bla.data() + 32));
+        libgpu_LoadImage(&rect3, reinterpret_cast<uint32_t*>(bla.data() + 16));
+        libgpu_LoadImage(&rect4, reinterpret_cast<uint32_t*>(bla.data() + 32));
     }
 }

@@ -265,7 +265,7 @@ namespace
     {
         if (fighter.hpDamageBuffer >= entity->stats.currentHP) return;
         if (entity->stats.brain > 300) return;
-        if (BATTLE_FRAME_COUNT % ((entity->stats.brain * 2 + 1) * 20) != 0) return;
+        if (BATTLE_FRAME_COUNT % ((entity->stats.brain / 2 + 1) * 20) != 0) return;
         if (random(100) >= 70 - VS_DISCIPLINE[playerId]) return;
 
         fighter.flags.isSenile = true;

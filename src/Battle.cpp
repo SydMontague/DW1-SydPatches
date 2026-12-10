@@ -643,9 +643,10 @@ extern "C"
                 auto chance = (enemyStat * enemyCountFactor[ENEMY_COUNT] * 100) / (partnerStat * 10);
                 STATS_GAINS.set(stat, random(100) < chance ? 1 : 0);
             }
-            else
-                STATS_GAINS.set(stat,
-                                (partnerStat + enemyStat * enemyCountFactor[ENEMY_COUNT] - 1) / (partnerStat * 10));
+            else {
+                auto value = ((partnerStat * 10) + enemyStat * enemyCountFactor[ENEMY_COUNT] - 1) / (partnerStat * 10);
+                STATS_GAINS.set(stat, value);
+            }
         }
 
         for (int32_t i = 0; i < 6; i++) {

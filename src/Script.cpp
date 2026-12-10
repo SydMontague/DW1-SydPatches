@@ -56,7 +56,7 @@ namespace
             DigimonType::NPC_NUMEMON,
             DigimonType::NPC_MOJYAMON,
             DigimonType::MARKET_MANAGER,
-            DigimonType::BETAMON,
+            DigimonType::NPC_BETAMON,
             DigimonType::INVALID,
             DigimonType::TAMER,
         };
@@ -548,13 +548,16 @@ extern "C"
             // vanilla counts the number of taken item slots here to determine the upper limit, which means that after
             // the first iteration the last items in the bag can't be lost anymore
             // instead we're always using the full range of viable items
-            // TODO: if a slot is rolled twice, one item fewer will be lost, do we want to keep it that way?
-            auto roll      = random(validSlots.size());
-            auto type      = INVENTORY_ITEM_TYPES[roll];
+            auto roll        = random(validSlots.size());
+            auto slot        = validSlots[roll];
+            validSlots[roll] = validSlots.back();
+            validSlots.pop_back();
+
+            auto type      = INVENTORY_ITEM_TYPES[slot];
             auto recycleId = getRecycleId(type);
             if (recycleId != 0xFF) {
                 auto& amount = GAME_STATE_PTR->recycleItems[recycleId];
-                amount += INVENTORY_ITEM_AMOUNTS[roll];
+                amount += INVENTORY_ITEM_AMOUNTS[slot];
                 if (amount > 99) amount = 99;
             }
             removeItem(type, 99);

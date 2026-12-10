@@ -182,9 +182,9 @@ void VS__tickSelectMode()
         if (entry.digimonId != 0) p2Count++;
 
     data = {};
-    if (p1Count > 5 && p2Count > 5)
+    if (p1Count >= 5 && p2Count >= 5)
         data.optionCount = 3;
-    else if (p1Count > 3 && p2Count > 3)
+    else if (p1Count >= 3 && p2Count >= 3)
         data.optionCount = 2;
     else
         data.optionCount = 1;

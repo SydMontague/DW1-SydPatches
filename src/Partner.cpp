@@ -358,12 +358,12 @@ namespace
             if (CURRENT_FRAME % 200 == 0) {
                 PARTNER_PARA.weight -= 1;
                 if (PARTNER_PARA.weight < WEIGHT_MIN) PARTNER_PARA.weight = WEIGHT_MIN;
-                if (CURRENT_SCREEN % 20) PARTNER_PARA.emptyStomachTimer += 1; // unused
+                if (CURRENT_FRAME % 20) PARTNER_PARA.emptyStomachTimer += 1; // unused
             }
         }
 
         // do tiredness hunger reduction
-        if (CURRENT_SCREEN % 1200 == 0 && PARTNER_PARA.tirednessHungerTimer >= 50) PARTNER_PARA.foodLevel -= 3;
+        if (CURRENT_FRAME % 1200 == 0 && PARTNER_PARA.tirednessHungerTimer >= 50) PARTNER_PARA.foodLevel -= 3;
 
         // set trigger 640 if energy level reaches threshold (used for Restaurant?)
         if (PARTNER_PARA.energyLevel >= raise->energyThreshold) setTrigger(640);
@@ -390,7 +390,7 @@ namespace
             }
         }
 
-        if (!PARTNER_PARA.condition.isSick && PARTNER_PARA.areaEffectTimer >= 12000 && CURRENT_SCREEN % 1200 == 0 &&
+        if (!PARTNER_PARA.condition.isSick && PARTNER_PARA.areaEffectTimer >= 12000 && CURRENT_FRAME % 1200 == 0 &&
             PARTNER_AREA_RESPONSE == 2) {
             PARTNER_PARA.condition.isSick = true;
             PARTNER_PARA.timesBeingSick += 1;
@@ -1454,20 +1454,20 @@ namespace
         auto healingChance = 0;
 
         if (poop.size < 11) {
-            PARTNER_ENTITY.stats.currentHP += (PARTNER_ENTITY.stats.currentHP * 5) / 100;
-            PARTNER_ENTITY.stats.currentMP += (PARTNER_ENTITY.stats.currentMP * 2) / 100;
+            PARTNER_ENTITY.stats.currentHP += ((PARTNER_ENTITY.stats.hp * 5) / 100);
+            PARTNER_ENTITY.stats.currentMP += ((PARTNER_ENTITY.stats.mp * 2) / 100);
             PARTNER_PARA.weight += 1;
             healingChance = 2;
         }
         else if (poop.size < 14) {
-            PARTNER_ENTITY.stats.currentHP += (PARTNER_ENTITY.stats.currentHP * 10) / 100;
-            PARTNER_ENTITY.stats.currentMP += (PARTNER_ENTITY.stats.currentMP * 5) / 100;
+            PARTNER_ENTITY.stats.currentHP += ((PARTNER_ENTITY.stats.hp * 10) / 100);
+            PARTNER_ENTITY.stats.currentMP += ((PARTNER_ENTITY.stats.mp * 5) / 100);
             PARTNER_PARA.weight += 3;
             healingChance = 7;
         }
         else {
-            PARTNER_ENTITY.stats.currentHP += (PARTNER_ENTITY.stats.currentHP * 50) / 100;
-            PARTNER_ENTITY.stats.currentMP += (PARTNER_ENTITY.stats.currentMP * 10) / 100;
+            PARTNER_ENTITY.stats.currentHP += ((PARTNER_ENTITY.stats.hp * 50) / 100);
+            PARTNER_ENTITY.stats.currentMP += ((PARTNER_ENTITY.stats.mp * 10) / 100);
             PARTNER_PARA.weight += 10;
             healingChance = 20;
         }
