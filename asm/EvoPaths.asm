@@ -771,12 +771,12 @@
 .byte            7 ; From #3
 .byte           50 ; From #4
 .byte           33 ; From #5
-.byte          254 ; To #1
+.byte          255 ; To #1
 .byte          255 ; To #2
 .byte          255 ; To #3
 .byte          255 ; To #4
 .byte          255 ; To #5
-.byte            0 ; To #6
+.byte          255 ; To #6
 
 ;;; #60 H-Kabuterimon
 .byte          255 ; From #1

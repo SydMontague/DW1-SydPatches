@@ -24,6 +24,7 @@
 #include "Sound.hpp"
 #include "Tamer.hpp"
 #include "UIElements.hpp"
+#include "extern/dtl/optional.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/libgs.hpp"
@@ -71,8 +72,8 @@ namespace
 
     int16_t mistOffsetX[4] = {-160, 160, 160, -160};
     int16_t mistOffsetY[2] = {-120, 120};
-    uint8_t moveObjectDeltaX[12];
-    uint8_t moveObjectDeltaY[12];
+    int8_t moveObjectDeltaX[12];
+    int8_t moveObjectDeltaY[12];
 
     bool daytimeTransitionActive;
     uint8_t daytimeTransitionFrame;
@@ -500,12 +501,12 @@ namespace
         }
     }
 
-    constexpr int32_t getFirstSpriteIndex(LocalMapObjectInstance* instance)
+    constexpr dtl::optional<int32_t> getFirstSpriteIndex(const LocalMapObjectInstance& instance)
     {
-        for (auto val : instance->animSprites)
-            if (val != -2) return val;
+        for (auto i = 0; i < instance.animSprites.size(); i++)
+            if (instance.animSprites[i] != -2) return i;
 
-        return -1;
+        return dtl::nullopt;
     }
 
     void loadMapCollisionData(uint8_t* data)
@@ -875,8 +876,8 @@ extern "C"
         auto& data = LOCAL_MAP_OBJECT_INSTANCE[objectId];
 
         if (MAP_OBJECT_MOVE_TO_DATA[actorId] == 0) {
-            moveObjectDeltaX[actorId]        = posX - data.x / speed;
-            moveObjectDeltaY[actorId]        = posY - data.y / speed;
+            moveObjectDeltaX[actorId]        = (posX - data.x) / speed;
+            moveObjectDeltaY[actorId]        = (posY - data.y) / speed;
             MAP_OBJECT_MOVE_TO_DATA[actorId] = 1;
         }
 
@@ -919,12 +920,13 @@ extern "C"
         getDrawPosition(&pos, &drawX, &drawY);
 
         for (int32_t i = 0; i < count; i++) {
-            int32_t spriteIndex = getFirstSpriteIndex(&LOCAL_MAP_OBJECT_INSTANCE[i]);
+            const auto& instance = LOCAL_MAP_OBJECT_INSTANCE[sprite + i];
+            auto spriteIndex     = getFirstSpriteIndex(instance);
 
             // vanilla doesn't check if no sprite got found and thus potentially trashes its stack
-            if (spriteIndex == -1) continue;
+            if (!spriteIndex.has_value()) continue;
 
-            auto& obj = LOCAL_MAP_OBJECTS[spriteIndex];
+            auto& obj = LOCAL_MAP_OBJECTS[instance.animSprites[*spriteIndex]];
             xPtr[i]   = drawX - obj.width / 2;
             yPtr[i]   = drawY - obj.height / 2;
         }
@@ -1042,6 +1044,7 @@ extern "C"
     bool pickupItem(int32_t dropId)
     {
         const uint8_t amount = DROPPED_ITEM_AMOUNTS[dropId] != 0 ? DROPPED_ITEM_AMOUNTS[dropId] : 1;
+        // TODO: item stack overflowing is currently not detected
         if (giveItem(DROPPED_ITEMS[dropId].type, amount)) {
             deleteDroppedItem(dropId);
             return true;

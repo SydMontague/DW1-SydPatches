@@ -1114,8 +1114,8 @@ extern "C"
         int16_t orderValue;
         int16_t x;
         int16_t y;
-        int16_t animSprites[8];
-        uint8_t animTimes[8];
+        dtl::array<int16_t, 8> animSprites;
+        dtl::array<uint8_t, 8> animTimes;
         uint8_t timer;
         uint8_t pad;
         int8_t currentFrame;

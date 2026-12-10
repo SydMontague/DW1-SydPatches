@@ -14,6 +14,7 @@
 #include "extern/dw1.hpp"
 
 // TODO: refactor the shit out of this, it's way too large
+// TODO: refactor alternative move handling (dynamite kick, horizontal kick), it's prone to bugs
 
 namespace
 {
@@ -429,7 +430,13 @@ namespace
 
     constexpr bool canUseMove(DigimonType type, int32_t move)
     {
-        return getDigimonData(type)->moves.contains(move);
+        if (getDigimonData(type)->moves.contains(move)) return true;
+        if (move == 44) return getDigimonData(type)->moves.contains(48);
+        if (move == 48) return getDigimonData(type)->moves.contains(44);
+        if (move == 55) return getDigimonData(type)->moves.contains(57);
+        if (move == 57) return getDigimonData(type)->moves.contains(55);
+
+        return false;
     }
 
     constexpr int32_t getSpriteId(int32_t moveId)
@@ -497,10 +504,23 @@ namespace
         }
     }
 
+    [[gnu::optimize("Os")]]
+    int32_t sanitizeMove(int32_t selectedMove)
+    {
+        auto* para = getDigimonData(PARTNER_ENTITY.type);
+        for (auto move : para->moves) {
+            if (selectedMove == move) return move;
+            if (selectedMove == 44 && move == 48) return move;
+            if (selectedMove == 55 && move == 57) return move;
+        }
+        return selectedMove;
+    }
+
+    [[gnu::optimize("Os")]]
     int32_t getMoveIndex(int32_t selectedMove)
     {
         auto* para = getDigimonData(PARTNER_ENTITY.type);
-        for (int32_t i = 0; i < 16; i++) {
+        for (int32_t i = 0; i < para->moves.size(); i++) {
             auto move = para->moves[i];
             if (selectedMove == move) return i;
             if (selectedMove == 44 && move == 48) return i;
@@ -523,8 +543,6 @@ namespace
         for (int32_t i = 0; i < 3; i++) {
             auto equipped = entityGetTechFromAnim(&PARTNER_ENTITY, PARTNER_ENTITY.stats.moves[i]);
             if (move == equipped) return i;
-            if (move == 44 && equipped == 48) return i;
-            if (move == 55 && equipped == 57) return i;
         }
 
         return -1;
@@ -769,7 +787,7 @@ Private::Private()
     move1.setMove(entityGetTechFromAnim(&PARTNER_ENTITY, PARTNER_ENTITY.stats.moves[1]));
     move2.setMove(entityGetTechFromAnim(&PARTNER_ENTITY, PARTNER_ENTITY.stats.moves[2]));
     moveFinish.setMove(entityGetTechFromAnim(&PARTNER_ENTITY, PARTNER_ENTITY.stats.moves[3]));
-    detail.setMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]);
+    detail.setMove(sanitizeMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]));
 }
 
 void Private::equipMove(uint8_t selectedMove)
@@ -850,10 +868,12 @@ void Private::tick()
     }
 
     if (state == 3) {
+
         if (isKeyDown(InputButtons::BUTTON_CROSS)) {
-            auto slot = getEquippedSlot(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]);
+            auto selectedMove = sanitizeMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]);
+            auto slot         = getEquippedSlot(selectedMove);
             if (slot == -1)
-                equipMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]);
+                equipMove(selectedMove);
             else {
                 switch (slot) {
                     case 0: move0.setMove(0xFF); break;
@@ -882,7 +902,7 @@ void Private::tick()
 
         if (moveSelectedRow != oldRow || moveSelectedColumn != oldCol) {
             playSound(0, 2);
-            detail.setMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]);
+            detail.setMove(sanitizeMove(MOVE_MATRIX[moveSelectedRow][moveSelectedColumn]));
         }
     }
 }

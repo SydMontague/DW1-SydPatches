@@ -145,7 +145,7 @@ extern "C"
             auto score = calculateRequirementScore(current, static_cast<DigimonType>(target), best);
 
             if (score < 3) continue;
-            if (score < bestScore) continue;
+            if (score <= bestScore) continue;
 
             best      = static_cast<DigimonType>(target);
             bestScore = score;

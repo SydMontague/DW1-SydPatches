@@ -587,7 +587,7 @@ extern "C"
 
         if (chest.trayLocation.z >= 0) {
             chest.trayLocation.z = 0;
-            chest.isTaken        = true;
+            chest.isTaken        = false;
             return true;
         }
         return false;

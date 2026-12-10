@@ -120,9 +120,9 @@ namespace
                 auto cosVal        = cos(progressValue);
 
                 particle.counter = 5;
-                particle.pos.x   = particles.offsetX + rand() % 60 - 30 - (particles.radius + 150) * sinVal;
-                particle.pos.z   = particles.offsetZ + rand() % 60 - 30 + (particles.radius + 150) * cosVal;
-                particle.pos.y   = lerp(particles.offsetY + rand() % 60 - 30, 0, 0, 0x27, frameId);
+                particle.pos.x   = particles.offsetX + (rand() % 60 - 30) - (((particles.radius + 150) * sinVal) >> 12);
+                particle.pos.z   = particles.offsetZ + (rand() % 60 - 30) + (((particles.radius + 150) * cosVal) >> 12);
+                particle.pos.y   = lerp(particles.offsetY + (rand() % 60 - 30), 0, 0, 0x27, frameId);
             }
         }
 

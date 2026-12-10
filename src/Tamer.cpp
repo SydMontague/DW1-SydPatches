@@ -443,7 +443,7 @@ namespace
             };
 
             createAnimatedUIBox(1, 0, 2, &target, &source, nullptr, renderItemPickupTextbox);
-            Tamer_setSubState(chest.isTaken != 0 ? 2 : 4);
+            Tamer_setSubState(isTriggerSet(chest.trigger) ? 4 : 2);
             takeItemFrameCount = 0;
         }
         else if (Tamer_getSubState() == 2) {
@@ -690,7 +690,7 @@ namespace
     void checkMedalConditions()
     {
         // vanilla doesn't use getNumMasteredMoves, but it should boil down to the same
-        if (!hasMedal(Medal::ALL_TECHS) && getNumMasteredMoves() >= 57) {
+        if (!hasMedal(Medal::ALL_TECHS) && getNumMasteredMoves() >= 58) {
             unlockMedal(Medal::ALL_TECHS);
             hasMedalAwardPending = true;
         }
