@@ -73,10 +73,18 @@
   .fill 0x80071840-.
 .endarea
 
+.org 0x800722f0
+.area 0x8007241c-.
+  .importobj "compiled/STDEFECameraCommands.lib"
+  .notice "STD EFE fixed camera space left: " + (0x8007241c-.) + " bytes"
+  .fill 0x8007241c-.
+.endarea
+
 .org 0x8007241c
 .area 0x800725d8-.
   .importobj "compiled/STDEFEInterpolation.lib"
-  .notice "STD EFE Interpolation space left: " + (0x800725d8-.) + " bytes"
+  .importobj "compiled/STDEFEFixedCamera.lib"
+  .notice "STD EFE interpolation and fixed view space left: " + (0x800725d8-.) + " bytes"
   .fill 0x800725d8-.
 .endarea
 
@@ -185,6 +193,12 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE fixed camera subopcodes
+.org 0x8007ad14
+  .word STD_setupFixedCamera
+.org 0x8007ad1c
+  .word STD_restoreCameraView
 
 ; EFE screen fade subopcode
 .org 0x8007adfc
