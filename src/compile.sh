@@ -94,10 +94,12 @@ for mode in BTL STD VS; do
         -DEFE_renderParticleEmitters=${mode}_renderParticleEmitters
 done
 
-# Battle draws over the field tiles. Both arena overlays dim their scenery palette.
+# Battle uses the field camera and draws its fade over the tiles.
 "$MIPS_CXX" BTL/EFEScreenFade.cpp -o ../compiled/BTLEFEScreenFade.lib $FLAGS
+"$MIPS_CXX" BTL/EFEFixedCamera.cpp -o ../compiled/BTLEFECameraCommands.lib $FLAGS "-DEFE_ENTRY(name)=BTL_##name"
 for mode in STD VS; do
     "$MIPS_CXX" EFE/ArenaScreenFade.cpp -o "../compiled/${mode}EFEScreenFade.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
+    "$MIPS_CXX" EFE/ArenaFixedCamera.cpp -o "../compiled/${mode}EFECameraCommands.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
 done
 
 # Shared engine source, emitted only in its owning overlay.
@@ -106,7 +108,7 @@ for mode in BTL STD VS; do
     "$MIPS_CXX" EFE/Arithmetic.cpp -o "../compiled/${mode}EFEArithmetic.lib" $FLAGS \
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator
     for unit in VectorArithmetic EntityQueries HitEntity TargetSelection AttackCollision TargetCollision SubEffect \
-                BonePosition BoneQuery BoneTransform EntityTransform Interpolation ModelColor ModelDraw Movement \
+                BonePosition BoneQuery BoneTransform EntityTransform FixedCamera Interpolation ModelColor ModelDraw Movement \
                 Palette ParentTransfer ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation ScreenOverlay ScreenSprite Trigonometry VectorGeometry; do
         "$MIPS_CXX" "EFE/${unit}.cpp" -o "../compiled/${mode}EFE${unit}.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     done

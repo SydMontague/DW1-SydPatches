@@ -73,6 +73,14 @@
   .fill 0x800692a8-.
 .endarea
 
+.org 0x80069d34
+.area 0x80069e10-.
+  .importobj "compiled/BTLEFECameraCommands.lib"
+  .importobj "compiled/BTLEFEFixedCamera.lib"
+  .notice "BTL EFE fixed camera space left: " + (0x80069e10-.) + " bytes"
+  .fill 0x80069e10-.
+.endarea
+
 .org 0x80069e10
 .area 0x80069fcc-.
   .importobj "compiled/BTLEFEInterpolation.lib"
@@ -185,6 +193,12 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE fixed camera subopcodes
+.org 0x800734f8
+  .word BTL_setupFixedCamera
+.org 0x80073500
+  .word BTL_restoreCameraView
 
 ; EFE screen fade subopcode
 .org 0x800735e0

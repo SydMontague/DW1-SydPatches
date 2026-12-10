@@ -73,10 +73,18 @@
   .fill 0x80067910-.
 .endarea
 
+.org 0x800683c0
+.area 0x800684ec-.
+  .importobj "compiled/VSEFECameraCommands.lib"
+  .notice "VS EFE fixed camera space left: " + (0x800684ec-.) + " bytes"
+  .fill 0x800684ec-.
+.endarea
+
 .org 0x800684ec
 .area 0x800686a8-.
   .importobj "compiled/VSEFEInterpolation.lib"
-  .notice "VS EFE Interpolation space left: " + (0x800686a8-.) + " bytes"
+  .importobj "compiled/VSEFEFixedCamera.lib"
+  .notice "VS EFE interpolation and fixed view space left: " + (0x800686a8-.) + " bytes"
   .fill 0x800686a8-.
 .endarea
 
@@ -213,6 +221,12 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE fixed camera subopcodes
+.org 0x80070d40
+  .word VS_setupFixedCamera
+.org 0x80070d48
+  .word VS_restoreCameraView
 
 ; EFE screen fade subopcode
 .org 0x80070e28
