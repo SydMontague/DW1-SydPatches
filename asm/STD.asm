@@ -96,6 +96,13 @@
   .fill 0x800725d8-.
 .endarea
 
+.org 0x800725d8
+.area 0x80072818-.
+  .importobj "compiled/STDEFELine.lib"
+  .notice "STD EFE line space left: " + (0x80072818-.) + " bytes"
+  .fill 0x80072818-.
+.endarea
+
 .org 0x80072818
 .area 0x80073264-.
   .importobj "compiled/STDEFEMovement.lib"
@@ -207,6 +214,10 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE line subopcode
+.org 0x8007acfc
+  .word STD_renderEFELine
 
 ; EFE wireframe subopcodes
 .org 0x8007ad2c

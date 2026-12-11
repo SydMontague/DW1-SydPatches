@@ -96,6 +96,13 @@
   .fill 0x80069fcc-.
 .endarea
 
+.org 0x80069fcc
+.area 0x8006a20c-.
+  .importobj "compiled/BTLEFELine.lib"
+  .notice "BTL EFE line space left: " + (0x8006a20c-.) + " bytes"
+  .fill 0x8006a20c-.
+.endarea
+
 .org 0x8006a20c
 .area 0x8006ac58-.
   .importobj "compiled/BTLEFEMovement.lib"
@@ -207,6 +214,10 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE line subopcode
+.org 0x800734e0
+  .word BTL_renderEFELine
 
 ; EFE wireframe subopcodes
 .org 0x80073510

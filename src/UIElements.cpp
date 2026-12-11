@@ -11,43 +11,17 @@
 
 namespace
 {
-    struct DrawModeSettings
+    void finishLine(void* nextPacket, uint32_t mode, int32_t order)
     {
-        uint32_t* tag;
-        uint32_t pageX       : 4;
-        uint32_t pageY       : 1;
-        uint32_t blendMode   : 2;
-        uint32_t colorMode   : 2;
-        bool ditherEnabled   : 1;
-        bool allowDrawToDisp : 1;
-        bool textureDisabled : 1;
-        bool flipX           : 1;
-        bool flipY           : 1;
-        uint32_t unused      : 10;
-        uint8_t code;
-    };
-
-    static_assert(sizeof(DrawModeSettings) == 8);
-
-    void setLineBlendingMode(uint32_t mode, int32_t order)
-    {
-        if (mode == 0) return;
-
-        auto* base            = reinterpret_cast<DrawModeSettings*>(libgs_GsGetWorkBase());
-        base->code            = 0x81;
-        base->unused          = 0;
-        base->flipX           = false;
-        base->flipY           = false;
-        base->textureDisabled = false;
-        base->allowDrawToDisp = true;
-        base->ditherEnabled   = true;
-        base->colorMode       = 0;
-        base->blendMode       = mode;
-        base->pageY           = 0;
-        base->pageX           = 0;
-
-        libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + order, base);
-        libgs_GsSetWorkBase(base + 1);
+        if (mode != 0) {
+            // Prepend the draw-mode command so the GPU executes it before the line.
+            auto* drawMode   = static_cast<DR_TPAGE*>(nextPacket);
+            drawMode->tag[3] = 1;
+            drawMode->code   = 0xE1000600 | getTPage(0, mode, 0, 0);
+            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + order, drawMode);
+            nextPacket = drawMode + 1;
+        }
+        libgs_GsSetWorkBase(nextPacket);
     }
 } // namespace
 
@@ -628,8 +602,7 @@ extern "C"
         libgpu_SetLineF3(line);
         libgpu_SetSemiTrans(line, blend >> 2);
         libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + order, line);
-        libgs_GsSetWorkBase(line + 1);
-        setLineBlendingMode(blend, order);
+        finishLine(line + 1, blend, order);
     }
 
     void drawLine2P(uint32_t color, int16_t x0, int16_t y0, int16_t x1, int16_t y1, int32_t order, uint32_t blend)
@@ -645,8 +618,7 @@ extern "C"
         libgpu_SetLineF2(line);
         libgpu_SetSemiTrans(line, blend >> 2);
         libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + order, line);
-        libgs_GsSetWorkBase(line + 1);
-        setLineBlendingMode(blend, order);
+        finishLine(line + 1, blend, order);
     }
 
     void setUVDataPolyFT4(POLY_FT4* prim, int16_t uvX, int16_t uvY, int16_t uvWidth, int16_t uvHeight)
