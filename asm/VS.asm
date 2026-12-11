@@ -96,6 +96,13 @@
   .fill 0x800686a8-.
 .endarea
 
+.org 0x800686a8
+.area 0x800688e8-.
+  .importobj "compiled/VSEFELine.lib"
+  .notice "VS EFE line space left: " + (0x800688e8-.) + " bytes"
+  .fill 0x800688e8-.
+.endarea
+
 .org 0x800688e8
 .area 0x80069334-.
   .importobj "compiled/VSEFEMovement.lib"
@@ -235,6 +242,10 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE line subopcode
+.org 0x80070d28
+  .word VS_renderEFELine
 
 ; EFE wireframe subopcodes
 .org 0x80070d58
