@@ -82,26 +82,15 @@
 .endarea
 
 .org 0x80069d34
-.area 0x80069e10-.
+.area 0x8006ac58-.
   .importobj "compiled/BTLEFECameraCommands.lib"
   .importobj "compiled/BTLEFEFixedCamera.lib"
-  .notice "BTL EFE fixed camera space left: " + (0x80069e10-.) + " bytes"
-  .fill 0x80069e10-.
-.endarea
-
-.org 0x80069e10
-.area 0x80069fcc-.
   .importobj "compiled/BTLEFEInterpolation.lib"
-  .notice "BTL EFE Interpolation space left: " + (0x80069fcc-.) + " bytes"
-  .fill 0x80069fcc-.
-.endarea
-
-.org 0x8006a20c
-.area 0x8006ac58-.
+  .importobj "compiled/BTLEFELine.lib"
   .importobj "compiled/BTLEFEMovement.lib"
   .importobj "compiled/BTLEFEVectorArithmetic.lib"
   .importobj "compiled/BTLEFEHitEntity.lib"
-  .notice "BTL EFE movement, vector arithmetic and hit queries space left: " + (0x8006ac58-.) + " bytes"
+  .notice "BTL EFE camera, interpolation, line, movement, vector arithmetic and hit queries space left: " + (0x8006ac58-.) + " bytes"
   .fill 0x8006ac58-.
 .endarea
 
@@ -207,6 +196,10 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE line subopcode
+.org 0x800734e0
+  .word BTL_renderEFELine
 
 ; EFE wireframe subopcodes
 .org 0x80073510

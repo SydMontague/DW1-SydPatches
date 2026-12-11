@@ -108,7 +108,7 @@ for mode in BTL STD VS; do
     "$MIPS_CXX" EFE/Arithmetic.cpp -o "../compiled/${mode}EFEArithmetic.lib" $FLAGS \
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator
     for unit in VectorArithmetic EntityQueries HitEntity TargetSelection AttackCollision TargetCollision SubEffect \
-                BonePosition BoneQuery BoneTransform EntityTransform FixedCamera Interpolation ModelColor ModelDraw Movement \
+                BonePosition BoneQuery BoneTransform EntityTransform FixedCamera Interpolation Line ModelColor ModelDraw Movement \
                 Palette ParentTransfer ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation ScreenOverlay ScreenSprite Trigonometry VectorGeometry WireframeBox; do
         "$MIPS_CXX" "EFE/${unit}.cpp" -o "../compiled/${mode}EFE${unit}.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     done
