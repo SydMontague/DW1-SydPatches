@@ -292,10 +292,6 @@
 
 .org 0x8005d1cc
   jal drawLine2P
-.org 0x8006a180
-  jal drawLine2P
-.org 0x8006a1dc
-  jal drawLine2P
 
 .org 0x80061754
   jal setUVDataPolyFT4
@@ -313,11 +309,6 @@
 
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
-
-.org 0x8006885c
-  jal drawLine2P
-.org 0x800688b8
-  jal drawLine2P
 
 .org 0x800572e8
   jal setUVDataPolyFT4
@@ -395,11 +386,6 @@
 
 .org 0x80061074
   jal createAnimatedUIBox
-
-.org 0x8007278c
-  jal drawLine2P
-.org 0x800727e8
-  jal drawLine2P
 
 .org 0x80059498
   jal setUVDataPolyFT4

@@ -82,26 +82,15 @@
 .endarea
 
 .org 0x800683c0
-.area 0x800684ec-.
+.area 0x80069334-.
   .importobj "compiled/VSEFECameraCommands.lib"
-  .notice "VS EFE fixed camera space left: " + (0x800684ec-.) + " bytes"
-  .fill 0x800684ec-.
-.endarea
-
-.org 0x800684ec
-.area 0x800686a8-.
   .importobj "compiled/VSEFEInterpolation.lib"
   .importobj "compiled/VSEFEFixedCamera.lib"
-  .notice "VS EFE interpolation and fixed view space left: " + (0x800686a8-.) + " bytes"
-  .fill 0x800686a8-.
-.endarea
-
-.org 0x800688e8
-.area 0x80069334-.
+  .importobj "compiled/VSEFELine.lib"
   .importobj "compiled/VSEFEMovement.lib"
   .importobj "compiled/VSEFEVectorArithmetic.lib"
   .importobj "compiled/VSEFEHitEntity.lib"
-  .notice "VS EFE movement, vector arithmetic and hit queries space left: " + (0x80069334-.) + " bytes"
+  .notice "VS EFE camera, interpolation, line, movement, vector arithmetic and hit queries space left: " + (0x80069334-.) + " bytes"
   .fill 0x80069334-.
 .endarea
 
@@ -235,6 +224,10 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE line subopcode
+.org 0x80070d28
+  .word VS_renderEFELine
 
 ; EFE wireframe subopcodes
 .org 0x80070d58
