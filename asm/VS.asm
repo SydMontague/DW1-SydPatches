@@ -68,9 +68,17 @@
 .endarea
 
 .org 0x800677ec
-.area 0x80067910-.
-  .notice "VS EFE retired setTransformToBoneMatrix space left: " + (0x80067910-.) + " bytes"
-  .fill 0x80067910-.
+.area 0x80067d28-.
+  .importobj "compiled/VSEFEWireframeGrid.lib"
+  .notice "VS EFE wireframe grid space left: " + (0x80067d28-.) + " bytes"
+  .fill 0x80067d28-.
+.endarea
+
+.org 0x80067d3c
+.area 0x80068004-.
+  .importobj "compiled/VSEFEWireframeBox.lib"
+  .notice "VS EFE wireframe box space left: " + (0x80068004-.) + " bytes"
+  .fill 0x80068004-.
 .endarea
 
 .org 0x800683c0
@@ -155,6 +163,12 @@
   .fill 0x8006cdf8-.
 .endarea
 
+.org 0x8006cf14
+.area 0x8006d190-.
+  .notice "VS retired parallel lines space left: " + (0x8006d190-.) + " bytes"
+  .fill 0x8006d190-.
+.endarea
+
 .org 0x8006d218
 .area 0x8006d394-.
   .importobj "compiled/VSEFERun.lib"
@@ -174,9 +188,9 @@
   .fill 0x80070f34-.
 .endarea
 
-.org 0x80070f5c
+.org 0x80070f4c
 .area 0x80070f74-.
-  .notice "VS retired radial wave UVs space left: " + (0x80070f74-.) + " bytes"
+  .notice "VS retired wireframe edges and radial wave UVs space left: " + (0x80070f74-.) + " bytes"
   .fill 0x80070f74-.
 .endarea
 
@@ -221,6 +235,12 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE wireframe subopcodes
+.org 0x80070d58
+  .word VS_renderWireframeGrid
+.org 0x80070d68
+  .word VS_renderWireframeBox
 
 ; EFE fixed camera subopcodes
 .org 0x80070d40

@@ -68,9 +68,17 @@
 .endarea
 
 .org 0x80069184
-.area 0x800692a8-.
-  .notice "BTL EFE retired setTransformToBoneMatrix space left: " + (0x800692a8-.) + " bytes"
-  .fill 0x800692a8-.
+.area 0x8006969c-.
+  .importobj "compiled/BTLEFEWireframeGrid.lib"
+  .notice "BTL EFE wireframe grid space left: " + (0x8006969c-.) + " bytes"
+  .fill 0x8006969c-.
+.endarea
+
+.org 0x800696b0
+.area 0x80069978-.
+  .importobj "compiled/BTLEFEWireframeBox.lib"
+  .notice "BTL EFE wireframe box space left: " + (0x80069978-.) + " bytes"
+  .fill 0x80069978-.
 .endarea
 
 .org 0x80069d34
@@ -155,6 +163,12 @@
   .fill 0x8006e74c-.
 .endarea
 
+.org 0x8006e868
+.area 0x8006eb20-.
+  .notice "BTL retired parallel lines space left: " + (0x8006eb20-.) + " bytes"
+  .fill 0x8006eb20-.
+.endarea
+
 .org 0x8006eba8
 .area 0x8006ed24-.
   .importobj "compiled/BTLEFERun.lib"
@@ -174,9 +188,9 @@
   .fill 0x800736ec-.
 .endarea
 
-.org 0x80073714
+.org 0x80073704
 .area 0x8007372c-.
-  .notice "BTL retired radial wave UVs space left: " + (0x8007372c-.) + " bytes"
+  .notice "BTL retired wireframe edges and radial wave UVs space left: " + (0x8007372c-.) + " bytes"
   .fill 0x8007372c-.
 .endarea
 
@@ -193,6 +207,12 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE wireframe subopcodes
+.org 0x80073510
+  .word BTL_renderWireframeGrid
+.org 0x80073520
+  .word BTL_renderWireframeBox
 
 ; EFE fixed camera subopcodes
 .org 0x800734f8

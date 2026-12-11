@@ -44,11 +44,6 @@
 .org 0x80070d4c
   jal findAABBHitEntity
 
-.org 0x80069384
-  jal setRotTransMatrix
-.org 0x80069484
-  jal setRotTransMatrix
-
 .org 0x80057cc4
   jal random
 .org 0x80058178
@@ -182,10 +177,6 @@
 .org 0x800726f8
   jal lerp
 
-.org 0x8006e96c
-  jal worldPosToScreenPos
-.org 0x8006e998
-  jal worldPosToScreenPos
 .org 0x8006ef20
   jal worldPosToScreenPos
 .org 0x8006f808
@@ -218,11 +209,6 @@
 
 .org 0x800792ec
   jal findAABBHitEntity
-
-.org 0x8007191c
-  jal setRotTransMatrix
-.org 0x80071a58
-  jal setRotTransMatrix
 
 .org 0x80056f54
   jal random
@@ -403,10 +389,6 @@
 .org 0x80078760
   jal lerp
 
-.org 0x80076f38
-  jal worldPosToScreenPos
-.org 0x80076f60
-  jal worldPosToScreenPos
 .org 0x800774c0
   jal worldPosToScreenPos
 .org 0x80077da8
@@ -427,11 +409,6 @@
 
 .org 0x8006f3bc
   jal findAABBHitEntity
-
-.org 0x800679ec
-  jal setRotTransMatrix
-.org 0x80067b28
-  jal setRotTransMatrix
 
 .org 0x8005990c
   jal random
@@ -554,10 +531,6 @@
 .org 0x8006e830
   jal lerp
 
-.org 0x8006d008
-  jal worldPosToScreenPos
-.org 0x8006d030
-  jal worldPosToScreenPos
 .org 0x8006d590
   jal worldPosToScreenPos
 .org 0x8006de78

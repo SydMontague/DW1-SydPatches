@@ -109,9 +109,14 @@ for mode in BTL STD VS; do
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator
     for unit in VectorArithmetic EntityQueries HitEntity TargetSelection AttackCollision TargetCollision SubEffect \
                 BonePosition BoneQuery BoneTransform EntityTransform FixedCamera Interpolation ModelColor ModelDraw Movement \
-                Palette ParentTransfer ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation ScreenOverlay ScreenSprite Trigonometry VectorGeometry; do
+                Palette ParentTransfer ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation ScreenOverlay ScreenSprite Trigonometry VectorGeometry WireframeBox; do
         "$MIPS_CXX" "EFE/${unit}.cpp" -o "../compiled/${mode}EFE${unit}.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     done
+    # DG Dimension centers the live camera. Battle still draws on the field tiles at their saved origin.
+    origin_suffix=""
+    if [[ $mode == BTL ]]; then origin_suffix="_COPY"; fi
+    "$MIPS_CXX" EFE/WireframeGrid.cpp -o "../compiled/${mode}EFEWireframeGrid.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name" \
+        "-DEFE_DRAWING_OFFSET_X=DRAWING_OFFSET_X${origin_suffix}" "-DEFE_DRAWING_OFFSET_Y=DRAWING_OFFSET_Y${origin_suffix}"
     bindings=(
         -DEFE_loadNextFile=${mode}_loadNextEFEFile
         -DEFE_setupLoadedFile=${mode}_setupLoadedEFEFile

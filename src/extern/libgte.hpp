@@ -28,6 +28,21 @@ extern "C"
         int16_t z;
         int16_t pad;
 
+        constexpr SVector& operator+=(const SVector& other)
+        {
+            x += other.x;
+            y += other.y;
+            z += other.z;
+            return *this;
+        }
+
+        constexpr SVector operator+(const SVector& other) const
+        {
+            auto result = *this;
+            result += other;
+            return result;
+        }
+
         constexpr int16_t& operator[](int32_t index)
         {
             switch (index) {
