@@ -68,9 +68,17 @@
 .endarea
 
 .org 0x8007171c
-.area 0x80071840-.
-  .notice "STD EFE retired setTransformToBoneMatrix space left: " + (0x80071840-.) + " bytes"
-  .fill 0x80071840-.
+.area 0x80071c58-.
+  .importobj "compiled/STDEFEWireframeGrid.lib"
+  .notice "STD EFE wireframe grid space left: " + (0x80071c58-.) + " bytes"
+  .fill 0x80071c58-.
+.endarea
+
+.org 0x80071c6c
+.area 0x80071f34-.
+  .importobj "compiled/STDEFEWireframeBox.lib"
+  .notice "STD EFE wireframe box space left: " + (0x80071f34-.) + " bytes"
+  .fill 0x80071f34-.
 .endarea
 
 .org 0x800722f0
@@ -155,6 +163,12 @@
   .fill 0x80076d28-.
 .endarea
 
+.org 0x80076e44
+.area 0x800770c0-.
+  .notice "STD retired parallel lines space left: " + (0x800770c0-.) + " bytes"
+  .fill 0x800770c0-.
+.endarea
+
 .org 0x80077148
 .area 0x800772c4-.
   .importobj "compiled/STDEFERun.lib"
@@ -174,9 +188,9 @@
   .fill 0x8007af08-.
 .endarea
 
-.org 0x8007af30
+.org 0x8007af20
 .area 0x8007af48-.
-  .notice "STD retired radial wave UVs space left: " + (0x8007af48-.) + " bytes"
+  .notice "STD retired wireframe edges and radial wave UVs space left: " + (0x8007af48-.) + " bytes"
   .fill 0x8007af48-.
 .endarea
 
@@ -193,6 +207,12 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE wireframe subopcodes
+.org 0x8007ad2c
+  .word STD_renderWireframeGrid
+.org 0x8007ad3c
+  .word STD_renderWireframeBox
 
 ; EFE fixed camera subopcodes
 .org 0x8007ad14
