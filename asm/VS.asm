@@ -58,31 +58,19 @@
 .endarea
 
 .org 0x80066b30
-.area 0x80067500-.
+.area 0x80067d28-.
   .importobj "compiled/VSEFEPalette.lib"
   .importobj "compiled/VSEFEModelDraw.lib"
   .importobj "compiled/VSEFEEntityQueries.lib"
   .importobj "compiled/VSEFEBonePosition.lib"
-  .notice "VS EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80067500-.) + " bytes"
-  .fill 0x80067500-.
-.endarea
-
-.org 0x800677ec
-.area 0x80067d28-.
   .importobj "compiled/VSEFEWireframeGrid.lib"
-  .notice "VS EFE wireframe grid space left: " + (0x80067d28-.) + " bytes"
+  .notice "VS EFE palettes, models, entity queries, bone positioning and wireframe grid space left: " + (0x80067d28-.) + " bytes"
   .fill 0x80067d28-.
 .endarea
 
 .org 0x80067d3c
-.area 0x80068004-.
-  .importobj "compiled/VSEFEWireframeBox.lib"
-  .notice "VS EFE wireframe box space left: " + (0x80068004-.) + " bytes"
-  .fill 0x80068004-.
-.endarea
-
-.org 0x800683c0
 .area 0x80069334-.
+  .importobj "compiled/VSEFEWireframeBox.lib"
   .importobj "compiled/VSEFECameraCommands.lib"
   .importobj "compiled/VSEFEInterpolation.lib"
   .importobj "compiled/VSEFEFixedCamera.lib"
@@ -90,23 +78,19 @@
   .importobj "compiled/VSEFEMovement.lib"
   .importobj "compiled/VSEFEVectorArithmetic.lib"
   .importobj "compiled/VSEFEHitEntity.lib"
-  .notice "VS EFE camera, interpolation, line, movement, vector arithmetic and hit queries space left: " + (0x80069334-.) + " bytes"
+  .importobj "compiled/VSEFETexturedQuad.lib"
+  .notice "VS EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x80069334-.) + " bytes"
   .fill 0x80069334-.
 .endarea
 
 .org 0x800693b0
-.area 0x80069db8-.
+.area 0x8006a59c-.
   .importobj "compiled/VSEFEBoneTransform.lib"
   .importobj "compiled/VSEFERotation.lib"
   .importobj "compiled/VSEFETargetCollision.lib"
   .importobj "compiled/VSEFEBoneQuery.lib"
-  .notice "VS EFE bone transforms, rotation and target collision space left: " + (0x80069db8-.) + " bytes"
-  .fill 0x80069db8-.
-.endarea
-
-.org 0x8006a474
-.area 0x8006a59c-.
-  .notice "VS EFE retired setTransformToBoneOffset space left: " + (0x8006a59c-.) + " bytes"
+  .importobj "compiled/VSEFEScrollingBackground.lib"
+  .notice "VS EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006a59c-.) + " bytes"
   .fill 0x8006a59c-.
 .endarea
 
@@ -224,6 +208,18 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE scrolling background and parallax subopcodes
+.org 0x80070c38
+  .word VS_renderScrollingBackground
+.org 0x80070c40
+  .word VS_renderParallaxSprites
+
+; EFE textured quad subopcodes
+.org 0x80070d50
+  .word VS_render2DTexturedQuad
+.org 0x80070d78
+  .word VS_render3DTexturedQuad
 
 ; EFE line subopcode
 .org 0x80070d28

@@ -58,31 +58,19 @@
 .endarea
 
 .org 0x80070a60
-.area 0x80071430-.
+.area 0x80071c58-.
   .importobj "compiled/STDEFEPalette.lib"
   .importobj "compiled/STDEFEModelDraw.lib"
   .importobj "compiled/STDEFEEntityQueries.lib"
   .importobj "compiled/STDEFEBonePosition.lib"
-  .notice "STD EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80071430-.) + " bytes"
-  .fill 0x80071430-.
-.endarea
-
-.org 0x8007171c
-.area 0x80071c58-.
   .importobj "compiled/STDEFEWireframeGrid.lib"
-  .notice "STD EFE wireframe grid space left: " + (0x80071c58-.) + " bytes"
+  .notice "STD EFE palettes, models, entity queries, bone positioning and wireframe grid space left: " + (0x80071c58-.) + " bytes"
   .fill 0x80071c58-.
 .endarea
 
 .org 0x80071c6c
-.area 0x80071f34-.
-  .importobj "compiled/STDEFEWireframeBox.lib"
-  .notice "STD EFE wireframe box space left: " + (0x80071f34-.) + " bytes"
-  .fill 0x80071f34-.
-.endarea
-
-.org 0x800722f0
 .area 0x80073264-.
+  .importobj "compiled/STDEFEWireframeBox.lib"
   .importobj "compiled/STDEFECameraCommands.lib"
   .importobj "compiled/STDEFEInterpolation.lib"
   .importobj "compiled/STDEFEFixedCamera.lib"
@@ -90,23 +78,19 @@
   .importobj "compiled/STDEFEMovement.lib"
   .importobj "compiled/STDEFEVectorArithmetic.lib"
   .importobj "compiled/STDEFEHitEntity.lib"
-  .notice "STD EFE camera, interpolation, line, movement, vector arithmetic and hit queries space left: " + (0x80073264-.) + " bytes"
+  .importobj "compiled/STDEFETexturedQuad.lib"
+  .notice "STD EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x80073264-.) + " bytes"
   .fill 0x80073264-.
 .endarea
 
 .org 0x800732e0
-.area 0x80073ce8-.
+.area 0x800744cc-.
   .importobj "compiled/STDEFEBoneTransform.lib"
   .importobj "compiled/STDEFERotation.lib"
   .importobj "compiled/STDEFETargetCollision.lib"
   .importobj "compiled/STDEFEBoneQuery.lib"
-  .notice "STD EFE bone transforms, rotation and target collision space left: " + (0x80073ce8-.) + " bytes"
-  .fill 0x80073ce8-.
-.endarea
-
-.org 0x800743a4
-.area 0x800744cc-.
-  .notice "STD EFE retired setTransformToBoneOffset space left: " + (0x800744cc-.) + " bytes"
+  .importobj "compiled/STDEFEScrollingBackground.lib"
+  .notice "STD EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x800744cc-.) + " bytes"
   .fill 0x800744cc-.
 .endarea
 
@@ -196,6 +180,18 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE scrolling background and parallax subopcodes
+.org 0x8007ac0c
+  .word STD_renderScrollingBackground
+.org 0x8007ac14
+  .word STD_renderParallaxSprites
+
+; EFE textured quad subopcodes
+.org 0x8007ad24
+  .word STD_render2DTexturedQuad
+.org 0x8007ad4c
+  .word STD_render3DTexturedQuad
 
 ; EFE line subopcode
 .org 0x8007acfc

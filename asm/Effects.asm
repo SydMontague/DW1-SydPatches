@@ -29,8 +29,6 @@
 .org 0x8006f2a0
   jal translateConditionFXToEntity
 
-.org 0x8006914c
-  jal addScreenPolyFT4
 .org 0x8007102c
   jal addScreenPolyFT4
 .org 0x80072194
@@ -85,8 +83,6 @@
 
 .org 0x80078df4
   jal addScreenPolyFT3
-.org 0x800716e4
-  jal addScreenPolyFT4
 .org 0x800795cc
   jal addScreenPolyFT4
 
@@ -128,8 +124,6 @@
 
 .org 0x8006eec4
   jal addScreenPolyFT3
-.org 0x800677b4
-  jal addScreenPolyFT4
 .org 0x8006f69c
   jal addScreenPolyFT4
 
