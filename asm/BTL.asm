@@ -58,31 +58,19 @@
 .endarea
 
 .org 0x800684c8
-.area 0x80068e98-.
+.area 0x8006969c-.
   .importobj "compiled/BTLEFEPalette.lib"
   .importobj "compiled/BTLEFEModelDraw.lib"
   .importobj "compiled/BTLEFEEntityQueries.lib"
   .importobj "compiled/BTLEFEBonePosition.lib"
-  .notice "BTL EFE palettes, model drawing, entity queries and bone positioning space left: " + (0x80068e98-.) + " bytes"
-  .fill 0x80068e98-.
-.endarea
-
-.org 0x80069184
-.area 0x8006969c-.
   .importobj "compiled/BTLEFEWireframeGrid.lib"
-  .notice "BTL EFE wireframe grid space left: " + (0x8006969c-.) + " bytes"
+  .notice "BTL EFE palettes, models, entity queries, bone positioning and wireframe grid space left: " + (0x8006969c-.) + " bytes"
   .fill 0x8006969c-.
 .endarea
 
 .org 0x800696b0
-.area 0x80069978-.
-  .importobj "compiled/BTLEFEWireframeBox.lib"
-  .notice "BTL EFE wireframe box space left: " + (0x80069978-.) + " bytes"
-  .fill 0x80069978-.
-.endarea
-
-.org 0x80069d34
 .area 0x8006ac58-.
+  .importobj "compiled/BTLEFEWireframeBox.lib"
   .importobj "compiled/BTLEFECameraCommands.lib"
   .importobj "compiled/BTLEFEFixedCamera.lib"
   .importobj "compiled/BTLEFEInterpolation.lib"
@@ -90,23 +78,19 @@
   .importobj "compiled/BTLEFEMovement.lib"
   .importobj "compiled/BTLEFEVectorArithmetic.lib"
   .importobj "compiled/BTLEFEHitEntity.lib"
-  .notice "BTL EFE camera, interpolation, line, movement, vector arithmetic and hit queries space left: " + (0x8006ac58-.) + " bytes"
+  .importobj "compiled/BTLEFETexturedQuad.lib"
+  .notice "BTL EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x8006ac58-.) + " bytes"
   .fill 0x8006ac58-.
 .endarea
 
 .org 0x8006acd4
-.area 0x8006b6dc-.
+.area 0x8006bec0-.
   .importobj "compiled/BTLEFEBoneTransform.lib"
   .importobj "compiled/BTLEFERotation.lib"
   .importobj "compiled/BTLEFETargetCollision.lib"
   .importobj "compiled/BTLEFEBoneQuery.lib"
-  .notice "BTL EFE bone transforms, rotation and target collision space left: " + (0x8006b6dc-.) + " bytes"
-  .fill 0x8006b6dc-.
-.endarea
-
-.org 0x8006bd98
-.area 0x8006bec0-.
-  .notice "BTL EFE retired setTransformToBoneOffset space left: " + (0x8006bec0-.) + " bytes"
+  .importobj "compiled/BTLEFEScrollingBackground.lib"
+  .notice "BTL EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006bec0-.) + " bytes"
   .fill 0x8006bec0-.
 .endarea
 
@@ -196,6 +180,18 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE scrolling background and parallax subopcodes
+.org 0x800733f0
+  .word BTL_renderScrollingBackground
+.org 0x800733f8
+  .word BTL_renderParallaxSprites
+
+; EFE textured quad subopcodes
+.org 0x80073508
+  .word BTL_render2DTexturedQuad
+.org 0x80073530
+  .word BTL_render3DTexturedQuad
 
 ; EFE line subopcode
 .org 0x800734e0
