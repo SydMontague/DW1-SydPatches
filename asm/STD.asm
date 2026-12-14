@@ -3,34 +3,30 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x8006d168
-.area 0x8006d4f4-.
+.area 0x8006d594-., 0
   .importobj "compiled/STDEFEFrame.lib"
-  .notice "STD EFE tick/render space left: " + (0x8006d4f4-.) + " bytes"
-  .fill 0x8006d4f4-.
+  .notice "STD EFE tick/render space left: " + (0x8006d594-.) + " bytes"
 .endarea
 
-; Keep the vanilla sound clear function before the replacement stop operation.
-.org 0x8006d530
-.area 0x8006e880-.
-  .importobj "compiled/STDEFESound.lib"
+.org 0x8006d594
+.area 0x8006e880-., 0
   .importobj "compiled/STDEFELifecycle.lib"
   .importobj "compiled/STDEFEParticles.lib"
   .importobj "compiled/STDEFEUVAnimation.lib"
-  .notice "STD EFE sound, lifecycle, particles and UV animation space left: " + (0x8006e880-.) + " bytes"
-  .fill 0x8006e880-.
+  .importobj "compiled/STDEFESound.lib"
+  .notice "STD EFE lifecycle, particles, UV animation and sound space left: " + (0x8006e880-.) + " bytes"
 .endarea
 
 .org 0x8006e8fc
-.area 0x8006e984-.
+.area 0x8006ea6c-., 0
   .importobj "compiled/STDEFESlotScript.lib"
-  .notice "STD EFE slot script space left: " + (0x8006e984-.) + " bytes"
-  .fill 0x8006e984-.
+  .notice "STD EFE slot operations space left: " + (0x8006ea6c-.) + " bytes"
 .endarea
 
 .org 0x8006eaec
-.area 0x8006eb38-.
-  .notice "STD EFE retired isTargetUnhit space left: " + (0x8006eb38-.) + " bytes"
-  .fill 0x8006eb38-.
+.area 0x8006eb58-.
+  .notice "STD EFE retired isTargetUnhit and markEFEFinished space left: " + (0x8006eb58-.) + " bytes"
+  .fill 0x8006eb58-.
 .endarea
 
 .org 0x8006eb80
@@ -84,14 +80,13 @@
 .endarea
 
 .org 0x800732e0
-.area 0x800744cc-.
+.area 0x80074590-., 0
   .importobj "compiled/STDEFEBoneTransform.lib"
   .importobj "compiled/STDEFERotation.lib"
   .importobj "compiled/STDEFETargetCollision.lib"
   .importobj "compiled/STDEFEBoneQuery.lib"
   .importobj "compiled/STDEFEScrollingBackground.lib"
-  .notice "STD EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x800744cc-.) + " bytes"
-  .fill 0x800744cc-.
+  .notice "STD EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x80074590-.) + " bytes"
 .endarea
 
 .org 0x800745b8
@@ -180,6 +175,12 @@
   .word STD_renderRingTube
 .org 0x8007add4
   .word STD_renderScreenOverlay
+
+; EFE sound and completion subopcodes
+.org 0x8007abfc
+  .word STD_playEFESound
+.org 0x8007ae14
+  .word STD_markEFEFinished
 
 ; EFE scrolling background and parallax subopcodes
 .org 0x8007ac0c
@@ -331,9 +332,13 @@
 .org 0x80060a84
   jal STD_removeEFEEngine
 
-; STD_runEFESlotScript
-.org 0x8006e9e4
-  jal STD_runEFESlotScript
+; STD_startEFE
+.org 0x80065c34
+  jal STD_startEFE
+
+; STD_stopEFESubEffect
+.org 0x80065dd4
+  jal STD_stopEFESubEffect
 
 ; Engine removal now owns slot unloading; the existing delay slot is nop.
 .org 0x80060a7c

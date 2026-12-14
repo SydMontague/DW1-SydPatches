@@ -3,34 +3,30 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x80064a80
-.area 0x80064e0c-.
+.area 0x80064eac-., 0
   .importobj "compiled/BTLEFEFrame.lib"
-  .notice "BTL EFE tick/render space left: " + (0x80064e0c-.) + " bytes"
-  .fill 0x80064e0c-.
+  .notice "BTL EFE tick/render space left: " + (0x80064eac-.) + " bytes"
 .endarea
 
-; Keep the vanilla sound clear function before the replacement stop operation.
-.org 0x80064e48
-.area 0x80066198-.
-  .importobj "compiled/BTLEFESound.lib"
+.org 0x80064eac
+.area 0x80066198-., 0
   .importobj "compiled/BTLEFELifecycle.lib"
   .importobj "compiled/BTLEFEParticles.lib"
   .importobj "compiled/BTLEFEUVAnimation.lib"
-  .notice "BTL EFE sound, lifecycle, particles and UV animation space left: " + (0x80066198-.) + " bytes"
-  .fill 0x80066198-.
+  .importobj "compiled/BTLEFESound.lib"
+  .notice "BTL EFE lifecycle, particles, UV animation and sound space left: " + (0x80066198-.) + " bytes"
 .endarea
 
 .org 0x800661d8
-.area 0x80066260-.
+.area 0x80066348-., 0
   .importobj "compiled/BTLEFESlotScript.lib"
-  .notice "BTL EFE slot script space left: " + (0x80066260-.) + " bytes"
-  .fill 0x80066260-.
+  .notice "BTL EFE slot operations space left: " + (0x80066348-.) + " bytes"
 .endarea
 
 .org 0x800663c8
-.area 0x80066414-.
-  .notice "BTL EFE retired isTargetUnhit space left: " + (0x80066414-.) + " bytes"
-  .fill 0x80066414-.
+.area 0x80066434-.
+  .notice "BTL EFE retired isTargetUnhit and markEFEFinished space left: " + (0x80066434-.) + " bytes"
+  .fill 0x80066434-.
 .endarea
 
 .org 0x8006645c
@@ -84,14 +80,13 @@
 .endarea
 
 .org 0x8006acd4
-.area 0x8006bec0-.
+.area 0x8006bf84-., 0
   .importobj "compiled/BTLEFEBoneTransform.lib"
   .importobj "compiled/BTLEFERotation.lib"
   .importobj "compiled/BTLEFETargetCollision.lib"
   .importobj "compiled/BTLEFEBoneQuery.lib"
   .importobj "compiled/BTLEFEScrollingBackground.lib"
-  .notice "BTL EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006bec0-.) + " bytes"
-  .fill 0x8006bec0-.
+  .notice "BTL EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006bf84-.) + " bytes"
 .endarea
 
 .org 0x8006bfac
@@ -180,6 +175,12 @@
   .word BTL_renderRingTube
 .org 0x800735b8
   .word BTL_renderScreenOverlay
+
+; EFE sound and completion subopcodes
+.org 0x800733e0
+  .word BTL_playEFESound
+.org 0x800735f8
+  .word BTL_markEFEFinished
 
 ; EFE scrolling background and parallax subopcodes
 .org 0x800733f0
@@ -327,9 +328,13 @@
 .org 0x80059050
   jal BTL_removeEFEEngine
 
-; BTL_runEFESlotScript
-.org 0x800662c0
-  jal BTL_runEFESlotScript
+; BTL_startEFE
+.org 0x8005ddc4
+  jal BTL_startEFE
+
+; BTL_stopEFESubEffect
+.org 0x8005de9c
+  jal BTL_stopEFESubEffect
 
 ; Engine removal now owns slot unloading; the existing delay slot is nop.
 .org 0x80059048

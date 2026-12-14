@@ -3,34 +3,30 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x80063238
-.area 0x800635c4-.
+.area 0x80063664-., 0
   .importobj "compiled/VSEFEFrame.lib"
-  .notice "VS EFE tick/render space left: " + (0x800635c4-.) + " bytes"
-  .fill 0x800635c4-.
+  .notice "VS EFE tick/render space left: " + (0x80063664-.) + " bytes"
 .endarea
 
-; Keep the vanilla sound clear function before the replacement stop operation.
-.org 0x80063600
-.area 0x80064950-.
-  .importobj "compiled/VSEFESound.lib"
+.org 0x80063664
+.area 0x80064950-., 0
   .importobj "compiled/VSEFELifecycle.lib"
   .importobj "compiled/VSEFEParticles.lib"
   .importobj "compiled/VSEFEUVAnimation.lib"
-  .notice "VS EFE sound, lifecycle, particles and UV animation space left: " + (0x80064950-.) + " bytes"
-  .fill 0x80064950-.
+  .importobj "compiled/VSEFESound.lib"
+  .notice "VS EFE lifecycle, particles, UV animation and sound space left: " + (0x80064950-.) + " bytes"
 .endarea
 
 .org 0x800649cc
-.area 0x80064a54-.
+.area 0x80064b3c-., 0
   .importobj "compiled/VSEFESlotScript.lib"
-  .notice "VS EFE slot script space left: " + (0x80064a54-.) + " bytes"
-  .fill 0x80064a54-.
+  .notice "VS EFE slot operations space left: " + (0x80064b3c-.) + " bytes"
 .endarea
 
 .org 0x80064bbc
-.area 0x80064c08-.
-  .notice "VS EFE retired isTargetUnhit space left: " + (0x80064c08-.) + " bytes"
-  .fill 0x80064c08-.
+.area 0x80064c28-.
+  .notice "VS EFE retired isTargetUnhit and markEFEFinished space left: " + (0x80064c28-.) + " bytes"
+  .fill 0x80064c28-.
 .endarea
 
 .org 0x80064c50
@@ -84,14 +80,13 @@
 .endarea
 
 .org 0x800693b0
-.area 0x8006a59c-.
+.area 0x8006a660-., 0
   .importobj "compiled/VSEFEBoneTransform.lib"
   .importobj "compiled/VSEFERotation.lib"
   .importobj "compiled/VSEFETargetCollision.lib"
   .importobj "compiled/VSEFEBoneQuery.lib"
   .importobj "compiled/VSEFEScrollingBackground.lib"
-  .notice "VS EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006a59c-.) + " bytes"
-  .fill 0x8006a59c-.
+  .notice "VS EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006a660-.) + " bytes"
 .endarea
 
 .org 0x8006a688
@@ -208,6 +203,12 @@
   .word VS_renderRingTube
 .org 0x80070e00
   .word VS_renderScreenOverlay
+
+; EFE sound and completion subopcodes
+.org 0x80070c28
+  .word VS_playEFESound
+.org 0x80070e40
+  .word VS_markEFEFinished
 
 ; EFE scrolling background and parallax subopcodes
 .org 0x80070c38
@@ -351,9 +352,13 @@
 .org 0x800649ac
   jal VS_loadNextEFEFile
 
-; VS_runEFESlotScript
-.org 0x80064ab4
-  jal VS_runEFESlotScript
+; VS_startEFE
+.org 0x8005d528
+  jal VS_startEFE
+
+; VS_stopEFESubEffect
+.org 0x8005d6b4
+  jal VS_stopEFESubEffect
 
 ; VS_applyHomingMovement
 .org 0x80070c68

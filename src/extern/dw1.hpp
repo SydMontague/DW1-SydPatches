@@ -1070,7 +1070,7 @@ extern "C"
         uint8_t colorScale;
     };
 
-    // Resident ledger shared with the retained vanilla sound commands.
+    // A negative mask marks an unused record. A zero mask still occupies a slot.
     struct EFESoundRecord
     {
         int32_t mask;
@@ -1892,7 +1892,6 @@ extern "C"
     extern dtl::array<EFESoundRecord, 10> EFE_SOUND_RECORDS;
     extern int32_t EFE_SLOT_INDEX;
     extern int32_t EFE_SUBEFFECT_INDEX;
-    extern dtl::array<int16_t, 16> EFE_SLOT_FLAGS;
     extern uint8_t* EFE_FILE_BASE;
     extern EFEFlashData* EFE_FLASH_DATA;
     extern int32_t FLASH_INSTANCE;

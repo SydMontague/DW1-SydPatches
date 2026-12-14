@@ -396,13 +396,9 @@
 .definelabel BTL_calculateAttackHitPosition, 0x8006e74c
 .definelabel STD_calculateAttackHitPosition, 0x80076d28
 .definelabel VS_calculateAttackHitPosition, 0x8006cdf8
-.definelabel BTL_clearEFESoundChannels, 0x80064e0c
-.definelabel STD_clearEFESoundChannels, 0x8006d4f4
-.definelabel VS_clearEFESoundChannels, 0x800635c4
 .definelabel EFE_FILE_BASE, 0x80134d18
 .definelabel EFE_SLOT_INDEX, 0x80134cd4
 .definelabel EFE_SUBEFFECT_INDEX, 0x80134cd0
-.definelabel EFE_SLOT_FLAGS, 0x80139ab0
 .definelabel BTL_initializeAuraProjectiles, 0x80071048
 .definelabel STD_initializeAuraProjectiles, 0x800795e8
 .definelabel VS_initializeAuraProjectiles, 0x8006f6b8
