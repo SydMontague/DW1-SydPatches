@@ -66,8 +66,6 @@ extern "C"
     void EFE_tickEngine(int32_t)
     {
         setMapLayerEnabled(1);
-        for (auto& flag : EFE_SLOT_FLAGS)
-            if (flag == 0) flag = 1;
         tickSlots();
         EFE_tickParticleEmitters();
         for (auto& sound : EFE_SOUND_RECORDS) {

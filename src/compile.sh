@@ -136,7 +136,6 @@ for mode in BTL STD VS; do
         -DEFE_initializeAuraProjectiles=${mode}_initializeAuraProjectiles
         -DEFE_removeAllAuraProjectiles=${mode}_removeAllAuraProjectiles
         -DEFE_tickUVAnimation=${mode}_tickEFEUVAnimation
-        -DEFE_runSlotScript=${mode}_runEFESlotScript
         -DEFE_runScript=${mode}_runEFEScript
         -DEFE_clearSoundChannels=${mode}_clearEFESoundChannels
         -DEFE_stopSounds=${mode}_stopEFESounds
@@ -145,9 +144,9 @@ for mode in BTL STD VS; do
         -o "../compiled/${mode}EFELifecycle.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Frame.cpp -o "../compiled/${mode}EFEFrame.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Initialize.cpp -o "../compiled/${mode}EFEInitialize.lib" $FLAGS "${bindings[@]}"
-    "$MIPS_CXX" EFE/Sound.cpp -o "../compiled/${mode}EFESound.lib" $FLAGS "${bindings[@]}"
+    "$MIPS_CXX" EFE/Sound.cpp -o "../compiled/${mode}EFESound.lib" $FLAGS "${bindings[@]}" "-DEFE_ENTRY(name)=${mode}_##name"
     "$MIPS_CXX" EFE/UVAnimation.cpp -o "../compiled/${mode}EFEUVAnimation.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
-    "$MIPS_CXX" EFE/SlotScript.cpp -o "../compiled/${mode}EFESlotScript.lib" $FLAGS "${bindings[@]}"
+    "$MIPS_CXX" EFE/SlotScript.cpp -o "../compiled/${mode}EFESlotScript.lib" $FLAGS "${bindings[@]}" "-DEFE_ENTRY(name)=${mode}_##name"
 done
 
 cd -
