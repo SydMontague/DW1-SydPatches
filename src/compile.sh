@@ -109,8 +109,8 @@ for mode in BTL STD VS; do
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator
     for unit in VectorArithmetic EntityQueries HitEntity TargetSelection AttackCollision TargetCollision SubEffect \
                 BonePosition BoneQuery BoneTransform EntityTransform FixedCamera Interpolation Line ModelColor ModelDraw Movement \
-                Palette ParentTransfer ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation \
-                ScreenOverlay ScreenSprite ScrollingBackground TexturedQuad Trigonometry VectorGeometry WireframeBox; do
+                Palette ParentTransfer ParticleCommands ParticleFlash ProjectedSprite Projection RadialWaves Ribbon RingTube Rotation \
+                ScreenOverlay ScreenSprite ScrollingBackground TexturedQuad Trigonometry VectorGeometry ViewCommands WireframeBox; do
         "$MIPS_CXX" "EFE/${unit}.cpp" -o "../compiled/${mode}EFE${unit}.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     done
     # DG Dimension centers the live camera. Battle still draws on the field tiles at their saved origin.
