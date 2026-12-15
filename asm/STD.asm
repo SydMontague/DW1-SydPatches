@@ -24,44 +24,20 @@
 .endarea
 
 .org 0x8006eaec
-.area 0x8006eb58-.
-  .notice "STD EFE retired isTargetUnhit and markEFEFinished space left: " + (0x8006eb58-.) + " bytes"
-  .fill 0x8006eb58-.
-.endarea
-
-.org 0x8006eb80
-.area 0x8006eb9c-.
+.area 0x80071c58-., 0
+  .importobj "compiled/STDEFEViewCommands.lib"
   .importobj "compiled/STDEFEScreenFade.lib"
-  .notice "STD EFE screen fade space left: " + (0x8006eb9c-.) + " bytes"
-  .fill 0x8006eb9c-.
-.endarea
-
-.org 0x8006eb9c
-.area 0x8006f57c-.
   .importobj "compiled/STDEFEAttackCollision.lib"
   .importobj "compiled/STDEFEScreenOverlay.lib"
-  .notice "STD EFE attack collision and screen overlay space left: " + (0x8006f57c-.) + " bytes"
-  .fill 0x8006f57c-.
-.endarea
-
-.org 0x8006f57c
-.area 0x80070a40-.
   .importobj "compiled/STDEFERingTube.lib"
   .importobj "compiled/STDEFERibbon.lib"
   .importobj "compiled/STDEFERadialWaves.lib"
-  .notice "STD EFE ring tube, ribbon and radial waves space left: " + (0x80070a40-.) + " bytes"
-  .fill 0x80070a40-.
-.endarea
-
-.org 0x80070a60
-.area 0x80071c58-.
   .importobj "compiled/STDEFEPalette.lib"
   .importobj "compiled/STDEFEModelDraw.lib"
   .importobj "compiled/STDEFEEntityQueries.lib"
   .importobj "compiled/STDEFEBonePosition.lib"
   .importobj "compiled/STDEFEWireframeGrid.lib"
-  .notice "STD EFE palettes, models, entity queries, bone positioning and wireframe grid space left: " + (0x80071c58-.) + " bytes"
-  .fill 0x80071c58-.
+  .notice "STD EFE view, collision, rendering and entity queries space left: " + (0x80071c58-.) + " bytes"
 .endarea
 
 .org 0x80071c6c
@@ -80,33 +56,22 @@
 .endarea
 
 .org 0x800732e0
-.area 0x80074590-., 0
+.area 0x80075668-., 0
   .importobj "compiled/STDEFEBoneTransform.lib"
   .importobj "compiled/STDEFERotation.lib"
   .importobj "compiled/STDEFETargetCollision.lib"
   .importobj "compiled/STDEFEBoneQuery.lib"
   .importobj "compiled/STDEFEScrollingBackground.lib"
-  .notice "STD EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x80074590-.) + " bytes"
-.endarea
-
-.org 0x800745b8
-.area 0x80074f7c-.
   .importobj "compiled/STDEFETrigonometry.lib"
   .importobj "compiled/STDEFEProjectedSprite.lib"
   .importobj "compiled/STDEFEParticleFlash.lib"
   .importobj "compiled/STDEFEScreenSprite.lib"
-  .notice "STD EFE trigonometry and sprites space left: " + (0x80074f7c-.) + " bytes"
-  .fill 0x80074f7c-.
-.endarea
-
-.org 0x80074fd4
-.area 0x80075668-.
+  .importobj "compiled/STDEFEParticleCommands.lib"
   .importobj "compiled/STDEFETargetSelection.lib"
   .importobj "compiled/STDEFEModelColor.lib"
   .importobj "compiled/STDEFEEntityTransform.lib"
   .importobj "compiled/STDEFEProjection.lib"
-  .notice "STD EFE target selection, model color, entity transforms and projection space left: " + (0x80075668-.) + " bytes"
-  .fill 0x80075668-.
+  .notice "STD EFE transforms, targets, sprites, particles and projection space left: " + (0x80075668-.) + " bytes"
 .endarea
 
 .org 0x8007568c
@@ -246,6 +211,10 @@
 .org 0x8007ac34
   .word STD_getUVAnimTimer
 
+; STD_addCloudEffect
+.org 0x8007abb4
+  .word STD_addCloudEffect
+
 ; STD_addParticleEmitter
 .org 0x8007ab9c
   .word STD_addParticleEmitter
@@ -253,6 +222,10 @@
 ; STD_initializeEFEEngine
 .org 0x8005f074
   jal STD_initializeEFEEngine
+
+; STD_addSourceEntityParticleFX
+.org 0x8007abf4
+  .word STD_addSourceEntityParticleFX
 
 ; STD_applyEFEVariableOperator
 .org 0x8007ae30
@@ -388,6 +361,10 @@
 .org 0x8007ac9c
   .word STD_copyVector
 
+; STD_disableMapLayer
+.org 0x8007ae04
+  .word STD_disableMapLayer
+
 ; STD_faceTargetEntity
 .org 0x8007addc
   .word STD_faceTargetEntity
@@ -415,6 +392,12 @@
 ; STD_getVectorLength
 .org 0x8007ac94
   .word STD_getVectorLength
+
+; STD_getViewportDistance
+.org 0x8007ada4
+  .word STD_getViewportDistance
+.org 0x8007ae0c
+  .word STD_getViewportDistance
 
 ; STD_initializeEFETransform
 .org 0x8007ab3c

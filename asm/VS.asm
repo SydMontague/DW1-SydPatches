@@ -24,44 +24,20 @@
 .endarea
 
 .org 0x80064bbc
-.area 0x80064c28-.
-  .notice "VS EFE retired isTargetUnhit and markEFEFinished space left: " + (0x80064c28-.) + " bytes"
-  .fill 0x80064c28-.
-.endarea
-
-.org 0x80064c50
-.area 0x80064c6c-.
+.area 0x80067d28-., 0
+  .importobj "compiled/VSEFEViewCommands.lib"
   .importobj "compiled/VSEFEScreenFade.lib"
-  .notice "VS EFE screen fade space left: " + (0x80064c6c-.) + " bytes"
-  .fill 0x80064c6c-.
-.endarea
-
-.org 0x80064c6c
-.area 0x8006564c-.
   .importobj "compiled/VSEFEAttackCollision.lib"
   .importobj "compiled/VSEFEScreenOverlay.lib"
-  .notice "VS EFE attack collision and screen overlay space left: " + (0x8006564c-.) + " bytes"
-  .fill 0x8006564c-.
-.endarea
-
-.org 0x8006564c
-.area 0x80066b10-.
   .importobj "compiled/VSEFERingTube.lib"
   .importobj "compiled/VSEFERibbon.lib"
   .importobj "compiled/VSEFERadialWaves.lib"
-  .notice "VS EFE ring tube, ribbon and radial waves space left: " + (0x80066b10-.) + " bytes"
-  .fill 0x80066b10-.
-.endarea
-
-.org 0x80066b30
-.area 0x80067d28-.
   .importobj "compiled/VSEFEPalette.lib"
   .importobj "compiled/VSEFEModelDraw.lib"
   .importobj "compiled/VSEFEEntityQueries.lib"
   .importobj "compiled/VSEFEBonePosition.lib"
   .importobj "compiled/VSEFEWireframeGrid.lib"
-  .notice "VS EFE palettes, models, entity queries, bone positioning and wireframe grid space left: " + (0x80067d28-.) + " bytes"
-  .fill 0x80067d28-.
+  .notice "VS EFE view, collision, rendering and entity queries space left: " + (0x80067d28-.) + " bytes"
 .endarea
 
 .org 0x80067d3c
@@ -80,33 +56,22 @@
 .endarea
 
 .org 0x800693b0
-.area 0x8006a660-., 0
+.area 0x8006b738-., 0
   .importobj "compiled/VSEFEBoneTransform.lib"
   .importobj "compiled/VSEFERotation.lib"
   .importobj "compiled/VSEFETargetCollision.lib"
   .importobj "compiled/VSEFEBoneQuery.lib"
   .importobj "compiled/VSEFEScrollingBackground.lib"
-  .notice "VS EFE bone transforms, rotation, target collision and scrolling background space left: " + (0x8006a660-.) + " bytes"
-.endarea
-
-.org 0x8006a688
-.area 0x8006b04c-.
   .importobj "compiled/VSEFETrigonometry.lib"
   .importobj "compiled/VSEFEProjectedSprite.lib"
   .importobj "compiled/VSEFEParticleFlash.lib"
   .importobj "compiled/VSEFEScreenSprite.lib"
-  .notice "VS EFE trigonometry and sprites space left: " + (0x8006b04c-.) + " bytes"
-  .fill 0x8006b04c-.
-.endarea
-
-.org 0x8006b0a4
-.area 0x8006b738-.
+  .importobj "compiled/VSEFEParticleCommands.lib"
   .importobj "compiled/VSEFETargetSelection.lib"
   .importobj "compiled/VSEFEModelColor.lib"
   .importobj "compiled/VSEFEEntityTransform.lib"
   .importobj "compiled/VSEFEProjection.lib"
-  .notice "VS EFE target selection, model color, entity transforms and projection space left: " + (0x8006b738-.) + " bytes"
-  .fill 0x8006b738-.
+  .notice "VS EFE transforms, targets, sprites, particles and projection space left: " + (0x8006b738-.) + " bytes"
 .endarea
 
 .org 0x8006b75c
@@ -274,9 +239,17 @@
 .org 0x80070c60
   .word VS_getUVAnimTimer
 
+; VS_addCloudEffect
+.org 0x80070be0
+  .word VS_addCloudEffect
+
 ; VS_addParticleEmitter
 .org 0x80070bc8
   .word VS_addParticleEmitter
+
+; VS_addSourceEntityParticleFX
+.org 0x80070c20
+  .word VS_addSourceEntityParticleFX
 
 ; VS_applyEFEVariableOperator
 .org 0x80070e5c
@@ -404,6 +377,10 @@
 .org 0x80070cc8
   .word VS_copyVector
 
+; VS_disableMapLayer
+.org 0x80070e30
+  .word VS_disableMapLayer
+
 ; VS_faceTargetEntity
 .org 0x80070e08
   .word VS_faceTargetEntity
@@ -431,6 +408,12 @@
 ; VS_getVectorLength
 .org 0x80070cc0
   .word VS_getVectorLength
+
+; VS_getViewportDistance
+.org 0x80070dd0
+  .word VS_getViewportDistance
+.org 0x80070e38
+  .word VS_getViewportDistance
 
 ; VS_initializeEFETransform
 .org 0x80070b68
