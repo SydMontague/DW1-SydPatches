@@ -4,6 +4,7 @@
 #include "../Math.hpp"
 #include "../Model.hpp"
 #include "../Utils.hpp"
+#include "../constants.hpp"
 #include "../extern/VS.hpp"
 #include "../extern/dtl/types.hpp"
 #include "InitVS.hpp"
@@ -391,8 +392,8 @@ namespace
                         VS__addFinisherBar(id);
                         startAnimation(entity, data->queuedAnim);
                         entity->animFlag &= 0xfe;
-                        VS__ACTIVE_FINISHER_AURA_ID = VS__addFinisherAura(entity, 80);
-                        VS__FINISHER_TIMER          = 80;
+                        VS__ACTIVE_FINISHER_AURA_ID = VS__addFinisherAura(entity, FINISHER_CHARGE_TIME);
+                        VS__FINISHER_TIMER          = FINISHER_CHARGE_TIME;
                         return false;
                     }
                 }

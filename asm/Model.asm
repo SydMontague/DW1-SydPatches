@@ -55,10 +55,6 @@
   jal startAnimation
 .org 0x8005caac
   jal startAnimation
-.org 0x8005cfe8
-  jal startAnimation
-.org 0x8005d0b8
-  jal startAnimation
 .org 0x8005e098
   jal startAnimation
 .org 0x8005e18c

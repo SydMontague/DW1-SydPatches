@@ -350,12 +350,6 @@
 
 .org 0x8005ca94
   jal entityLookAtLocation
-.org 0x8005cf50
-  jal entityLookAtLocation
-.org 0x8005cfdc
-  jal entityLookAtLocation
-.org 0x8005d060
-  jal entityLookAtLocation
 
 .org 0x8005c34c
   jal addEntityText
@@ -371,8 +365,6 @@
 .org 0x8005cb54
   jal entityGetTechFromAnim
 .org 0x8005cde4
-  jal entityGetTechFromAnim
-.org 0x8005cf64
   jal entityGetTechFromAnim
 .org 0x8005d138
   jal entityGetTechFromAnim
