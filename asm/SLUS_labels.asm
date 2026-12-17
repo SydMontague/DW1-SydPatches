@@ -142,7 +142,7 @@
 .definelabel INITIAL_COMBAT_STATS, 0x8013d610
 .definelabel STATS_GAINS, 0x8013d468
 .definelabel FLEE_DISABLED, 0x80134d7c
-.definelabel NO_AI_FLAG, 0x80134f74
+.definelabel NO_AI_FLAG, 0x80134d74
 .definelabel FINISHING_ENTITY, 0x80134d60
 .definelabel ENEMY_COUNT, 0x80134d6c
 .definelabel IS_PREDEFINED_BATTLE, 0x80134e84
@@ -557,7 +557,6 @@
 .definelabel VS__deinitializeFlatBullets, 0x8006f944
 .definelabel VS__cancelActiveEffect, 0x8005d688
 .definelabel VS__resetDumbCooldownTimers, 0x8005e238
-.definelabel VS__tickDigimonAttackSelf, 0x8005cef8
 .definelabel VS__addFinisherBar, 0x800605d8
 .definelabel VS__addFinisherAura, 0x8006f1c4
 .definelabel VS__canUseAOE, 0x8005d120

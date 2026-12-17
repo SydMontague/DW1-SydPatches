@@ -37,6 +37,8 @@ constexpr auto MAX_MERIT       = 9999;
 constexpr auto MIN_TAMER_LEVEL = 0;
 constexpr auto MAX_TAMER_LEVEL = 10;
 
+constexpr auto FINISHER_CHARGE_TIME = 80;
+
 constexpr dtl::array<int32_t, 5> CARD_PRICES{5000, 1500, 500, 100, 50}; // TODO: duplicate with ItemMenu.cpp, unify
 
 /*

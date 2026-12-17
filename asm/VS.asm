@@ -1,6 +1,12 @@
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
 
+.org 0x8005cef8
+.area 0x8005d120-., 0
+  .importobj "compiled/VSStartFighterMove.lib"
+  .notice "VS move start space left: " + (0x8005d120-.) + " bytes"
+.endarea
+
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x80063238
 .area 0x80063664-., 0
@@ -154,6 +160,10 @@
   li.u a2, VS__tickVSInput
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
+
+; VS__tickDigimonAttackSelf
+.org 0x8005c82c
+  jal VS__tickDigimonAttackSelf
 
 ; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x80070dd8

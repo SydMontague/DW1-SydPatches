@@ -451,7 +451,7 @@ extern "C"
 
     void handleBattleIdle(DigimonEntity* entity, Stats* stats, BattleFlags flags)
     {
-        if (NO_AI_FLAG != 0 && entity != FINISHING_ENTITY) return;
+        if (NO_AI_FLAG != 0 && entity == FINISHING_ENTITY) return;
         if (entity->animId == 33) return;
         if (entity->animId == 34) return;
 
