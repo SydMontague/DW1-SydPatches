@@ -374,6 +374,7 @@
 .definelabel EFE_TARGET_INDEX,         0x80134ce0
 .definelabel EFE_SCRIPT_RESULT,        0x80134ce4
 .definelabel EFE_CURRENT_SUBEFFECT,    0x80134ce8
+.definelabel EFE_BONE_OFFSET,          0x80134cf0
 .definelabel EFE_PARENT_INSTANCE,      0x80134cf4
 .definelabel EFE_RETURN_STACK,         0x80134cfc
 .definelabel EFE_RETURN_STACK_BASE,    0x80139b54

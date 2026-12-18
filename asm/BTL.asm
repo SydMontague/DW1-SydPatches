@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x800663c8
-.area 0x8006969c-., 0
+.area 0x8006ac58-., 0
   .importobj "compiled/BTLEFEViewCommands.lib"
   .importobj "compiled/BTLEFEScreenFade.lib"
   .importobj "compiled/BTLEFEAttackCollision.lib"
@@ -37,11 +37,6 @@
   .importobj "compiled/BTLEFEEntityQueries.lib"
   .importobj "compiled/BTLEFEBonePosition.lib"
   .importobj "compiled/BTLEFEWireframeGrid.lib"
-  .notice "BTL EFE view, collision, rendering and entity queries space left: " + (0x8006969c-.) + " bytes"
-.endarea
-
-.org 0x800696b0
-.area 0x8006ac58-.
   .importobj "compiled/BTLEFEWireframeBox.lib"
   .importobj "compiled/BTLEFECameraCommands.lib"
   .importobj "compiled/BTLEFEFixedCamera.lib"
@@ -51,12 +46,12 @@
   .importobj "compiled/BTLEFEVectorArithmetic.lib"
   .importobj "compiled/BTLEFEHitEntity.lib"
   .importobj "compiled/BTLEFETexturedQuad.lib"
-  .notice "BTL EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x8006ac58-.) + " bytes"
-  .fill 0x8006ac58-.
+  .importobj "compiled/BTLEFEDiscardOperands.lib"
+  .notice "BTL EFE rendering, camera, movement, queries and operand discards space left: " + (0x8006ac58-.) + " bytes"
 .endarea
 
 .org 0x8006acd4
-.area 0x8006d08c-., 0
+.area 0x8006e74c-., 0
   .importobj "compiled/BTLEFEBoneTransform.lib"
   .importobj "compiled/BTLEFERotation.lib"
   .importobj "compiled/BTLEFETargetCollision.lib"
@@ -71,19 +66,8 @@
   .importobj "compiled/BTLEFEModelColor.lib"
   .importobj "compiled/BTLEFEEntityTransform.lib"
   .importobj "compiled/BTLEFEProjection.lib"
-  .notice "BTL EFE transforms, targets, sprites, particles and projection space left: " + (0x8006d08c-.) + " bytes"
-.endarea
-
-.org 0x8006d0b0
-.area 0x8006d8fc-.
   .importobj "compiled/BTLEFEParentTransfer.lib"
   .importobj "compiled/BTLEFEVectorGeometry.lib"
-  .notice "BTL EFE parent transfers and vector geometry space left: " + (0x8006d8fc-.) + " bytes"
-  .fill 0x8006d8fc-.
-.endarea
-
-.org 0x8006d994
-.area 0x8006e74c-.
   .importobj "compiled/BTLEFESubEffect.lib"
   .importobj "compiled/BTLEFEAddressOperand.lib"
   .importobj "compiled/BTLEFEDispatch.lib"
@@ -92,8 +76,8 @@
   .importobj "compiled/BTLEFEOperands.lib"
   .importobj "compiled/BTLEFEArithmetic.lib"
   .importobj "compiled/BTLEFEInitialize.lib"
-  .notice "BTL EFE subeffects, interpreter and initialization space left: " + (0x8006e74c-.) + " bytes"
-  .fill 0x8006e74c-.
+  .importobj "compiled/BTLEFECompatibility.lib"
+  .notice "BTL EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x8006e74c-.) + " bytes"
 .endarea
 
 .org 0x8006e868
@@ -126,6 +110,16 @@
   .notice "BTL retired wireframe edges and radial wave UVs space left: " + (0x8007372c-.) + " bytes"
   .fill 0x8007372c-.
 .endarea
+
+; EFE technique compatibility
+.org 0x80073300
+  .word BTL_checkTechCompatibility
+
+; EFE operand discards
+.org 0x80073358
+  .word BTL_discardEFEOperandPair
+.org 0x80073518
+  .word BTL_discardEFEOperand
 
 ; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x80073590

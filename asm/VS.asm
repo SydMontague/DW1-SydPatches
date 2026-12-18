@@ -30,7 +30,7 @@
 .endarea
 
 .org 0x80064bbc
-.area 0x80067d28-., 0
+.area 0x80069334-., 0
   .importobj "compiled/VSEFEViewCommands.lib"
   .importobj "compiled/VSEFEScreenFade.lib"
   .importobj "compiled/VSEFEAttackCollision.lib"
@@ -43,11 +43,6 @@
   .importobj "compiled/VSEFEEntityQueries.lib"
   .importobj "compiled/VSEFEBonePosition.lib"
   .importobj "compiled/VSEFEWireframeGrid.lib"
-  .notice "VS EFE view, collision, rendering and entity queries space left: " + (0x80067d28-.) + " bytes"
-.endarea
-
-.org 0x80067d3c
-.area 0x80069334-.
   .importobj "compiled/VSEFEWireframeBox.lib"
   .importobj "compiled/VSEFECameraCommands.lib"
   .importobj "compiled/VSEFEInterpolation.lib"
@@ -57,12 +52,12 @@
   .importobj "compiled/VSEFEVectorArithmetic.lib"
   .importobj "compiled/VSEFEHitEntity.lib"
   .importobj "compiled/VSEFETexturedQuad.lib"
-  .notice "VS EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x80069334-.) + " bytes"
-  .fill 0x80069334-.
+  .importobj "compiled/VSEFEDiscardOperands.lib"
+  .notice "VS EFE rendering, camera, movement, queries and operand discards space left: " + (0x80069334-.) + " bytes"
 .endarea
 
 .org 0x800693b0
-.area 0x8006b738-., 0
+.area 0x8006cdf8-., 0
   .importobj "compiled/VSEFEBoneTransform.lib"
   .importobj "compiled/VSEFERotation.lib"
   .importobj "compiled/VSEFETargetCollision.lib"
@@ -77,19 +72,8 @@
   .importobj "compiled/VSEFEModelColor.lib"
   .importobj "compiled/VSEFEEntityTransform.lib"
   .importobj "compiled/VSEFEProjection.lib"
-  .notice "VS EFE transforms, targets, sprites, particles and projection space left: " + (0x8006b738-.) + " bytes"
-.endarea
-
-.org 0x8006b75c
-.area 0x8006bfa8-.
   .importobj "compiled/VSEFEParentTransfer.lib"
   .importobj "compiled/VSEFEVectorGeometry.lib"
-  .notice "VS EFE parent transfers and vector geometry space left: " + (0x8006bfa8-.) + " bytes"
-  .fill 0x8006bfa8-.
-.endarea
-
-.org 0x8006c040
-.area 0x8006cdf8-.
   .importobj "compiled/VSEFESubEffect.lib"
   .importobj "compiled/VSEFEAddressOperand.lib"
   .importobj "compiled/VSEFEDispatch.lib"
@@ -98,8 +82,8 @@
   .importobj "compiled/VSEFEOperands.lib"
   .importobj "compiled/VSEFEArithmetic.lib"
   .importobj "compiled/VSEFEInitialize.lib"
-  .notice "VS EFE subeffects, interpreter and initialization space left: " + (0x8006cdf8-.) + " bytes"
-  .fill 0x8006cdf8-.
+  .importobj "compiled/VSEFECompatibility.lib"
+  .notice "VS EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x8006cdf8-.) + " bytes"
 .endarea
 
 .org 0x8006cf14
@@ -160,6 +144,16 @@
   li.u a2, VS__tickVSInput
 .org 0x80056eb0
   li.l a2, VS__tickVSInput
+
+; EFE technique compatibility
+.org 0x80070b48
+  .word VS_checkTechCompatibility
+
+; EFE operand discards
+.org 0x80070ba0
+  .word VS_discardEFEOperandPair
+.org 0x80070d60
+  .word VS_discardEFEOperand
 
 ; VS__tickDigimonAttackSelf
 .org 0x8005c82c
