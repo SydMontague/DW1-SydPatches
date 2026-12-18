@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x8006eaec
-.area 0x80071c58-., 0
+.area 0x80073264-., 0
   .importobj "compiled/STDEFEViewCommands.lib"
   .importobj "compiled/STDEFEScreenFade.lib"
   .importobj "compiled/STDEFEAttackCollision.lib"
@@ -37,11 +37,6 @@
   .importobj "compiled/STDEFEEntityQueries.lib"
   .importobj "compiled/STDEFEBonePosition.lib"
   .importobj "compiled/STDEFEWireframeGrid.lib"
-  .notice "STD EFE view, collision, rendering and entity queries space left: " + (0x80071c58-.) + " bytes"
-.endarea
-
-.org 0x80071c6c
-.area 0x80073264-.
   .importobj "compiled/STDEFEWireframeBox.lib"
   .importobj "compiled/STDEFECameraCommands.lib"
   .importobj "compiled/STDEFEInterpolation.lib"
@@ -51,12 +46,12 @@
   .importobj "compiled/STDEFEVectorArithmetic.lib"
   .importobj "compiled/STDEFEHitEntity.lib"
   .importobj "compiled/STDEFETexturedQuad.lib"
-  .notice "STD EFE wireframe box, camera, interpolation, lines, movement, vectors, hit queries and textured quads space left: " + (0x80073264-.) + " bytes"
-  .fill 0x80073264-.
+  .importobj "compiled/STDEFEDiscardOperands.lib"
+  .notice "STD EFE rendering, camera, movement, queries and operand discards space left: " + (0x80073264-.) + " bytes"
 .endarea
 
 .org 0x800732e0
-.area 0x80075668-., 0
+.area 0x80076d28-., 0
   .importobj "compiled/STDEFEBoneTransform.lib"
   .importobj "compiled/STDEFERotation.lib"
   .importobj "compiled/STDEFETargetCollision.lib"
@@ -71,19 +66,8 @@
   .importobj "compiled/STDEFEModelColor.lib"
   .importobj "compiled/STDEFEEntityTransform.lib"
   .importobj "compiled/STDEFEProjection.lib"
-  .notice "STD EFE transforms, targets, sprites, particles and projection space left: " + (0x80075668-.) + " bytes"
-.endarea
-
-.org 0x8007568c
-.area 0x80075ed8-.
   .importobj "compiled/STDEFEParentTransfer.lib"
   .importobj "compiled/STDEFEVectorGeometry.lib"
-  .notice "STD EFE parent transfers and vector geometry space left: " + (0x80075ed8-.) + " bytes"
-  .fill 0x80075ed8-.
-.endarea
-
-.org 0x80075f70
-.area 0x80076d28-.
   .importobj "compiled/STDEFESubEffect.lib"
   .importobj "compiled/STDEFEAddressOperand.lib"
   .importobj "compiled/STDEFEDispatch.lib"
@@ -92,8 +76,8 @@
   .importobj "compiled/STDEFEOperands.lib"
   .importobj "compiled/STDEFEArithmetic.lib"
   .importobj "compiled/STDEFEInitialize.lib"
-  .notice "STD EFE subeffects, interpreter and initialization space left: " + (0x80076d28-.) + " bytes"
-  .fill 0x80076d28-.
+  .importobj "compiled/STDEFECompatibility.lib"
+  .notice "STD EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x80076d28-.) + " bytes"
 .endarea
 
 .org 0x80076e44
@@ -126,6 +110,16 @@
   .notice "STD retired wireframe edges and radial wave UVs space left: " + (0x8007af48-.) + " bytes"
   .fill 0x8007af48-.
 .endarea
+
+; EFE technique compatibility
+.org 0x8007ab1c
+  .word STD_checkTechCompatibility
+
+; EFE operand discards
+.org 0x8007ab74
+  .word STD_discardEFEOperandPair
+.org 0x8007ad34
+  .word STD_discardEFEOperand
 
 ; EFE radial wave, ribbon, ring tube and screen overlay subopcodes
 .org 0x8007adac
