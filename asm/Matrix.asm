@@ -270,15 +270,6 @@
 .close
 
 
-.open "work/DIGIMON/BTL_REL.BIN",0x80052ae0
-.psx
-
-.org 0x8006acb8
-  jal customRandom
-
-.close
-
-
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
 
@@ -294,8 +285,6 @@
 .org 0x8005bb00
   jal customRandom
 .org 0x8005bc44
-  jal customRandom
-.org 0x800732c4
   jal customRandom
 
 .close
@@ -316,8 +305,6 @@
 .org 0x8005ad80
   jal customRandom
 .org 0x8005aec4
-  jal customRandom
-.org 0x80069394
   jal customRandom
 
 .close

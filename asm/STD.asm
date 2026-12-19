@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x8006eaec
-.area 0x80073264-., 0
+.area 0x80076d28-., 0
   .importobj "compiled/STDEFEViewCommands.lib"
   .importobj "compiled/STDEFEScreenFade.lib"
   .importobj "compiled/STDEFEAttackCollision.lib"
@@ -47,11 +47,6 @@
   .importobj "compiled/STDEFEHitEntity.lib"
   .importobj "compiled/STDEFETexturedQuad.lib"
   .importobj "compiled/STDEFEDiscardOperands.lib"
-  .notice "STD EFE rendering, camera, movement, queries and operand discards space left: " + (0x80073264-.) + " bytes"
-.endarea
-
-.org 0x800732e0
-.area 0x80076d28-., 0
   .importobj "compiled/STDEFEBoneTransform.lib"
   .importobj "compiled/STDEFERotation.lib"
   .importobj "compiled/STDEFETargetCollision.lib"
@@ -77,7 +72,9 @@
   .importobj "compiled/STDEFEArithmetic.lib"
   .importobj "compiled/STDEFEInitialize.lib"
   .importobj "compiled/STDEFECompatibility.lib"
-  .notice "STD EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x80076d28-.) + " bytes"
+  .importobj "compiled/STDEFERandom.lib"
+  .importobj "compiled/STDEFEDebug.lib"
+  .notice "STD EFE commands, rendering and interpreter space left: " + (0x80076d28-.) + " bytes"
 .endarea
 
 .org 0x80076e44
@@ -114,6 +111,12 @@
 ; EFE technique compatibility
 .org 0x8007ab1c
   .word STD_checkTechCompatibility
+
+; EFE random range and debug output
+.org 0x8007ac64
+  .word STD_getRandomInRange
+.org 0x8007ac6c
+  .word STD_printDebugValue
 
 ; EFE operand discards
 .org 0x8007ab74
