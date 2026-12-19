@@ -235,9 +235,6 @@
 .definelabel LOADED_DIGIMON_MODELS, 0x801be7ec
 .definelabel MAP_DIGIMON_TABLE, 0x8013cb50
 .definelabel LOCAL_MAP_OBJECT_INSTANCE, 0x8014f340
-.definelabel MIST_CLUT_Y, 0x80134230
-.definelabel MIST_Y_OFFSETS, 0x8013422c
-.definelabel MIST_X_OFFSETS, 0x80134224
 .definelabel CAMERA_X, 0x80150c38
 .definelabel CAMERA_Y, 0x80150c3a
 .definelabel CAMERA_X_PREVIOUS, 0x80134dcc
@@ -337,7 +334,6 @@
 .definelabel REINCARNATION_MODEL_DATA,  0x8008788c
 .definelabel ENTITY_TABLE,              0x8012f344
 .definelabel EVO_SEQUENCE_DATA,         0x80154f90
-.definelabel POOP_ROTATION_MATRIX,      0x801341ec
 .definelabel MAP_LAYER_ENABLED,         0x80134ec8
 .definelabel HAS_USED_EVOITEM,          0x80134e52
 .definelabel PLAYER_SHADOW_ENABLED,     0x80133b3c

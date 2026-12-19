@@ -72,6 +72,7 @@ namespace
 
     int16_t mistOffsetX[4] = {-160, 160, 160, -160};
     int16_t mistOffsetY[2] = {-120, 120};
+    dtl::array<int16_t, 2> mistClutY{80, 16};
     int8_t moveObjectDeltaX[12];
     int8_t moveObjectDeltaY[12];
 
@@ -412,8 +413,8 @@ namespace
         if (!isMistEnabled(CURRENT_SCREEN)) return;
 
         if (CURRENT_SCREEN != 220 && isTriggerSet(148)) {
-            MIST_CLUT_Y[0] = 192;
-            MIST_CLUT_Y[1] = 128;
+            mistClutY[0] = 192;
+            mistClutY[1] = 128;
         }
 
         auto cameraXDiff = CAMERA_X_PREVIOUS - CAMERA_X;
@@ -451,9 +452,9 @@ namespace
                 if (CURRENT_SCREEN == 163 || CURRENT_SCREEN == 220)
                     prim->clut = getClut(0, 486);
                 else if (CURRENT_SCREEN == 119)
-                    prim->clut = getClut(MIST_CLUT_Y[0], 486);
+                    prim->clut = getClut(mistClutY[0], 486);
                 else
-                    prim->clut = getClut(MIST_CLUT_Y[1], 486);
+                    prim->clut = getClut(mistClutY[1], 486);
 
                 prim->x0 = mistOffsetX[2 + (i % 2)];
                 prim->x1 = mistOffsetX[2 + (i % 2)] - 320;
@@ -952,12 +953,12 @@ extern "C"
 
     bool tickRemoveMist()
     {
-        MIST_CLUT_Y[0] += 0x10;
-        MIST_CLUT_Y[1] += 0x10;
+        mistClutY[0] += 0x10;
+        mistClutY[1] += 0x10;
 
-        if (MIST_CLUT_Y[0] >= 192) {
-            MIST_CLUT_Y[0] = 192;
-            MIST_CLUT_Y[1] = 128;
+        if (mistClutY[0] >= 192) {
+            mistClutY[0] = 192;
+            mistClutY[1] = 128;
             return true;
         }
 
