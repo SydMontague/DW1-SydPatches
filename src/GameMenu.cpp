@@ -85,17 +85,6 @@ extern "C"
         {GAME_MENU_OPTIONS_X + 90, GAME_MENU_OPTIONS_Y + 5, 20, 19, 80, 20, 0, 30, getClut(0x100, 0x1F0 + 14)},
     };
 
-    constexpr SelectionSprite GAME_MENU_SELECTOR[] = {
-        {0, 4, 251, 255, 0, 0, 4, 4},
-        {4, 0, 251, 255, 23, 0, 4, 4},
-        {0, 4, 255, 251, 0, 23, 4, 4},
-        {4, 0, 255, 251, 23, 23, 4, 4},
-        {4, 8, 251, 255, 4, 0, 20, 4},
-        {4, 8, 251, 255, 4, 23, 20, 4},
-        {8, 12, 252, 255, 0, 3, 4, 22},
-        {11, 7, 252, 255, 24, 3, 4, 22},
-    };
-
     static TextSprite yearLabel = {
         .font       = &vanillaFont,
         .string     = "Year",
@@ -276,32 +265,14 @@ extern "C"
     static int8_t selectedOption;
     static int8_t optionCount;
     static uint8_t fishingRodState;
+
     void renderTriangleCursor(int32_t selection, int16_t yOffset)
     {
-        auto posX = GAME_MENU_SPRITES[selection].posX - 4;
-        auto posY = GAME_MENU_SPRITES[selection].posY - 4;
-
-        for (auto& val : GAME_MENU_SELECTOR) {
-            POLY_FT4* prim = reinterpret_cast<POLY_FT4*>(libgs_GsGetWorkBase());
-            libgpu_SetPolyFT4(prim);
-            prim->u0 = val.uMin;
-            prim->v0 = val.vMin;
-            prim->u1 = val.uMax;
-            prim->v1 = val.vMin;
-            prim->u2 = val.uMin;
-            prim->v2 = val.vMax;
-            prim->u3 = val.uMax;
-            prim->v3 = val.vMax;
-
-            setPosDataPolyFT4(prim, posX + val.posX, posY + val.posY + yOffset, val.width, val.height);
-            prim->r0    = 128;
-            prim->g0    = 128;
-            prim->b0    = 128;
-            prim->tpage = getTPage(0, 0, 896, 448);
-            prim->clut  = getClut(0x100, 0x1FC);
-            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + 5, prim);
-            libgs_GsSetWorkBase(prim + 1);
-        }
+        constexpr auto SELECTOR_WIDTH  = 23;
+        constexpr auto SELECTOR_HEIGHT = 23;
+        const auto posX                = GAME_MENU_SPRITES[selection].posX - 4;
+        const auto posY                = GAME_MENU_SPRITES[selection].posY - 4 + yOffset;
+        renderSelectorBox(posX, posY, SELECTOR_WIDTH, SELECTOR_HEIGHT, 5);
     }
 
     void drawGameMenu()

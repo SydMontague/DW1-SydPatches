@@ -77,16 +77,14 @@ namespace
 
     dtl::array<AtlasString, 6> getStrings()
     {
-        auto font = getAtlasVanilla();
+        const auto& font = getAtlasVanilla();
         return {{
-            getAtlasVanilla().render("Damage", LABEL1_SETTING),
-            getAtlasVanilla().render("Done", LABEL2_SETTING),
-            getAtlasVanilla().render((*VS_DIGIMON_P1_PTR)[VS__SELECTED_P1[VS_CURRENT_BATTLE]].name.data(),
-                                     NAME1_SETTING),
-            getAtlasVanilla().render((*VS_DIGIMON_P2_PTR)[VS__SELECTED_P2[VS_CURRENT_BATTLE]].name.data(),
-                                     NAME2_SETTING),
-            getAtlasVanilla().render(format("%d", VS__DAMAGE[1]).data(), DAMAGE1_SETTING),
-            getAtlasVanilla().render(format("%d", VS__DAMAGE[0]).data(), DAMAGE2_SETTING),
+            font.render("Damage", LABEL1_SETTING),
+            font.render("Done", LABEL2_SETTING),
+            font.render((*VS_DIGIMON_P1_PTR)[VS__SELECTED_P1[VS_CURRENT_BATTLE]].name.data(), NAME1_SETTING),
+            font.render((*VS_DIGIMON_P2_PTR)[VS__SELECTED_P2[VS_CURRENT_BATTLE]].name.data(), NAME2_SETTING),
+            font.render(format("%d", VS__DAMAGE[1]).data(), DAMAGE1_SETTING),
+            font.render(format("%d", VS__DAMAGE[0]).data(), DAMAGE2_SETTING),
         }}; // namespace
     }
 
