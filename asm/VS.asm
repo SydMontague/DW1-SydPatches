@@ -30,7 +30,7 @@
 .endarea
 
 .org 0x80064bbc
-.area 0x8006cdf8-., 0
+.area 0x8006d394-., 0
   .importobj "compiled/VSEFEViewCommands.lib"
   .importobj "compiled/VSEFEScreenFade.lib"
   .importobj "compiled/VSEFEAttackCollision.lib"
@@ -80,20 +80,8 @@
   .importobj "compiled/VSEFECompatibility.lib"
   .importobj "compiled/VSEFERandom.lib"
   .importobj "compiled/VSEFEDebug.lib"
-  .notice "VS EFE commands, rendering and interpreter space left: " + (0x8006cdf8-.) + " bytes"
-.endarea
-
-.org 0x8006cf14
-.area 0x8006d190-.
-  .notice "VS retired parallel lines space left: " + (0x8006d190-.) + " bytes"
-  .fill 0x8006d190-.
-.endarea
-
-.org 0x8006d218
-.area 0x8006d394-.
   .importobj "compiled/VSEFERun.lib"
-  .notice "VS EFERun space left: " + (0x8006d394-.) + " bytes"
-  .fill 0x8006d394-.
+  .notice "VS EFE commands, rendering and interpreter space left: " + (0x8006d394-.) + " bytes"
 .endarea
 
 .org 0x8006e624

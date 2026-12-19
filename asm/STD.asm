@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x8006eaec
-.area 0x80076d28-., 0
+.area 0x800772c4-., 0
   .importobj "compiled/STDEFEViewCommands.lib"
   .importobj "compiled/STDEFEScreenFade.lib"
   .importobj "compiled/STDEFEAttackCollision.lib"
@@ -74,20 +74,8 @@
   .importobj "compiled/STDEFECompatibility.lib"
   .importobj "compiled/STDEFERandom.lib"
   .importobj "compiled/STDEFEDebug.lib"
-  .notice "STD EFE commands, rendering and interpreter space left: " + (0x80076d28-.) + " bytes"
-.endarea
-
-.org 0x80076e44
-.area 0x800770c0-.
-  .notice "STD retired parallel lines space left: " + (0x800770c0-.) + " bytes"
-  .fill 0x800770c0-.
-.endarea
-
-.org 0x80077148
-.area 0x800772c4-.
   .importobj "compiled/STDEFERun.lib"
-  .notice "STD EFERun space left: " + (0x800772c4-.) + " bytes"
-  .fill 0x800772c4-.
+  .notice "STD EFE commands, rendering and interpreter space left: " + (0x800772c4-.) + " bytes"
 .endarea
 
 .org 0x80078554
