@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x800663c8
-.area 0x8006e74c-., 0
+.area 0x8006ed24-., 0
   .importobj "compiled/BTLEFEViewCommands.lib"
   .importobj "compiled/BTLEFEScreenFade.lib"
   .importobj "compiled/BTLEFEAttackCollision.lib"
@@ -74,20 +74,8 @@
   .importobj "compiled/BTLEFECompatibility.lib"
   .importobj "compiled/BTLEFERandom.lib"
   .importobj "compiled/BTLEFEDebug.lib"
-  .notice "BTL EFE commands, rendering and interpreter space left: " + (0x8006e74c-.) + " bytes"
-.endarea
-
-.org 0x8006e868
-.area 0x8006eb20-.
-  .notice "BTL retired parallel lines space left: " + (0x8006eb20-.) + " bytes"
-  .fill 0x8006eb20-.
-.endarea
-
-.org 0x8006eba8
-.area 0x8006ed24-.
   .importobj "compiled/BTLEFERun.lib"
-  .notice "BTL EFERun space left: " + (0x8006ed24-.) + " bytes"
-  .fill 0x8006ed24-.
+  .notice "BTL EFE commands, rendering and interpreter space left: " + (0x8006ed24-.) + " bytes"
 .endarea
 
 .org 0x8006ffb4
