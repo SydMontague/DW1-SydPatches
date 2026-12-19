@@ -1841,7 +1841,6 @@ extern "C"
     extern EvoModelData REINCARNATION_MODEL_DATA;
     extern EntityTable ENTITY_TABLE;
     extern EvoSequenceData EVO_SEQUENCE_DATA;
-    extern SVector POOP_ROTATION_MATRIX;
     extern bool MAP_LAYER_ENABLED;
     extern bool HAS_USED_EVOITEM;
     extern int16_t STATUS_UI_OFFSET_X;
@@ -1916,7 +1915,6 @@ extern "C"
     extern LocalMapObject LOCAL_MAP_OBJECTS[180];
     extern uint16_t MAP_OBJECT_INSTANCE_COUNT;
     extern uint32_t MAP_OBJECT_MOVE_TO_DATA[10];
-    extern int16_t MIST_CLUT_Y[2];
     extern int16_t CAMERA_X;
     extern int16_t CAMERA_Y;
     extern int16_t CAMERA_X_PREVIOUS;

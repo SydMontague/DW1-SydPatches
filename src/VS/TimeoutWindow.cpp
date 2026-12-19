@@ -77,7 +77,7 @@ namespace
 
     dtl::array<AtlasString, 6> getStrings()
     {
-        auto font = getAtlasVanilla();
+        const auto& font = getAtlasVanilla();
         return {{
             getAtlasVanilla().render("Damage", LABEL1_SETTING),
             getAtlasVanilla().render("Done", LABEL2_SETTING),
