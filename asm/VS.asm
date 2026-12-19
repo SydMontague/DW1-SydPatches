@@ -30,7 +30,7 @@
 .endarea
 
 .org 0x80064bbc
-.area 0x80069334-., 0
+.area 0x8006cdf8-., 0
   .importobj "compiled/VSEFEViewCommands.lib"
   .importobj "compiled/VSEFEScreenFade.lib"
   .importobj "compiled/VSEFEAttackCollision.lib"
@@ -53,11 +53,6 @@
   .importobj "compiled/VSEFEHitEntity.lib"
   .importobj "compiled/VSEFETexturedQuad.lib"
   .importobj "compiled/VSEFEDiscardOperands.lib"
-  .notice "VS EFE rendering, camera, movement, queries and operand discards space left: " + (0x80069334-.) + " bytes"
-.endarea
-
-.org 0x800693b0
-.area 0x8006cdf8-., 0
   .importobj "compiled/VSEFEBoneTransform.lib"
   .importobj "compiled/VSEFERotation.lib"
   .importobj "compiled/VSEFETargetCollision.lib"
@@ -83,7 +78,9 @@
   .importobj "compiled/VSEFEArithmetic.lib"
   .importobj "compiled/VSEFEInitialize.lib"
   .importobj "compiled/VSEFECompatibility.lib"
-  .notice "VS EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x8006cdf8-.) + " bytes"
+  .importobj "compiled/VSEFERandom.lib"
+  .importobj "compiled/VSEFEDebug.lib"
+  .notice "VS EFE commands, rendering and interpreter space left: " + (0x8006cdf8-.) + " bytes"
 .endarea
 
 .org 0x8006cf14
@@ -148,6 +145,12 @@
 ; EFE technique compatibility
 .org 0x80070b48
   .word VS_checkTechCompatibility
+
+; EFE random range and debug output
+.org 0x80070c90
+  .word VS_getRandomInRange
+.org 0x80070c98
+  .word VS_printDebugValue
 
 ; EFE operand discards
 .org 0x80070ba0

@@ -24,7 +24,7 @@
 .endarea
 
 .org 0x800663c8
-.area 0x8006ac58-., 0
+.area 0x8006e74c-., 0
   .importobj "compiled/BTLEFEViewCommands.lib"
   .importobj "compiled/BTLEFEScreenFade.lib"
   .importobj "compiled/BTLEFEAttackCollision.lib"
@@ -47,11 +47,6 @@
   .importobj "compiled/BTLEFEHitEntity.lib"
   .importobj "compiled/BTLEFETexturedQuad.lib"
   .importobj "compiled/BTLEFEDiscardOperands.lib"
-  .notice "BTL EFE rendering, camera, movement, queries and operand discards space left: " + (0x8006ac58-.) + " bytes"
-.endarea
-
-.org 0x8006acd4
-.area 0x8006e74c-., 0
   .importobj "compiled/BTLEFEBoneTransform.lib"
   .importobj "compiled/BTLEFERotation.lib"
   .importobj "compiled/BTLEFETargetCollision.lib"
@@ -77,7 +72,9 @@
   .importobj "compiled/BTLEFEArithmetic.lib"
   .importobj "compiled/BTLEFEInitialize.lib"
   .importobj "compiled/BTLEFECompatibility.lib"
-  .notice "BTL EFE transforms, sprites, subeffects, interpreter and compatibility space left: " + (0x8006e74c-.) + " bytes"
+  .importobj "compiled/BTLEFERandom.lib"
+  .importobj "compiled/BTLEFEDebug.lib"
+  .notice "BTL EFE commands, rendering and interpreter space left: " + (0x8006e74c-.) + " bytes"
 .endarea
 
 .org 0x8006e868
@@ -114,6 +111,12 @@
 ; EFE technique compatibility
 .org 0x80073300
   .word BTL_checkTechCompatibility
+
+; EFE random range and debug output
+.org 0x80073448
+  .word BTL_getRandomInRange
+.org 0x80073450
+  .word BTL_printDebugValue
 
 ; EFE operand discards
 .org 0x80073358
