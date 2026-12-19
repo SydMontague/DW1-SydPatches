@@ -3,8 +3,6 @@
 #include "../Math.hpp"
 #include "Operands.hpp"
 
-extern "C" int16_t EFE_ENTRY(calculateAttackHitPosition)(SVector* out, Entity* victim, Entity* source, int32_t radius);
-
 namespace
 {
     const auto& instancePosition()
@@ -38,7 +36,7 @@ namespace
         if (first == 0 || last == 0) return true;
         if (first & last) return false;
 
-        // Vanilla accepts endpoints in opposite regions, including opposite corners.
+        // Accept endpoints in opposite regions, including opposite corners.
         const auto sides = first | last;
         if (sides == (LEFT | RIGHT) || sides == (BELOW | ABOVE) || sides == (LEFT | RIGHT | BELOW | ABOVE)) return true;
 
@@ -46,7 +44,7 @@ namespace
         const uint32_t dy      = end.y - start.y;
         const auto side        = [&](int32_t x, int32_t y) { return dx * (y - start.y) - dy * (x - start.x); };
         const auto firstCorner = side(min.x, min.y);
-        // Vanilla tests the signed low word of each product, including when it wraps.
+        // Test the signed low word of each product, including when it wraps.
         return static_cast<int32_t>(firstCorner * side(max.x, min.y)) < 0 ||
                static_cast<int32_t>(firstCorner * side(min.x, max.y)) < 0 ||
                static_cast<int32_t>(firstCorner * side(max.x, max.y)) < 0;
@@ -89,15 +87,25 @@ namespace
         }
     }
 
-    void applyPositionedHit(DigimonEntity* victim, int32_t radius, int32_t height)
+    void applyPositionedHit(DigimonEntity* victim, const DigimonData& species, int32_t hitY)
     {
         victim->stats.isHit = true;
-        SVector position{};
-        EFE_ENTRY(calculateAttackHitPosition)(&position, victim, EFE_CURRENT_SUBEFFECT->sourceEntity, radius);
-        position.y = height;
+
+        const auto& source   = EFE_CURRENT_SUBEFFECT->sourceEntity->posData->location;
+        const auto& location = victim->posData->location;
+        const int16_t dx     = source.x - location.x;
+        const int16_t dz     = source.z - location.z;
+        SVector rotation{0, static_cast<int16_t>((atan(dz, dx) + 0x800) & 0xFFF), 0};
+        Matrix matrix;
+        libgte_RotMatrixZYX(&rotation, &matrix);
+
+        SVector position{0, static_cast<int16_t>(-species.height), species.radius};
+        libgte_ApplyMatrixSV(&matrix, &position, &position);
+        position.x += static_cast<int16_t>(location.x);
+        position.y = hitY;
+        position.z += static_cast<int16_t>(location.z);
         queueHit(EFE_HIT_ENTITY_INDEX, position, EFE_SUBEFFECT_INDEX);
     }
-
 } // namespace
 
 extern "C"
@@ -137,7 +145,7 @@ extern "C"
             const auto dx        = static_cast<uint32_t>(position[0]) - location.x;
             const auto dz        = static_cast<uint32_t>(position[2]) - location.z;
             if (EFEHelpers::sumOfSquares(dx, dz) > EFEHelpers::sumOfSquares(species->radius, radius)) continue;
-            applyPositionedHit(victim, species->radius, -species->height / 2);
+            applyPositionedHit(victim, *species, -species->height / 2);
             *hit = 1;
         }
     }
@@ -163,7 +171,7 @@ extern "C"
             const Position min{static_cast<int16_t>(location.x - radius), static_cast<int16_t>(location.z - radius)};
             const Position max{static_cast<int16_t>(location.x + radius), static_cast<int16_t>(location.z + radius)};
             if (!lineIntersectsBounds(start, end, min, max) || position[1] < -species->height - extents[1]) continue;
-            applyPositionedHit(victim, radius, position[1]);
+            applyPositionedHit(victim, *species, position[1]);
             *hit = 1;
             return;
         }

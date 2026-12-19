@@ -143,8 +143,6 @@
   jal atan
 .org 0x8005c42c
   jal atan
-.org 0x8006e79c
-  jal atan
 
 .org 0x8006eef0
   jal lerp
@@ -357,8 +355,6 @@
   jal atan
 .org 0x80064414
   jal atan
-.org 0x80076d78
-  jal atan
 
 .org 0x8005ac64
   jal lerp
@@ -498,8 +494,6 @@
 .org 0x8005bf9c
   jal atan
 .org 0x8005c01c
-  jal atan
-.org 0x8006ce48
   jal atan
 
 .org 0x80059ee0
