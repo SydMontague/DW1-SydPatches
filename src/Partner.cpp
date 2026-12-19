@@ -1989,7 +1989,7 @@ extern "C"
             if (poop.size == 0) continue;
             if (poop.map != CURRENT_SCREEN) continue;
 
-            SVector rotation = POOP_ROTATION_MATRIX;
+            SVector rotation{};
             Vector translation;
             Vector scale;
 

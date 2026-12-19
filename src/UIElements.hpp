@@ -224,3 +224,5 @@ extern "C"
     void renderUIBoxBorder(RECT* size, int32_t layer);
     void renderHorizontalLine(int32_t boxId, int32_t posX, int32_t posY, int32_t length);
 }
+
+void renderSelectorBox(int16_t posX, int16_t posY, int16_t width, int16_t height, int16_t depth);

@@ -59,7 +59,6 @@
 
 .org 0x8011d190
 .area 0x8012344c-.
-  .importobj "compiled/GameData.lib"
 ;;;
 ; Relocated game data start. 
 ; Everything placed in here must only be referenced from code that can deal with it changing its address.
@@ -87,6 +86,7 @@ NAMING_DATA:
 ; override some menu data
 .org 0x80123860
 .area 0x80124c0c-.
+  .importobj "compiled/GameData.lib"
 
   .notice "Empty space left: " + (0x80124c0c-.) + " bytes"
   .fill 0x80124c0c-.
@@ -123,6 +123,13 @@ NAMING_DATA:
 
   .notice "Empty space left: " + (0x8012ffc4-.) + " bytes"
   .fill 0x8012ffc4-.
+.endarea
+
+; override some triangle menu data
+.org 0x801340e4
+.area 0x80134338-., 0
+
+  .notice "Empty space left: " + (0x80134338-.) + " bytes"
 .endarea
 
 ;;; Not caves, uninitialized memory

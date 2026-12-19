@@ -11,6 +11,14 @@
 
 namespace
 {
+    struct SelectionSpriteCoords
+    {
+        uint8_t uMin;
+        uint8_t uMax;
+        uint8_t vMin;
+        uint8_t vMax;
+    };
+
     void finishLine(void* nextPacket, uint32_t mode, int32_t order)
     {
         if (mode != 0) {
@@ -23,7 +31,61 @@ namespace
         }
         libgs_GsSetWorkBase(nextPacket);
     }
+
+    void renderSprite(SelectionSpriteCoords uv,
+                      int16_t posX,
+                      int16_t posY,
+                      int16_t width,
+                      int16_t height,
+                      int16_t depth)
+    {
+
+        POLY_FT4* prim = reinterpret_cast<POLY_FT4*>(libgs_GsGetWorkBase());
+        libgpu_SetPolyFT4(prim);
+        prim->u0 = uv.uMin;
+        prim->v0 = uv.vMin;
+        prim->u1 = uv.uMax;
+        prim->v1 = uv.vMin;
+        prim->u2 = uv.uMin;
+        prim->v2 = uv.vMax;
+        prim->u3 = uv.uMax;
+        prim->v3 = uv.vMax;
+
+        setPosDataPolyFT4(prim, posX, posY, width, height);
+        prim->r0    = 128;
+        prim->g0    = 128;
+        prim->b0    = 128;
+        prim->tpage = getTPage(0, 0, 896, 448);
+        prim->clut  = getClut(0x100, 0x1FC);
+        libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + depth, prim);
+        libgs_GsSetWorkBase(prim + 1);
+    }
 } // namespace
+
+void renderSelectorBox(int16_t posX, int16_t posY, int16_t width, int16_t height, int16_t depth)
+{
+    constexpr SelectionSpriteCoords SELECTION_BOX_SPRITES[] = {
+        {0, 4, 251, 255},
+        {4, 0, 251, 255},
+        {0, 4, 255, 251},
+        {4, 0, 255, 251},
+        {4, 8, 251, 255},
+        {4, 8, 251, 255},
+        {8, 12, 252, 255},
+        {11, 7, 252, 255}, // reversed UVs to mirror the texture for the correct color order
+    };
+
+    // clang-format off
+    renderSprite(SELECTION_BOX_SPRITES[0], posX,             posY,          4,         4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[1], posX + width,     posY,          4,         4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[2], posX,             posY + height, 4,         4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[3], posX + width,     posY + height, 4,         4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[4], posX + 4,         posY,          width - 3, 4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[5], posX + 4,         posY + height, width - 3, 4,        depth);
+    renderSprite(SELECTION_BOX_SPRITES[6], posX,             posY + 3,      4,         height-1, depth);
+    renderSprite(SELECTION_BOX_SPRITES[7], posX + width + 1, posY + 3,      4,         height-1, depth);
+    // clang-format on
+}
 
 extern "C"
 {
