@@ -390,9 +390,6 @@
 .definelabel EFE_SLOT_BASE,    0x80134d10
 .definelabel EFE_FILE_CURSOR,  0x80134d14
 .definelabel EFE_SOUND_RECORDS, 0x80139ad0
-.definelabel BTL_calculateAttackHitPosition, 0x8006e74c
-.definelabel STD_calculateAttackHitPosition, 0x80076d28
-.definelabel VS_calculateAttackHitPosition, 0x8006cdf8
 .definelabel EFE_FILE_BASE, 0x80134d18
 .definelabel EFE_SLOT_INDEX, 0x80134cd4
 .definelabel EFE_SUBEFFECT_INDEX, 0x80134cd0
