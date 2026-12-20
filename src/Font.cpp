@@ -12,6 +12,7 @@ namespace
     constexpr uint32_t RENDER_ROWS      = 32;
     constexpr uint32_t RENDER_AREA_SIZE = RENDER_COLS * RENDER_ROWS;
 
+    int32_t textUploadStatus              = 0;
     uint32_t RENDER_AREA_POINTER          = 0;
     uint8_t RENDER_AREA[RENDER_AREA_SIZE] = {0};
 
@@ -145,6 +146,14 @@ extern "C"
         .getCodePoint  = getCodePointVanilla,
     };
 
+    [[gnu::optimize("Os")]]
+    void finishDrawing(bool onlyIfTextPending)
+    {
+        if (onlyIfTextPending && textUploadStatus == 0) return;
+        // A failed wait leaves the upload pending. The final frame wait always runs.
+        textUploadStatus = libgpu_DrawSync(0);
+    }
+
     uint16_t drawStringNew2(Font* font, const char* string, int16_t start_x, int16_t start_y)
     {
         return drawStringNew(font, reinterpret_cast<const uint8_t*>(string), start_x, start_y);
@@ -174,9 +183,11 @@ extern "C"
         }
 
         libgpu_LoadImage(&rect, reinterpret_cast<uint32_t*>(render_area));
+        textUploadStatus = 1;
         return width;
     }
 
+    [[gnu::optimize("Os")]]
     void renderStringNew(int32_t colorId,
                          int16_t posX,
                          int16_t posY,
