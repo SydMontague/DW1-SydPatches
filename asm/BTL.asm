@@ -3,28 +3,13 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x80064a80
-.area 0x80064eac-., 0
+.area 0x8006ed24-., 0
   .importobj "compiled/BTLEFEFrame.lib"
-  .notice "BTL EFE tick/render space left: " + (0x80064eac-.) + " bytes"
-.endarea
-
-.org 0x80064eac
-.area 0x80066198-., 0
   .importobj "compiled/BTLEFELifecycle.lib"
   .importobj "compiled/BTLEFEParticles.lib"
   .importobj "compiled/BTLEFEUVAnimation.lib"
   .importobj "compiled/BTLEFESound.lib"
-  .notice "BTL EFE lifecycle, particles, UV animation and sound space left: " + (0x80066198-.) + " bytes"
-.endarea
-
-.org 0x800661d8
-.area 0x80066348-., 0
   .importobj "compiled/BTLEFESlotScript.lib"
-  .notice "BTL EFE slot operations space left: " + (0x80066348-.) + " bytes"
-.endarea
-
-.org 0x800663c8
-.area 0x8006ed24-., 0
   .importobj "compiled/BTLEFEViewCommands.lib"
   .importobj "compiled/BTLEFEScreenFade.lib"
   .importobj "compiled/BTLEFEAttackCollision.lib"
@@ -75,7 +60,7 @@
   .importobj "compiled/BTLEFERandom.lib"
   .importobj "compiled/BTLEFEDebug.lib"
   .importobj "compiled/BTLEFERun.lib"
-  .notice "BTL EFE commands, rendering and interpreter space left: " + (0x8006ed24-.) + " bytes"
+  .notice "BTL EFE engine, commands and rendering space left: " + (0x8006ed24-.) + " bytes"
 .endarea
 
 .org 0x8006ffb4
@@ -277,10 +262,6 @@
   .word BTL_divideVectorByScalar
 .org 0x80073548
   .word BTL_maskVectorByScalar
-
-; BTL_loadNextEFEFile
-.org 0x800661d0
-  j BTL_loadNextEFEFile
 
 ; BTL_removeEFEEngine
 .org 0x80059050

@@ -1,4 +1,5 @@
 #pragma once
+#include "extern/dtl/optional.hpp"
 #include "extern/dw1.hpp"
 #include "extern/stddef.hpp"
 
@@ -62,6 +63,20 @@ struct VRAMModeCoords
 
 constexpr auto SCREEN_WIDTH  = 320;
 constexpr auto SCREEN_HEIGHT = 240;
+
+template<typename T>
+concept SearchableByIndex = requires(const T& entries, size_t i, const typename T::value_type& value) {
+    requires dtl::is_same_v<decltype(entries.size()), size_t>;
+    static_cast<bool>(entries[i] == value);
+};
+
+template<SearchableByIndex T>
+constexpr dtl::optional<size_t> findIndex(const T& entries, const typename T::value_type& value)
+{
+    for (size_t i = 0; i < entries.size(); ++i)
+        if (entries[i] == value) return i;
+    return dtl::nullopt;
+}
 
 template<size_t size = 256, typename... Args>
 constexpr dtl::array<uint8_t, size> format(const char* format, Args... args)

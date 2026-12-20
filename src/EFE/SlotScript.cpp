@@ -2,7 +2,7 @@
 
 namespace
 {
-    constexpr int32_t SLOT_COUNT = sizeof(EFE_LOADED_MOVE_DATA) / sizeof(EFE_LOADED_MOVE_DATA[0]);
+    constexpr int32_t SLOT_COUNT = EFE_LOADED_MOVE_DATA.size();
 } // namespace
 
 extern "C"

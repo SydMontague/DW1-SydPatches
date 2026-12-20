@@ -434,7 +434,6 @@
 .definelabel BTL_initializeFinisherAuraModel, 0x8007087c
 .definelabel BTL_initializeConfusionEffect, 0x8006f3c0
 .definelabel BTL_initializeStunEffect, 0x8006fdc4
-.definelabel BTL_loadMoveEFE, 0x80066198
 .definelabel BTL_appendMoveLearnedText, 0x80062d70
 .definelabel BTL_tickBattleEndText, 0x80062f58
 .definelabel BTL_renderBattleEndText, 0x8006306c
@@ -520,7 +519,6 @@
 .definelabel VS__addTimer, 0x8005b2fc
 .definelabel VS__addHPMPBar, 0x8006206c
 .definelabel VS__addCommandBar, 0x8005fb5c
-.definelabel VS__loadMoveEFE, 0x80064950
 .definelabel VS__addBattleTextIn, 0x80060a6c
 .definelabel VS__addBattleTextOut, 0x8006136c
 .definelabel VS__removeBattleTextIn, 0x80061360

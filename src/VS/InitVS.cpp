@@ -148,7 +148,7 @@ namespace
             }
         }
         moves[moveCount] = -1;
-        VS__loadMoveEFE(moves.data(), outMoves.data(), &isBusy);
+        VS_loadMoveEFE(moves.data(), outMoves.data(), &isBusy);
         while (isBusy > 0)
             tickFileReadQueue();
 

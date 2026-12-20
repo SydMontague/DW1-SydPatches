@@ -115,15 +115,18 @@ for mode in BTL STD VS; do
                 ScreenOverlay ScreenSprite ScrollingBackground TexturedQuad Trigonometry VectorGeometry ViewCommands WireframeBox; do
         "$MIPS_CXX" "EFE/${unit}.cpp" -o "../compiled/${mode}EFE${unit}.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     done
-    # DG Dimension centers the live camera. Battle still draws on the field tiles at their saved origin.
-    origin_suffix=""
-    if [[ $mode == BTL ]]; then origin_suffix="_COPY"; fi
+    # Battle draws on field tiles at their saved origin. Only the arenas capture a palette for screen fades.
+    if [[ $mode == BTL ]]; then
+        origin_suffix="_COPY"
+        arena=false
+    else
+        origin_suffix=""
+        arena=true
+    fi
     "$MIPS_CXX" EFE/WireframeGrid.cpp -o "../compiled/${mode}EFEWireframeGrid.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name" \
         "-DEFE_DRAWING_OFFSET_X=DRAWING_OFFSET_X${origin_suffix}" "-DEFE_DRAWING_OFFSET_Y=DRAWING_OFFSET_Y${origin_suffix}"
     bindings=(
-        -DEFE_loadNextFile=${mode}_loadNextEFEFile
-        -DEFE_setupLoadedFile=${mode}_setupLoadedEFEFile
-        -DEFE_handleLoadedFile=${mode}_handleEFEFileLoaded
+        "-DEFE_ENTRY(name)=${mode}_##name"
         -DEFE_dispatchOpcode=${mode}_dispatchEFEOpcode
         -DEFE_tickEngine=${mode}_tickEFEEngine
         -DEFE_renderEngine=${mode}_renderEFEEngine
@@ -142,13 +145,13 @@ for mode in BTL STD VS; do
         -DEFE_clearSoundChannels=${mode}_clearEFESoundChannels
         -DEFE_stopSounds=${mode}_stopEFESounds
     )
-    "$MIPS_CXX" EFE/Loading.cpp EFE/Engine.cpp \
+    "$MIPS_CXX" EFE/Loading.cpp EFE/Engine.cpp "-DEFE_ARENA=$arena" \
         -o "../compiled/${mode}EFELifecycle.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Frame.cpp -o "../compiled/${mode}EFEFrame.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Initialize.cpp -o "../compiled/${mode}EFEInitialize.lib" $FLAGS "${bindings[@]}"
-    "$MIPS_CXX" EFE/Sound.cpp -o "../compiled/${mode}EFESound.lib" $FLAGS "${bindings[@]}" "-DEFE_ENTRY(name)=${mode}_##name"
+    "$MIPS_CXX" EFE/Sound.cpp -o "../compiled/${mode}EFESound.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/UVAnimation.cpp -o "../compiled/${mode}EFEUVAnimation.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
-    "$MIPS_CXX" EFE/SlotScript.cpp -o "../compiled/${mode}EFESlotScript.lib" $FLAGS "${bindings[@]}" "-DEFE_ENTRY(name)=${mode}_##name"
+    "$MIPS_CXX" EFE/SlotScript.cpp -o "../compiled/${mode}EFESlotScript.lib" $FLAGS "${bindings[@]}"
 done
 
 cd -

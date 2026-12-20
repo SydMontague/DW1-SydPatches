@@ -23,7 +23,7 @@ extern "C"
     void VS__addHPMPBar(int32_t player);
     void VS__addCommandBar(int32_t player);
     uint8_t* VS_initializeEFEEngine(uint8_t*);
-    void VS__loadMoveEFE(int16_t* moves, int16_t* effectIds, int8_t* isLoaded);
+    void VS_loadMoveEFE(const int16_t* moves, int16_t* effectIds, int8_t* status);
     void VS__addBattleTextIn();
     void VS__addBattleTextOut();
     void VS__removeBattleTextIn();
