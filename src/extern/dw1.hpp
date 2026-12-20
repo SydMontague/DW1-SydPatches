@@ -1859,7 +1859,7 @@ extern "C"
     extern ModelComponent NPC_MODEL[5];
     extern ModelComponent EFE_MODEL[16];
     extern int32_t NPC_MODEL_TAKEN[5];
-    extern int32_t EFE_MODEL_TAKEN[16];
+    extern dtl::array<int32_t, 16> EFE_MODEL_TAKEN;
     extern uint8_t TEXTURE_BUFFER[];
     extern GsTMDFunction GS_TMD_MAP[64];
     extern Vector STORED_TAMER_POS;
@@ -1909,7 +1909,7 @@ extern "C"
     extern int16_t EFE_CURRENT_OPCODE;
     extern uint8_t* EFE_SCRIPT_BASE;
     extern uint8_t SOME_IMAGE_DATA[3584];
-    extern int16_t EFE_LOADED_MOVE_DATA[16];
+    extern dtl::array<int16_t, 16> EFE_LOADED_MOVE_DATA;
     extern int16_t EFE_LOAD_STATE;
     extern uint8_t EFE_SCRIPT_MEM1_DATA[128];
     extern LocalMapObject LOCAL_MAP_OBJECTS[180];

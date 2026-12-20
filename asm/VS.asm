@@ -9,28 +9,13 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x80063238
-.area 0x80063664-., 0
+.area 0x8006d394-., 0
   .importobj "compiled/VSEFEFrame.lib"
-  .notice "VS EFE tick/render space left: " + (0x80063664-.) + " bytes"
-.endarea
-
-.org 0x80063664
-.area 0x80064950-., 0
   .importobj "compiled/VSEFELifecycle.lib"
   .importobj "compiled/VSEFEParticles.lib"
   .importobj "compiled/VSEFEUVAnimation.lib"
   .importobj "compiled/VSEFESound.lib"
-  .notice "VS EFE lifecycle, particles, UV animation and sound space left: " + (0x80064950-.) + " bytes"
-.endarea
-
-.org 0x800649cc
-.area 0x80064b3c-., 0
   .importobj "compiled/VSEFESlotScript.lib"
-  .notice "VS EFE slot operations space left: " + (0x80064b3c-.) + " bytes"
-.endarea
-
-.org 0x80064bbc
-.area 0x8006d394-., 0
   .importobj "compiled/VSEFEViewCommands.lib"
   .importobj "compiled/VSEFEScreenFade.lib"
   .importobj "compiled/VSEFEAttackCollision.lib"
@@ -81,7 +66,7 @@
   .importobj "compiled/VSEFERandom.lib"
   .importobj "compiled/VSEFEDebug.lib"
   .importobj "compiled/VSEFERun.lib"
-  .notice "VS EFE commands, rendering and interpreter space left: " + (0x8006d394-.) + " bytes"
+  .notice "VS EFE engine, commands and rendering space left: " + (0x8006d394-.) + " bytes"
 .endarea
 
 .org 0x8006e624
@@ -315,10 +300,6 @@
   .word VS_divideVectorByScalar
 .org 0x80070d90
   .word VS_maskVectorByScalar
-
-; VS_loadNextEFEFile
-.org 0x800649ac
-  jal VS_loadNextEFEFile
 
 ; VS_startEFE
 .org 0x8005d528

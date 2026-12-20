@@ -31,8 +31,6 @@ namespace EFEOperands
         return reinterpret_cast<T*>(pop());
     }
 
-    // setupLoadedEFEFile runs up to four instructions per callback, then returns.
-    // Its instruction pointer and stack must persist between callback invocations.
     inline void loadImmediate()
     {
         EFE_SCRIPT_REGISTER = getWord(1);

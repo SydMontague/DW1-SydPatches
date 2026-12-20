@@ -9,6 +9,7 @@ extern "C"
     void setupEntityMatrix(int32_t entityId);
     void setEntityPosition(int32_t entityId, int32_t posX, int32_t posY, int32_t posZ);
     void setEntityRotation(int32_t entityId, int32_t rotX, int32_t rotY, int32_t rotZ);
+    void updateTMDTextureData(TMDModel* model, uint32_t tpage, uint32_t pixelX, uint32_t pixelY, uint32_t clutPage);
     void loadMMD(DigimonType digimonType, EntityType entityType);
     void renderWireframed(GsDOBJ2* obj, int32_t wireFrameShare);
     ModelComponent* getEntityModelComponent(int32_t instance, EntityType entityType);

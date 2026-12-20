@@ -27,7 +27,7 @@ extern "C"
     void BTL_initializeConfusionEffect(void*);
     void BTL_initializeStunEffect(void*);
     void BTL_initializeEFEEngine(void*);
-    void BTL_loadMoveEFE(int16_t* moves, int16_t* effectIds, int8_t* isLoaded);
+    void BTL_loadMoveEFE(const int16_t* moves, int16_t* effectIds, int8_t* status);
     void BTL_appendMoveLearnedText(int move);
     void BTL_tickBattleEndText();
     void BTL_renderBattleEndText(int32_t layer);

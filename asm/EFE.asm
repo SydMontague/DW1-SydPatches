@@ -85,9 +85,6 @@
 .org 0x8007abac
   .word EFE_createFlash
 
-.org 0x8006e89c
-  jal EFE_downloadSomeImage
-
 ; STD_loadEFEImmediate
 .org 0x8007ae20
   .word STD_loadEFEImmediate
@@ -168,9 +165,6 @@
 
 .org 0x80070bd8
   .word EFE_createFlash
-
-.org 0x8006496c
-  jal EFE_downloadSomeImage
 
 ; VS_loadEFEImmediate
 .org 0x80070e4c

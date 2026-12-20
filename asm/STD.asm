@@ -3,28 +3,13 @@
 
 ; Shared EFE source is emitted only in this owning overlay.
 .org 0x8006d168
-.area 0x8006d594-., 0
+.area 0x800772c4-., 0
   .importobj "compiled/STDEFEFrame.lib"
-  .notice "STD EFE tick/render space left: " + (0x8006d594-.) + " bytes"
-.endarea
-
-.org 0x8006d594
-.area 0x8006e880-., 0
   .importobj "compiled/STDEFELifecycle.lib"
   .importobj "compiled/STDEFEParticles.lib"
   .importobj "compiled/STDEFEUVAnimation.lib"
   .importobj "compiled/STDEFESound.lib"
-  .notice "STD EFE lifecycle, particles, UV animation and sound space left: " + (0x8006e880-.) + " bytes"
-.endarea
-
-.org 0x8006e8fc
-.area 0x8006ea6c-., 0
   .importobj "compiled/STDEFESlotScript.lib"
-  .notice "STD EFE slot operations space left: " + (0x8006ea6c-.) + " bytes"
-.endarea
-
-.org 0x8006eaec
-.area 0x800772c4-., 0
   .importobj "compiled/STDEFEViewCommands.lib"
   .importobj "compiled/STDEFEScreenFade.lib"
   .importobj "compiled/STDEFEAttackCollision.lib"
@@ -75,7 +60,7 @@
   .importobj "compiled/STDEFERandom.lib"
   .importobj "compiled/STDEFEDebug.lib"
   .importobj "compiled/STDEFERun.lib"
-  .notice "STD EFE commands, rendering and interpreter space left: " + (0x800772c4-.) + " bytes"
+  .notice "STD EFE engine, commands and rendering space left: " + (0x800772c4-.) + " bytes"
 .endarea
 
 .org 0x80078554
@@ -282,9 +267,9 @@
 .org 0x8007ad64
   .word STD_maskVectorByScalar
 
-; STD_loadNextEFEFile
-.org 0x8006e8dc
-  jal STD_loadNextEFEFile
+; STD_loadMoveEFE
+.org 0x8005f164
+  jal STD_loadMoveEFE
 
 ; STD_removeEFEEngine
 .org 0x80060a84
