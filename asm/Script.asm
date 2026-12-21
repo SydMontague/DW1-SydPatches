@@ -73,11 +73,6 @@
 .org 0x8010c6e0
   jal showMapHeadTextbox
 
-;.org 0x800fcfa0
-;  jal flipTextboxPage
-.org 0x8010a02c
-  jal flipTextboxPage
-
 ;.org 0x800fca24
 ;  jal showMapheadSelection
 ;.org 0x80109d80

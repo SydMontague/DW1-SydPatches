@@ -1,4 +1,3 @@
-.definelabel updateNamingPreview,       0x8010aa60
 .definelabel clearTextSubArea,          0x8010cbc4
 .definelabel drawString,                0x8010cf24
 .definelabel clearTextArea,             0x8010cb90
@@ -24,6 +23,8 @@
 .definelabel gameClearSave,             0x801139ac
 
 
+.definelabel NAMING_BOX_FLAG, 0x80134f8e
+.definelabel NAMING_BUFFER, 0x801b1d1c
 .definelabel ITEM_KEEPER_ACTIVE_SIDE, 0x80134f90
 .definelabel JUKEBOX_ENTRIES, 0x801303b8
 .definelabel JUKEBOX_SELECTED_TRACK, 0x80134f8f

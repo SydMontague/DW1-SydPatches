@@ -28,10 +28,10 @@
 ;  jal getEntityScreenPos
 ;.org 0x80109c6c
 ;  jal getEntityScreenPos
-.org 0x80109e14
-  jal getEntityScreenPos
-.org 0x80109f38
-  jal getEntityScreenPos
+;.org 0x80109e14
+;  jal getEntityScreenPos
+;.org 0x80109f38
+;  jal getEntityScreenPos
 
 .close
 

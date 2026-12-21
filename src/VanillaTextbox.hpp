@@ -1,4 +1,5 @@
 #pragma once
+#include "Math.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/stddef.hpp"
@@ -22,3 +23,4 @@ extern "C"
 }
 
 void closeTextbox(int32_t id, RECT* final);
+ScreenPos getJijimonPosition();

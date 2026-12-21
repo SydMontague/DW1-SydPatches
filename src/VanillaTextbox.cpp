@@ -327,14 +327,6 @@ namespace
         if (TEXTBOX_SHOULD_RENDER) renderConfirmPrompt(0);
     }
 
-    ScreenPos getJijimonPosition()
-    {
-        for (const auto* entity : ENTITY_TABLE.table) {
-            if (entity->type == DigimonType::JIJIMON) return getScreenPosition(*entity, 1);
-        }
-
-        return {};
-    }
 } // namespace
 
 extern "C"
@@ -616,4 +608,13 @@ void closeTextbox(int32_t id, RECT* final)
     else
         removeAnimatedUIBox(id, final);
     clearTextboxLineCount(id);
+}
+
+ScreenPos getJijimonPosition()
+{
+    for (const auto* entity : ENTITY_TABLE.table) {
+        if (entity->type == DigimonType::JIJIMON) return getScreenPosition(*entity, 1);
+    }
+
+    return {};
 }

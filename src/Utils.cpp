@@ -43,27 +43,17 @@ extern "C"
         return string;
     }
 
-    int32_t jis_len(const uint8_t* str)
+    void jis_strncpy(uint8_t* dest, const uint8_t* src, int32_t byte_cnt)
     {
-        int32_t glyphs = 0;
-        int32_t bytes  = 0;
-
-        while (str[0] != 0) {
-            glyphs++;
-            bytes += jis_is_two_byte(str[0]) + 1;
-            str += jis_is_two_byte(str[0]) + 1;
+        auto count = 0;
+        while (src[count] != 0) {
+            auto size = jis_is_two_byte(src[count]) + 1;
+            if (count + size >= byte_cnt) break;
+            count += size;
         }
-        asm volatile("move $v1, %0\n\t" : : "r"(bytes));
 
-        return glyphs;
-    }
-
-    void jis_strncpy(uint8_t* dest, uint8_t* src, int32_t byte_cnt)
-    {
-        uint8_t* end = dest + byte_cnt;
-        strncpy(dest, src, byte_cnt);
-        end[-1] = 0;
-        if (!jis_is_two_byte(end[-2])) end[-2] = 0;
+        strncpy(dest, src, count);
+        dest[count] = 0;
     }
 
     void clearTextSubArea2(int16_t x, int16_t y, int16_t width, int16_t height)
@@ -86,6 +76,20 @@ extern "C"
 
         return size;
     }
+}
+
+Pair<int32_t, int32_t> jis_len(const uint8_t* str)
+{
+    int32_t glyphs = 0;
+    int32_t bytes  = 0;
+
+    while (str[0] != 0) {
+        glyphs++;
+        bytes += jis_is_two_byte(str[0]) + 1;
+        str += jis_is_two_byte(str[0]) + 1;
+    }
+
+    return {glyphs, bytes};
 }
 
 void* operator new(size_t size)

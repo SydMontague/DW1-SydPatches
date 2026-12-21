@@ -95,24 +95,24 @@
 ;  jal isKeyDown
 ;.org 0x8010998c
 ;  jal isKeyDown
-.org 0x8010a0bc
-  jal isKeyDown
-.org 0x8010a0f4
-  jal isKeyDown
-.org 0x8010a2f8
-  jal isKeyDown
-.org 0x8010a324
-  jal isKeyDown
-.org 0x8010a344
-  jal isKeyDown
-.org 0x8010a370
-  jal isKeyDown
-.org 0x8010a39c
-  jal isKeyDown
-.org 0x8010a3c8
-  jal isKeyDown
-.org 0x8010a3ec
-  jal isKeyDown
+;.org 0x8010a0bc
+;  jal isKeyDown
+;.org 0x8010a0f4
+;  jal isKeyDown
+;.org 0x8010a2f8
+;  jal isKeyDown
+;.org 0x8010a324
+;  jal isKeyDown
+;.org 0x8010a344
+;  jal isKeyDown
+;.org 0x8010a370
+;  jal isKeyDown
+;.org 0x8010a39c
+;  jal isKeyDown
+;.org 0x8010a3c8
+;  jal isKeyDown
+;.org 0x8010a3ec
+;  jal isKeyDown
 
 ;.org 0x800fab80
 ;  jal isXPressedAfterDialogue
@@ -138,8 +138,8 @@
 ;  jal isXPressedAfterDialogue
 ;.org 0x80109838
 ;  jal isXPressedAfterDialogue
-.org 0x8010a064
-  jal isXPressedAfterDialogue
+;.org 0x8010a064
+;  jal isXPressedAfterDialogue
 
 ;.org 0x800fc6a0
 ;  jal setInputRepeatMask

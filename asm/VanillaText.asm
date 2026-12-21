@@ -39,18 +39,18 @@
 ;  jal renderString
 ;.org 0x80109b28
 ;  jal renderString
-.org 0x8010a50c
-  jal renderString
-.org 0x8010a59c
-  jal renderString
-.org 0x8010a62c
-  jal renderString
-.org 0x8010a704
-  jal renderString
-.org 0x8010b454
-  jal renderString
-.org 0x8010b4a8
-  jal renderString
+;.org 0x8010a50c
+;  jal renderString
+;.org 0x8010a59c
+;  jal renderString
+;.org 0x8010a62c
+;  jal renderString
+;.org 0x8010a704
+;  jal renderString
+;.org 0x8010b454
+;  jal renderString
+;.org 0x8010b4a8
+;  jal renderString
 
 
 ;.org 0x80100d74
@@ -71,13 +71,6 @@
 ;  jal swapShortBytes
 ;.org 0x8010cfe8
 ;  jal swapShortBytes
-
-;.org 0x800ff288
-;  jal drawString2
-;.org 0x800ffb30
-;  jal drawString2
-.org 0x8010ab1c
-  jal drawString2
 
 .close 
 

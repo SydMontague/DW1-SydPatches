@@ -1705,6 +1705,7 @@ extern "C"
     extern EvolutionPath EVO_PATHS_DATA[];
     extern EvoRequirements EVO_REQ_DATA[];
 
+    extern dtl::array<uint8_t, 20> NAMING_BUFFER;
     extern dtl::array<JukeboxEntry, 63> JUKEBOX_ENTRIES;
     extern uint8_t JUKEBOX_SELECTED_TRACK;
     extern dtl::array<BirdraTarget, 6> BIRDRA_TRANSPORT_TARGETS;
@@ -2052,6 +2053,7 @@ extern "C"
     extern uint8_t SCRIPT_SECTION;
     // TODO: should be array to array<uint8_t, 64>, but we might want to get rid of it entirely
     extern dtl::array<uint8_t, 64 * 21> TEXTBOX_LINES_BUFFER;
+    extern uint8_t NAMING_BOX_FLAG;
 
     // TODO can be relocated
     extern dtl::array<uint8_t, 2048> MEDAL_MESH;

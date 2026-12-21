@@ -46,12 +46,12 @@
 .endarea
 
 .org 0x800ec520
-.area 0x80109dac-.
+.area 0x8010b648-.
   .importobj "compiled/CustomUI.lib"
   .importobj "compiled/Cave5.lib"
 
-  .notice "Cave5 Empty space left: " + (0x80109dac-.) + " bytes"
-  .fill 0x80109dac-.
+  .notice "Cave5 Empty space left: " + (0x8010b648-.) + " bytes"
+  .fill 0x8010b648-.
 .endarea
 
 ;;; Initialized memory, in vanilla only for data
@@ -72,8 +72,6 @@ EVO_GAINS_DATA:
   .include "asm/EvoGains.asm"
 EVO_PATHS_DATA:
   .include "asm/EvoPaths.asm"
-NAMING_DATA:
-  .include "asm/NamingData.asm"
 
 .align 4
   .importobj "compiled/utils.lib"
@@ -123,6 +121,12 @@ NAMING_DATA:
 
   .notice "Empty space left: " + (0x8012ffc4-.) + " bytes"
   .fill 0x8012ffc4-.
+.endarea
+
+.org 0x80130438
+.area 0x801307e0-., 0
+
+  .notice "Empty space left: " + (0x801307e0-.) + " bytes"
 .endarea
 
 ; override some triangle menu data

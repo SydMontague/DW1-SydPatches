@@ -15,7 +15,7 @@ extern "C"
     void inputInit();
 }
 
-bool isKeyDownPolled(InputButtons button);
-bool isKeyDownPolledP2(InputButtons button);
-bool isKeyPressed(InputButtons button);
+bool isKeyDownPolled(uint16_t button);
+bool isKeyDownPolledP2(uint16_t button);
+bool isKeyPressed(uint16_t button);
 void setFreshDialogue();

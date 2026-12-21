@@ -143,12 +143,12 @@
 ;  jal drawLine2P
 ;.org 0x800ff660
 ;  jal drawLine2P
-.org 0x8010b5c4
-  jal drawLine2P
-.org 0x8010b5f4
-  jal drawLine2P
-.org 0x8010b624
-  jal drawLine2P
+;.org 0x8010b5c4
+;  jal drawLine2P
+;.org 0x8010b5f4
+;  jal drawLine2P
+;.org 0x8010b624
+;  jal drawLine2P
 
 
 ;.org 0x800e5e78
@@ -260,10 +260,10 @@
 ;  jal setPosDataPolyFT4
 ;.org 0x80101554
 ;  jal setPosDataPolyFT4
-.org 0x8010b310
-  jal setPosDataPolyFT4
-.org 0x8010b348
-  jal setPosDataPolyFT4
+;.org 0x8010b310
+;  jal setPosDataPolyFT4
+;.org 0x8010b348
+;  jal setPosDataPolyFT4
 
 .close
 

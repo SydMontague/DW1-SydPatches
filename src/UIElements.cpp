@@ -87,15 +87,22 @@ void renderSelectorBox(int16_t posX, int16_t posY, int16_t width, int16_t height
     // clang-format on
 }
 
+void renderVerticalSeperator(int16_t posX, int16_t posY, int16_t length, int32_t layer, RGB8 color)
+{
+    drawLine2P(UILINE_COLORS[0].asUint32(), posX + 0, posY, posX + 0, posY + length - 1, layer, 0);
+    drawLine2P(color.asUint32(), posX + 1, posY, posX + 1, posY + length - 1, layer, 0);
+    drawLine2P(UILINE_COLORS[0].asUint32(), posX + 2, posY, posX + 2, posY + length - 1, layer, 0);
+}
+
+void renderHorizontalSeperator(int16_t posX, int16_t posY, int16_t length, int32_t layer, RGB8 color)
+{
+    drawLine2P(UILINE_COLORS[0].asUint32(), posX, posY, posX + length - 1, posY, layer, 0);
+    drawLine2P(color.asUint32(), posX, posY + 1, posX + length - 1, posY + 1, layer, 0);
+    drawLine2P(UILINE_COLORS[0].asUint32(), posX, posY + 2, posX + length - 1, posY + 2, layer, 0);
+}
+
 extern "C"
 {
-    constexpr dtl::array<RGB8, 5> UILINE_COLORS = {{
-        {.red = 8, .green = 8, .blue = 8},       // 2, 2, 2
-        {.red = 132, .green = 239, .blue = 250}, // 144, 217, 250
-        {.red = 74, .green = 159, .blue = 197},
-        {.red = 180, .green = 150, .blue = 105},
-        {.red = 105, .green = 135, .blue = 160},
-    }};
 
     void renderRectPolyFT4(int16_t posX,
                            int16_t posY,
@@ -167,10 +174,8 @@ extern "C"
         const auto yBase = UI_BOX_DATA[boxId].finalPos.y + posY;
         const auto xBase = UI_BOX_DATA[boxId].finalPos.x + posX;
         const auto layer = 6 - boxId;
-
-        drawLine2P(UILINE_COLORS[0].asUint32(), xBase, yBase, xBase + length - 1, yBase, layer, 0);
-        drawLine2P(UILINE_COLORS[4].asUint32(), xBase, yBase + 1, xBase + length - 1, yBase + 1, layer, 0);
-        drawLine2P(UILINE_COLORS[0].asUint32(), xBase, yBase + 2, xBase + length - 1, yBase + 2, layer, 0);
+        // vanilla uses line color 4, which is inconsistent with the border color it is supposed to extend
+        renderHorizontalSeperator(xBase, yBase, length, layer);
     }
 
     void renderVerticalLine(int32_t boxId, int32_t posX, int32_t posY, int32_t length)
@@ -178,10 +183,8 @@ extern "C"
         const auto yBase = UI_BOX_DATA[boxId].finalPos.y + posY;
         const auto xBase = UI_BOX_DATA[boxId].finalPos.x + posX;
         const auto layer = 6 - boxId;
-
-        drawLine2P(UILINE_COLORS[0].asUint32(), xBase + 0, yBase, xBase + 0, yBase + length - 1, layer, 0);
-        drawLine2P(UILINE_COLORS[4].asUint32(), xBase + 1, yBase, xBase + 1, yBase + length - 1, layer, 0);
-        drawLine2P(UILINE_COLORS[0].asUint32(), xBase + 2, yBase, xBase + 2, yBase + length - 1, layer, 0);
+        // vanilla uses line color 4, which is inconsistent with the border color it is supposed to extend
+        renderVerticalSeperator(xBase, yBase, length, layer);
     }
 
     void renderTextSprite2(TextSprite& entry, int32_t offsetX, int32_t offsetY)
@@ -393,10 +396,6 @@ extern "C"
         {.uvX = 0x7C, .uvV = 0x94, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
     };
 
-    constexpr uint32_t BORDER_BLACK  = 0x080808; // 0x020202
-    constexpr uint32_t BORDER_COLOR1 = 0xcea400; // 0xc59f4a
-    constexpr uint32_t BORDER_COLOR2 = 0xffef84; // 0xfad990
-
     static void tickUIBox(int32_t instanceId)
     {
         if (UI_BOX_DATA[instanceId].state != 1 && UI_BOX_DATA[instanceId].state != 4) return;
@@ -417,25 +416,25 @@ extern "C"
         auto yMin = size->y;
         auto yMax = size->y + size->height - 3;
 
-        drawLine2P(BORDER_BLACK, xMin + 4, yMin + 0, xMax + 0, yMin + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 4, yMin + 0, xMax + 0, yMin + 0, layer, 0);
         // drawLine2P(BORDER_COLOR1, xMin + 4, yMin + 1, xMax + 0, yMin + 1, layer, 0);
-        drawLine2P(BORDER_COLOR2, xMin + 4, yMin + 1, xMax + 0, yMin + 1, layer, 0);
-        drawLine2P(BORDER_BLACK, xMin + 4, yMin + 2, xMax + 0, yMin + 2, layer, 0);
+        drawLine2P(UILINE_COLORS[1].asUint32(), xMin + 4, yMin + 1, xMax + 0, yMin + 1, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 4, yMin + 2, xMax + 0, yMin + 2, layer, 0);
 
-        drawLine2P(BORDER_BLACK, xMin + 4, yMax + 0, xMax + 0, yMax + 0, layer, 0);
-        drawLine2P(BORDER_COLOR2, xMin + 4, yMax + 1, xMax + 0, yMax + 1, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 4, yMax + 0, xMax + 0, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[1].asUint32(), xMin + 4, yMax + 1, xMax + 0, yMax + 1, layer, 0);
         // drawLine2P(BORDER_COLOR1, xMin + 4, yMax + 2, xMax + 0, yMax + 2, layer, 0);
-        drawLine2P(BORDER_BLACK, xMin + 4, yMax + 2, xMax + 0, yMax + 2, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 4, yMax + 2, xMax + 0, yMax + 2, layer, 0);
 
-        drawLine2P(BORDER_BLACK, xMin + 0, yMin + 4, xMin + 0, yMax + 0, layer, 0);
-        drawLine2P(BORDER_COLOR1, xMin + 1, yMin + 4, xMin + 1, yMax + 0, layer, 0);
-        drawLine2P(BORDER_COLOR2, xMin + 2, yMin + 4, xMin + 2, yMax + 0, layer, 0);
-        drawLine2P(BORDER_BLACK, xMin + 3, yMin + 4, xMin + 3, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 0, yMin + 4, xMin + 0, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[5].asUint32(), xMin + 1, yMin + 4, xMin + 1, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[1].asUint32(), xMin + 2, yMin + 4, xMin + 2, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMin + 3, yMin + 4, xMin + 3, yMax + 0, layer, 0);
 
-        drawLine2P(BORDER_BLACK, xMax + 0, yMin + 4, xMax + 0, yMax + 0, layer, 0);
-        drawLine2P(BORDER_COLOR2, xMax + 1, yMin + 4, xMax + 1, yMax + 0, layer, 0);
-        drawLine2P(BORDER_COLOR1, xMax + 2, yMin + 4, xMax + 2, yMax + 0, layer, 0);
-        drawLine2P(BORDER_BLACK, xMax + 3, yMin + 4, xMax + 3, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMax + 0, yMin + 4, xMax + 0, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[1].asUint32(), xMax + 1, yMin + 4, xMax + 1, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[5].asUint32(), xMax + 2, yMin + 4, xMax + 2, yMax + 0, layer, 0);
+        drawLine2P(UILINE_COLORS[0].asUint32(), xMax + 3, yMin + 4, xMax + 3, yMax + 0, layer, 0);
     }
 
     static void renderUIBoxStatic(int32_t instanceId)
@@ -450,13 +449,10 @@ extern "C"
         // horizontal line
         // TODO deprecate, this line should be drawn by the render func
         if ((data.features & 1) != 0) {
-            auto minX  = data.finalPos.x + 3;
-            auto maxX  = data.finalPos.x + data.finalPos.width - 3;
-            auto baseY = data.finalPos.y + 13;
-
-            drawLine2P(BORDER_BLACK, minX, baseY + 0, maxX, baseY + 0, layer, 0);
-            drawLine2P(BORDER_COLOR2, minX, baseY + 1, maxX, baseY + 1, layer, 0);
-            drawLine2P(BORDER_BLACK, minX, baseY + 2, maxX, baseY + 2, layer, 0);
+            const auto minX  = data.finalPos.x + 3;
+            const auto width = data.finalPos.width - 6;
+            const auto baseY = data.finalPos.y + 13;
+            renderHorizontalSeperator(minX, baseY, data.finalPos.width - 6, layer);
         }
 
         // scroll bar
