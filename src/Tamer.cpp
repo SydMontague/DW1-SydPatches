@@ -39,8 +39,6 @@
 #include "extern/libgpu.hpp"
 #include "extern/libgte.hpp"
 
-static void tickTamerWaypoints();
-
 namespace
 {
     BattleCommand operator+(BattleCommand self, int32_t increase)

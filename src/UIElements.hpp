@@ -184,7 +184,6 @@ extern "C"
                        RenderFunction renderFunc);
     bool isUIBoxAvailable(int32_t id);
     void closeUIBoxIfOpen(int32_t instanceId);
-    void renderMenuTab(int32_t posX, int32_t width, bool isActive);
     void renderBox(int16_t posX,
                    int16_t posY,
                    uint16_t width,
