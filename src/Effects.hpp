@@ -8,6 +8,13 @@ extern "C"
     void renderParticleFlash(ParticleFlashData* data);
     void translateConditionFXToEntity(Entity* entity, SVector* out);
     void renderSprite(GsSPRITE* sprite, int16_t x, int16_t y, uint32_t distance, int32_t scaleX, int32_t scaleY);
+    void renderTMDModel(TMDModel* model,
+                        int32_t objId,
+                        GsCOORDINATE2* baseCoord,
+                        GsCOORDINATE2* superCoord,
+                        Vector* translation,
+                        SVector* rotation,
+                        Vector* scale);
     void renderFXParticle(SVector* pos, int16_t scale, const RGB8* color);
     void addFXPrim(POLY_FT4* prim, int16_t x, int16_t y, uint32_t scaleX, int16_t scaleY, uint32_t distance);
 }

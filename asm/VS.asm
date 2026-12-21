@@ -7,9 +7,9 @@
   .notice "VS move start space left: " + (0x8005d120-.) + " bytes"
 .endarea
 
-; Shared EFE source is emitted only in this owning overlay.
+; Shared combat sources are emitted only in this owning overlay.
 .org 0x80063238
-.area 0x8006d394-., 0
+.area 0x8006dbac-., 0
   .importobj "compiled/VSEFEFrame.lib"
   .importobj "compiled/VSEFELifecycle.lib"
   .importobj "compiled/VSEFEParticles.lib"
@@ -66,7 +66,8 @@
   .importobj "compiled/VSEFERandom.lib"
   .importobj "compiled/VSEFEDebug.lib"
   .importobj "compiled/VSEFERun.lib"
-  .notice "VS EFE engine, commands and rendering space left: " + (0x8006d394-.) + " bytes"
+  .importobj "compiled/VSStatusEffects.lib"
+  .notice "VS EFE and status effects space left: " + (0x8006dbac-.) + " bytes"
 .endarea
 
 .org 0x8006e624
@@ -86,6 +87,42 @@
   .notice "VS retired wireframe edges and radial wave UVs space left: " + (0x80070f74-.) + " bytes"
   .fill 0x80070f74-.
 .endarea
+
+.org 0x80070f80
+.area 0x80070fb4-.
+  .notice "VS retired bubble sprite and confusion scale space left: " + (0x80070fb4-.) + " bytes"
+  .fill 0x80070fb4-.
+.endarea
+
+.org 0x80072fc0
+.area 0x800730b0-.
+  .notice "VS retired poison and confusion pools space left: " + (0x800730b0-.) + " bytes"
+  .fill 0x800730b0-.
+.endarea
+
+; VS_initializePoisonBubble
+.org 0x80056e2c
+  jal VS_initializePoisonBubble
+
+; VS_addPoisonEffect
+.org 0x8005dc30
+  jal VS_addPoisonEffect
+
+; VS_removePoisonEffect
+.org 0x8005dd90
+  jal VS_removePoisonEffect
+
+; VS_initializeConfusionEffect
+.org 0x80056e38
+  jal VS_initializeConfusionEffect
+
+; VS_addConfusionEffect
+.org 0x8005dc40
+  jal VS_addConfusionEffect
+
+; VS_removeConfusionEffect
+.org 0x8005dda0
+  jal VS_removeConfusionEffect
 
 ; VS__combatMain
 .org 0x80058238

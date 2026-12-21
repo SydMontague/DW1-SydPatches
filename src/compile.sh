@@ -104,8 +104,9 @@ for mode in STD VS; do
     "$MIPS_CXX" EFE/ArenaFixedCamera.cpp -o "../compiled/${mode}EFECameraCommands.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
 done
 
-# Shared engine source, emitted only in its owning overlay.
+# Shared combat sources, emitted only in their owning overlay.
 for mode in BTL STD VS; do
+    "$MIPS_CXX" StatusEffects.cpp -o "../compiled/${mode}StatusEffects.lib" $FLAGS "-DSTATUS_ENTRY(name)=${mode}_##name"
     "$MIPS_CXX" "${mode}/EFEControl.cpp" -o "../compiled/${mode}EFEControl.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     "$MIPS_CXX" EFE/Arithmetic.cpp -o "../compiled/${mode}EFEArithmetic.lib" $FLAGS \
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator
