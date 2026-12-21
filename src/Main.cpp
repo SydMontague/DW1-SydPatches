@@ -137,7 +137,6 @@ namespace
     {
         initTimestamp();
         initCustomUI();
-        fillItemTable();
     }
 
     void initializeHeap()
