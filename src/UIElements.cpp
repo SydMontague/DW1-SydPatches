@@ -4,6 +4,7 @@
 #include "Helper.hpp"
 #include "Math.hpp"
 #include "Sound.hpp"
+#include "UIBox.hpp"
 #include "Utils.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
@@ -59,6 +60,150 @@ namespace
         prim->clut  = getClut(0x100, 0x1FC);
         libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + depth, prim);
         libgs_GsSetWorkBase(prim + 1);
+    }
+
+    void tickUIBox(int32_t instanceId)
+    {
+        if (UI_BOX_DATA[instanceId].state != 1 && UI_BOX_DATA[instanceId].state != 4) return;
+        if (UI_BOX_DATA[instanceId].tick == nullptr) return;
+
+        UI_BOX_DATA[instanceId].tick(instanceId);
+    }
+
+    void renderUIBoxStatic(int32_t instanceId)
+    {
+        auto& data       = UI_BOX_DATA[instanceId];
+        const auto layer = 6 - instanceId;
+
+        if (data.render != nullptr) data.render(instanceId);
+
+        renderUIBoxBorder(&data.finalPos, layer);
+
+        // horizontal line
+        // TODO deprecate, this line should be drawn by the render func
+        if ((data.features & 1) != 0) {
+            const auto minX  = data.finalPos.x + 3;
+            const auto width = data.finalPos.width - 6;
+            const auto baseY = data.finalPos.y + 13;
+            renderHorizontalSeperator(minX, baseY, data.finalPos.width - 6, layer);
+        }
+
+        // scroll bar
+        if ((data.features & 4) != 0) {
+            auto minX = data.finalPos.x;
+            auto minY = data.finalPos.y;
+            auto maxX = data.finalPos.x + data.finalPos.width;
+            auto maxY = data.finalPos.y + data.finalPos.height;
+
+            drawLine3P(0x020202, maxX - 13, maxY - 10, maxX - 13, minY + 13, maxX - 6, minY + 13, layer, 0);
+            drawLine3P(0xa08769, maxX - 6, minY + 14, maxX - 6, maxY - 10, maxX - 12, maxY - 10, layer, 0);
+
+            auto barHeight = data.finalPos.height - 25;
+            auto rowHeight = (barHeight * data.visibleRows) / data.totalRows;
+            auto rowOffset =
+                data.finalPos.y + 14 + ((barHeight - rowHeight) * data.rowOffset) / (data.totalRows - data.visibleRows);
+            auto barStart = rowOffset + rowHeight;
+
+            drawLine3P(0x020202, maxX - 7, rowOffset, maxX - 7, barStart, maxX - 13, barStart, layer, 0);
+            drawLine3P(0xa08769, maxX - 12, barStart, maxX - 12, rowOffset, maxX - 6, rowOffset, layer, 0);
+
+            POLY_F4* prim = reinterpret_cast<POLY_F4*>(libgs_GsGetWorkBase());
+            libgpu_SetPolyF4(prim);
+            prim[0].r0 = 0x5b;
+            prim[0].g0 = 0x70;
+            prim[0].b0 = 0x80;
+            prim[0].x0 = maxX - 11;
+            prim[0].x1 = maxX - 7;
+            prim[0].x2 = maxX - 11;
+            prim[0].x3 = maxX - 7;
+            prim[0].y0 = rowOffset + 1;
+            prim[0].y1 = rowOffset + 1;
+            prim[0].y2 = rowOffset + rowHeight;
+            prim[0].y3 = rowOffset + rowHeight;
+            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + layer, prim);
+
+            libgpu_SetPolyF4(prim + 1);
+            prim[1].r0 = 0x35;
+            prim[1].g0 = 0x4b;
+            prim[1].b0 = 0x5c;
+            prim[1].x0 = maxX - 12;
+            prim[1].x1 = maxX - 6;
+            prim[1].x2 = maxX - 12;
+            prim[1].x3 = maxX - 6;
+            prim[1].y0 = minY + 14;
+            prim[1].y1 = minY + 14;
+            prim[1].y2 = maxY - 10;
+            prim[1].y3 = maxY - 10;
+            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + layer, prim + 1);
+            libgs_GsSetWorkBase(prim + 2);
+        }
+
+        GsBOXF box;
+        if ((data.features & 2) != 0)
+            box.attribute = 0x40000000;
+        else
+            box.attribute = 0;
+
+        auto color = data.color == 1 ? UIBox::DEFAULT_COLOR : RGB8{};
+        box.r      = color.red;
+        box.g      = color.green;
+        box.b      = color.blue;
+        box.x      = data.finalPos.x + 4;
+        box.y      = data.finalPos.y + 3;
+        box.width  = data.finalPos.width - 8;
+        box.height = data.finalPos.height - 3;
+        libgs_GsSortBoxFill(&box, ACTIVE_ORDERING_TABLE, layer);
+    }
+
+    void renderUIBoxAnim(int32_t instanceId, int32_t frame)
+    {
+        auto& data       = UI_BOX_DATA[instanceId];
+        const auto layer = 6 - instanceId;
+
+        if (data.state == 3 && data.frame == 4) playSound(0, 1);
+
+        auto startMinX = data.startPos.x;
+        auto startMaxX = data.startPos.x + data.startPos.width;
+        auto startMinY = data.startPos.y;
+        auto startMaxY = data.startPos.y + data.startPos.height;
+
+        auto finalMinX = data.finalPos.x;
+        auto finalMaxX = data.finalPos.x + data.finalPos.width;
+        auto finalMinY = data.finalPos.y;
+        auto finalMaxY = data.finalPos.y + data.finalPos.height;
+
+        auto diffMinX = frame * (finalMinX - startMinX);
+        auto diffMaxX = frame * (finalMaxX - startMaxX);
+        auto diffMinY = frame * (finalMinY - startMinY);
+        auto diffMaxY = frame * (finalMaxY - startMaxY);
+
+        auto x1 = startMinX + (diffMinX / 4);
+        auto x2 = startMaxX + (diffMaxX / 4);
+        auto y1 = startMinY + (diffMinY / 4);
+        auto y2 = startMaxY + (diffMaxY / 4);
+
+        drawLine3P(0x808080, x1, y1, x2, y1, x2, y2, layer, 0);
+        drawLine3P(0x808080, x2, y2, x1, y2, x1, y1, layer, 0);
+    }
+
+    void renderUIBoxAnimated(int32_t instanceId)
+    {
+        auto& data = UI_BOX_DATA[instanceId];
+
+        if (data.state == 2 || data.state == 3) {
+            auto currentFrame = 0;
+            if (data.state == 2)
+                currentFrame = data.frame++;
+            else
+                currentFrame = --data.frame;
+
+            renderUIBoxAnim(instanceId, currentFrame);
+            if (data.frame > 4) data.state = 1;
+            if (data.frame == 0) removeStaticUIBox(instanceId);
+        }
+        else {
+            renderUIBoxStatic(instanceId);
+        }
     }
 } // namespace
 
@@ -354,18 +499,6 @@ extern "C"
         renderBorderBox(posX, posY, width, height, 0x020202, 0xa08769, 0x35, 0x4B, 0x5C, order);
     }
 
-    void renderMenuTab(int32_t posX, int32_t width, bool isActive)
-    {
-        auto height = isActive ? 15 : 16;
-
-        renderRectPolyFT4(posX, -104, 7, height, 0xD4, 0x8C, 5, getClut(0x60, 0x1EC), 5, isActive);
-
-        for (int32_t i = 0; i < (width - 14) / 4; i++)
-            renderRectPolyFT4(posX + 7 + i * 4, -104, 4, height, 0xE2, 0x8C, 5, getClut(0x60, 0x1EC), 5, isActive);
-
-        renderRectPolyFT4(posX + width - 9, -104, 7, height, 0xDB, 0x8C, 5, getClut(0x60, 0x1EC), 5, isActive);
-    }
-
     void IconSprite::render(int32_t layer) const
     {
         renderRectPolyFT4(posX, posY, width, height, uvX, uvY, texture_page, clut, layer, 0);
@@ -389,23 +522,15 @@ extern "C"
         drawLine2P(color1, x3, y3 + 1, x4, y4 + 1, layer, 0);
     }
 
-    constexpr Sprite BORDER_CORNER_SPRITES[] = {
-        {.uvX = 0x78, .uvV = 0x90, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
-        {.uvX = 0x7C, .uvV = 0x90, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
-        {.uvX = 0x78, .uvV = 0x94, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
-        {.uvX = 0x7C, .uvV = 0x94, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
-    };
-
-    static void tickUIBox(int32_t instanceId)
-    {
-        if (UI_BOX_DATA[instanceId].state != 1 && UI_BOX_DATA[instanceId].state != 4) return;
-        if (UI_BOX_DATA[instanceId].tick == nullptr) return;
-
-        UI_BOX_DATA[instanceId].tick(instanceId);
-    }
-
     void renderUIBoxBorder(RECT* size, int32_t layer)
     {
+        static constexpr Sprite BORDER_CORNER_SPRITES[] = {
+            {.uvX = 0x78, .uvV = 0x90, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
+            {.uvX = 0x7C, .uvV = 0x90, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
+            {.uvX = 0x78, .uvV = 0x94, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
+            {.uvX = 0x7C, .uvV = 0x94, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},
+        };
+
         BORDER_CORNER_SPRITES[0].render(size->x, size->y, layer, 0);
         BORDER_CORNER_SPRITES[1].render(size->x + size->width - 4, size->y, layer, 0);
         BORDER_CORNER_SPRITES[2].render(size->x, size->y + size->height - 4, layer, 0);
@@ -435,149 +560,6 @@ extern "C"
         drawLine2P(UILINE_COLORS[1].asUint32(), xMax + 1, yMin + 4, xMax + 1, yMax + 0, layer, 0);
         drawLine2P(UILINE_COLORS[5].asUint32(), xMax + 2, yMin + 4, xMax + 2, yMax + 0, layer, 0);
         drawLine2P(UILINE_COLORS[0].asUint32(), xMax + 3, yMin + 4, xMax + 3, yMax + 0, layer, 0);
-    }
-
-    static void renderUIBoxStatic(int32_t instanceId)
-    {
-        auto& data       = UI_BOX_DATA[instanceId];
-        const auto layer = 6 - instanceId;
-
-        if (data.render != nullptr) data.render(instanceId);
-
-        renderUIBoxBorder(&data.finalPos, layer);
-
-        // horizontal line
-        // TODO deprecate, this line should be drawn by the render func
-        if ((data.features & 1) != 0) {
-            const auto minX  = data.finalPos.x + 3;
-            const auto width = data.finalPos.width - 6;
-            const auto baseY = data.finalPos.y + 13;
-            renderHorizontalSeperator(minX, baseY, data.finalPos.width - 6, layer);
-        }
-
-        // scroll bar
-        if ((data.features & 4) != 0) {
-            auto minX = data.finalPos.x;
-            auto minY = data.finalPos.y;
-            auto maxX = data.finalPos.x + data.finalPos.width;
-            auto maxY = data.finalPos.y + data.finalPos.height;
-
-            drawLine3P(0x020202, maxX - 13, maxY - 10, maxX - 13, minY + 13, maxX - 6, minY + 13, layer, 0);
-            drawLine3P(0xa08769, maxX - 6, minY + 14, maxX - 6, maxY - 10, maxX - 12, maxY - 10, layer, 0);
-
-            auto barHeight = data.finalPos.height - 25;
-            auto rowHeight = (barHeight * data.visibleRows) / data.totalRows;
-            auto rowOffset =
-                data.finalPos.y + 14 + ((barHeight - rowHeight) * data.rowOffset) / (data.totalRows - data.visibleRows);
-            auto barStart = rowOffset + rowHeight;
-
-            drawLine3P(0x020202, maxX - 7, rowOffset, maxX - 7, barStart, maxX - 13, barStart, layer, 0);
-            drawLine3P(0xa08769, maxX - 12, barStart, maxX - 12, rowOffset, maxX - 6, rowOffset, layer, 0);
-
-            POLY_F4* prim = reinterpret_cast<POLY_F4*>(libgs_GsGetWorkBase());
-            libgpu_SetPolyF4(prim);
-            prim[0].r0 = 0x5b;
-            prim[0].g0 = 0x70;
-            prim[0].b0 = 0x80;
-            prim[0].x0 = maxX - 11;
-            prim[0].x1 = maxX - 7;
-            prim[0].x2 = maxX - 11;
-            prim[0].x3 = maxX - 7;
-            prim[0].y0 = rowOffset + 1;
-            prim[0].y1 = rowOffset + 1;
-            prim[0].y2 = rowOffset + rowHeight;
-            prim[0].y3 = rowOffset + rowHeight;
-            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + layer, prim);
-
-            libgpu_SetPolyF4(prim + 1);
-            prim[1].r0 = 0x35;
-            prim[1].g0 = 0x4b;
-            prim[1].b0 = 0x5c;
-            prim[1].x0 = maxX - 12;
-            prim[1].x1 = maxX - 6;
-            prim[1].x2 = maxX - 12;
-            prim[1].x3 = maxX - 6;
-            prim[1].y0 = minY + 14;
-            prim[1].y1 = minY + 14;
-            prim[1].y2 = maxY - 10;
-            prim[1].y3 = maxY - 10;
-            libgpu_AddPrim(ACTIVE_ORDERING_TABLE->origin + layer, prim + 1);
-            libgs_GsSetWorkBase(prim + 2);
-        }
-
-        GsBOXF box;
-        if ((data.features & 2) != 0)
-            box.attribute = 0x40000000;
-        else
-            box.attribute = 0;
-
-        constexpr RGB8 boxColors[] = {
-            {0, 0, 0},
-            {45, 56, 64},
-            {0, 0, 0},
-            {0, 0, 0},
-            {0, 0, 0},
-        };
-
-        box.r      = boxColors[data.color].red;
-        box.g      = boxColors[data.color].green;
-        box.b      = boxColors[data.color].blue;
-        box.x      = data.finalPos.x + 4;
-        box.y      = data.finalPos.y + 3;
-        box.width  = data.finalPos.width - 8;
-        box.height = data.finalPos.height - 3;
-        libgs_GsSortBoxFill(&box, ACTIVE_ORDERING_TABLE, layer);
-    }
-
-    static void renderUIBoxAnim(int32_t instanceId, int32_t frame)
-    {
-        auto& data       = UI_BOX_DATA[instanceId];
-        const auto layer = 6 - instanceId;
-
-        if (data.state == 3 && data.frame == 4) playSound(0, 1);
-
-        auto startMinX = data.startPos.x;
-        auto startMaxX = data.startPos.x + data.startPos.width;
-        auto startMinY = data.startPos.y;
-        auto startMaxY = data.startPos.y + data.startPos.height;
-
-        auto finalMinX = data.finalPos.x;
-        auto finalMaxX = data.finalPos.x + data.finalPos.width;
-        auto finalMinY = data.finalPos.y;
-        auto finalMaxY = data.finalPos.y + data.finalPos.height;
-
-        auto diffMinX = frame * (finalMinX - startMinX);
-        auto diffMaxX = frame * (finalMaxX - startMaxX);
-        auto diffMinY = frame * (finalMinY - startMinY);
-        auto diffMaxY = frame * (finalMaxY - startMaxY);
-
-        auto x1 = startMinX + (diffMinX / 4);
-        auto x2 = startMaxX + (diffMaxX / 4);
-        auto y1 = startMinY + (diffMinY / 4);
-        auto y2 = startMaxY + (diffMaxY / 4);
-
-        drawLine3P(0x808080, x1, y1, x2, y1, x2, y2, layer, 0);
-        drawLine3P(0x808080, x2, y2, x1, y2, x1, y1, layer, 0);
-    }
-
-    static void renderUIBoxAnimated(int32_t instanceId)
-    {
-        auto& data = UI_BOX_DATA[instanceId];
-
-        if (data.state == 2 || data.state == 3) {
-            auto currentFrame = 0;
-            if (data.state == 2)
-                currentFrame = data.frame++;
-            else
-                currentFrame = --data.frame;
-
-            renderUIBoxAnim(instanceId, currentFrame);
-            if (data.frame > 4) data.state = 1;
-            if (data.frame == 0) removeStaticUIBox(instanceId);
-        }
-        else {
-            renderUIBoxStatic(instanceId);
-        }
     }
 
     void createStaticUIBox(int32_t id,
