@@ -1,9 +1,9 @@
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
 
-; Shared EFE source is emitted only in this owning overlay.
+; Shared combat sources are emitted only in this owning overlay.
 .org 0x8006d168
-.area 0x800772c4-., 0
+.area 0x80077adc-., 0
   .importobj "compiled/STDEFEFrame.lib"
   .importobj "compiled/STDEFELifecycle.lib"
   .importobj "compiled/STDEFEParticles.lib"
@@ -60,7 +60,8 @@
   .importobj "compiled/STDEFERandom.lib"
   .importobj "compiled/STDEFEDebug.lib"
   .importobj "compiled/STDEFERun.lib"
-  .notice "STD EFE engine, commands and rendering space left: " + (0x800772c4-.) + " bytes"
+  .importobj "compiled/STDStatusEffects.lib"
+  .notice "STD EFE and status effects space left: " + (0x80077adc-.) + " bytes"
 .endarea
 
 .org 0x80078554
@@ -80,6 +81,46 @@
   .notice "STD retired wireframe edges and radial wave UVs space left: " + (0x8007af48-.) + " bytes"
   .fill 0x8007af48-.
 .endarea
+
+.org 0x8007af54
+.area 0x8007af88-.
+  .notice "STD retired bubble sprite and confusion scale space left: " + (0x8007af88-.) + " bytes"
+  .fill 0x8007af88-.
+.endarea
+
+.org 0x8007fc20
+.area 0x8007fd10-.
+  .notice "STD retired poison and confusion pools space left: " + (0x8007fd10-.) + " bytes"
+  .fill 0x8007fd10-.
+.endarea
+
+; STD_initializePoisonBubble
+.org 0x80056dec
+  jal STD_initializePoisonBubble
+
+; STD_addPoisonEffect
+.org 0x8006624c
+  jal STD_addPoisonEffect
+
+; STD_removePoisonEffect
+.org 0x800663ac
+  jal STD_removePoisonEffect
+
+; STD_removeAllPoisonEffects
+.org 0x80060a14
+  jal STD_removeAllPoisonEffects
+
+; STD_initializeConfusionEffect
+.org 0x80056df8
+  jal STD_initializeConfusionEffect
+
+; STD_addConfusionEffect
+.org 0x8006625c
+  jal STD_addConfusionEffect
+
+; STD_removeConfusionEffect
+.org 0x800663bc
+  jal STD_removeConfusionEffect
 
 ; EFE technique compatibility
 .org 0x8007ab1c
