@@ -1,6 +1,7 @@
 
 #include "GameObjects.hpp"
 #include "Inventory.hpp"
+#include "ItemFunctions.hpp"
 #include "ItemSprite.hpp"
 #include "Map.hpp"
 #include "Model.hpp"
@@ -41,8 +42,7 @@ namespace
 
             THROWN_ITEM.time++;
             if (THROWN_ITEM.time > 23) {
-                if (ITEM_FUNCTIONS[static_cast<int32_t>(THROWN_ITEM.type)])
-                    ITEM_FUNCTIONS[static_cast<int32_t>(THROWN_ITEM.type)](THROWN_ITEM.type);
+                callItemFunction(THROWN_ITEM.type);
 
                 BTL_addItemParticles(&PARTNER_ENTITY);
                 removeThrownItem();

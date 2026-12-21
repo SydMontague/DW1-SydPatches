@@ -1248,8 +1248,7 @@ namespace
                 Tamer_setState(0);
                 setCameraFollowPlayer();
 
-                auto func = ITEM_FUNCTIONS[static_cast<uint32_t>(feedingItem)];
-                if (func) func(feedingItem);
+                callItemFunction(feedingItem);
 
                 // vanilla uses the inventory pointer to get the item type, but that's stupid
                 removeItem(feedingItem, 1);

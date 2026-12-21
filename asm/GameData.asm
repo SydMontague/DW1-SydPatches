@@ -90,6 +90,13 @@ EVO_PATHS_DATA:
   .fill 0x80124c0c-.
 .endarea
 
+; override item function table
+.org 0x80127c5c
+.area 0x80127eac-., 0
+
+  .notice "Empty space left: " + (0x80127eac-.) + " bytes"
+.endarea
+
 ; override map data
 .org 0x801289f4
 .area 0x801292d4

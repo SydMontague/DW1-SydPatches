@@ -1811,7 +1811,6 @@ extern "C"
     extern GsOT* ACTIVE_ORDERING_TABLE;
     extern PartnerEntity PARTNER_ENTITY;
     extern NPCEntity NPC_ENTITIES[8];
-    extern ItemFunction ITEM_FUNCTIONS[128];
     extern uint32_t IS_SCRIPT_PAUSED;
     extern int32_t NANIMON_TRIGGER;
     extern int16_t EVOLUTION_TARGET;
