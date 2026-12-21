@@ -36,17 +36,17 @@ namespace
     }
 } // namespace
 
-bool isKeyDownPolled(InputButtons button)
+bool isKeyDownPolled(uint16_t button)
 {
     return ((POLLED_INPUT & ~POLLED_INPUT_PREVIOUS) & button) != 0;
 }
 
-bool isKeyDownPolledP2(InputButtons button)
+bool isKeyDownPolledP2(uint16_t button)
 {
     return ((POLLED_INPUT & ~POLLED_INPUT_PREVIOUS) & (button << 0x10)) != 0;
 }
 
-bool isKeyPressed(InputButtons button)
+bool isKeyPressed(uint16_t button)
 {
     return (POLLED_INPUT & button) != 0;
 }

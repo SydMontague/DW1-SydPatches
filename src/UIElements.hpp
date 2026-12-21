@@ -4,6 +4,15 @@
 #include "extern/dw1.hpp"
 #include "extern/stddef.hpp"
 
+constexpr dtl::array<RGB8, 6> UILINE_COLORS = {{
+    {.red = 8, .green = 8, .blue = 8},       // 2, 2, 2
+    {.red = 132, .green = 239, .blue = 255}, // 144, 217, 250
+    {.red = 74, .green = 159, .blue = 197},
+    {.red = 180, .green = 150, .blue = 105},
+    {.red = 105, .green = 135, .blue = 160},
+    {.red = 0, .green = 164, .blue = 206},
+}};
+
 class SimpleTextSprite
 {
 private:
@@ -223,6 +232,13 @@ extern "C"
     void initializeUIBoxData();
     void renderUIBoxBorder(RECT* size, int32_t layer);
     void renderHorizontalLine(int32_t boxId, int32_t posX, int32_t posY, int32_t length);
+    void renderVerticalLine(int32_t boxId, int32_t posX, int32_t posY, int32_t length);
 }
 
+void renderHorizontalSeperator(int16_t posX,
+                               int16_t posY,
+                               int16_t length,
+                               int32_t layer,
+                               RGB8 color = UILINE_COLORS[1]);
+void renderVerticalSeperator(int16_t posX, int16_t posY, int16_t length, int32_t layer, RGB8 color = UILINE_COLORS[1]);
 void renderSelectorBox(int16_t posX, int16_t posY, int16_t width, int16_t height, int16_t depth);

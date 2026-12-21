@@ -257,30 +257,30 @@
 ;  jal playSound
 ;.org 0x80109928
 ;  jal playSound
-.org 0x8010a0e4
-  jal playSound
+;.org 0x8010a0e4
+;  jal playSound
 ;.org 0x8010a1d8
 ;  jal playSound
-.org 0x8010a27c
-  jal playSound
-.org 0x8010a2c8
-  jal playSound
-.org 0x8010a2e4
-  jal playSound
-.org 0x8010a314
-  jal playSound
-.org 0x8010a360
-  jal playSound
-.org 0x8010ab98
-  jal playSound
-.org 0x8010ad1c
-  j playSound
-.org 0x8010adec
-  j playSound
-.org 0x8010aea4
-  j playSound
-.org 0x8010af58
-  j playSound
+;.org 0x8010a27c
+;  jal playSound
+;.org 0x8010a2c8
+;  jal playSound
+;.org 0x8010a2e4
+;  jal playSound
+;.org 0x8010a314
+;  jal playSound
+;.org 0x8010a360
+;  jal playSound
+;.org 0x8010ab98
+;  jal playSound
+;.org 0x8010ad1c
+;  j playSound
+;.org 0x8010adec
+;  j playSound
+;.org 0x8010aea4
+;  j playSound
+;.org 0x8010af58
+;  j playSound
 .org 0x801103d8
   jal playSound
 .org 0x801122c0

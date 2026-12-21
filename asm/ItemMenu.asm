@@ -148,8 +148,8 @@
 ;  jal terminateString
 ;.org 0x800ff0d4
 ;  jal terminateString
-.org 0x8010ab08
-  jal terminateString
+;.org 0x8010ab08
+;  jal terminateString
 
 .org 0x8010b6bc
   jal fillRecycleShopItemList

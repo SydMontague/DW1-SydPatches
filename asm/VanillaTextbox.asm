@@ -30,10 +30,10 @@
 ;  jal registerTextbox
 ;.org 0x80109d00
 ;  jal registerTextbox
-.org 0x80109ea8
-  jal registerTextbox
-.org 0x80109fc4
-  jal registerTextbox
+;.org 0x80109ea8
+;  jal registerTextbox
+;.org 0x80109fc4
+;  jal registerTextbox
 
 ;.org 0x800fb0a8
 ;  jal triggerBoxCloseFlag
@@ -99,12 +99,12 @@
   jal triggerBoxCloseFlag
 .org 0x8010c6cc
   jal triggerBoxCloseFlag
-.org 0x8010c9a8
-  jal triggerBoxCloseFlag
+;.org 0x8010c9a8
+;  jal triggerBoxCloseFlag
 .org 0x8010c9b0
   jal triggerBoxCloseFlag
-.org 0x8010c9c8
-  jal triggerBoxCloseFlag
+;.org 0x8010c9c8
+;  jal triggerBoxCloseFlag
 .org 0x8010c9d0
   jal triggerBoxCloseFlag
 
@@ -136,10 +136,10 @@
 ;  jal createTextbox
 ;.org 0x80109ce8
 ;  jal createTextbox
-.org 0x80109e90
-  jal createTextbox
-.org 0x80109fac
-  jal createTextbox
+;.org 0x80109e90
+;  jal createTextbox
+;.org 0x80109fac
+;  jal createTextbox
 
 
 ;.org 0x800e6f2c

@@ -187,7 +187,7 @@ void AtlasFont::init(Font* f, int32_t x, int32_t y, int32_t maxWidth)
 
 int32_t AtlasFont::getWidth(const uint8_t* string) const
 {
-    auto size = jis_len(string);
+    auto size = jis_len(string).first;
     JISIterator itr{string};
     auto width = 0;
 
@@ -231,7 +231,7 @@ void AtlasFont::renderSlow(const char* string, int32_t depth, const RenderSettin
 void AtlasFont::renderSlow(const uint8_t* string, int32_t depth, const RenderSettings& settings) const
 {
     auto pos  = getPosition(string, settings);
-    auto size = jis_len(string);
+    auto size = jis_len(string).first;
     JISIterator itr{string};
 
     auto* prim2 = reinterpret_cast<SPRT*>(libgs_GsGetWorkBase());
@@ -258,7 +258,7 @@ AtlasString AtlasFont::render(const char* string, const RenderSettings& settings
 AtlasString AtlasFont::render(const uint8_t* string, const RenderSettings& settings) const
 {
     auto pos  = getPosition(string, settings);
-    auto size = jis_len(string);
+    auto size = jis_len(string).first;
     JISIterator itr{string};
     dtl::runtime_array<SPRT> data(size);
     auto totalWidth = 0;
