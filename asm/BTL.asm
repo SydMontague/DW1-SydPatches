@@ -3,7 +3,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80064a80
-.area 0x8006f53c-., 0
+.area 0x8006ffb4-., 0
   .importobj "compiled/BTLEFEFrame.lib"
   .importobj "compiled/BTLEFELifecycle.lib"
   .importobj "compiled/BTLEFEParticles.lib"
@@ -61,7 +61,7 @@
   .importobj "compiled/BTLEFEDebug.lib"
   .importobj "compiled/BTLEFERun.lib"
   .importobj "compiled/BTLStatusEffects.lib"
-  .notice "BTL EFE and status effects space left: " + (0x8006f53c-.) + " bytes"
+  .notice "BTL EFE and status effects space left: " + (0x8006ffb4-.) + " bytes"
 .endarea
 
 .org 0x8006ffb4
@@ -83,15 +83,15 @@
 .endarea
 
 .org 0x80073738
-.area 0x8007376c-.
-  .notice "BTL retired bubble sprite and confusion scale space left: " + (0x8007376c-.) + " bytes"
-  .fill 0x8007376c-.
+.area 0x8007380c-.
+  .notice "BTL retired status sprites and scales space left: " + (0x8007380c-.) + " bytes"
+  .fill 0x8007380c-.
 .endarea
 
 .org 0x80075040
-.area 0x80075130-.
-  .notice "BTL retired poison and confusion pools space left: " + (0x80075130-.) + " bytes"
-  .fill 0x80075130-.
+.area 0x80075234-.
+  .notice "BTL retired status effect pools space left: " + (0x80075234-.) + " bytes"
+  .fill 0x80075234-.
 .endarea
 
 ; BTL_addPoisonEffect
@@ -113,6 +113,18 @@
 ; BTL_removeConfusionEffect
 .org 0x8005e578
   jal BTL_removeConfusionEffect
+
+; BTL_addStunEffect
+.org 0x8005e42c
+  jal BTL_addStunEffect
+
+; BTL_removeStunEffect
+.org 0x8005e588
+  jal BTL_removeStunEffect
+
+; BTL_removeAllStunEffects
+.org 0x80058fb8
+  jal BTL_removeAllStunEffects
 
 ; EFE technique compatibility
 .org 0x80073300

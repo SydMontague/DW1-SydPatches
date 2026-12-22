@@ -3,7 +3,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x8006d168
-.area 0x80077adc-., 0
+.area 0x80078554-., 0
   .importobj "compiled/STDEFEFrame.lib"
   .importobj "compiled/STDEFELifecycle.lib"
   .importobj "compiled/STDEFEParticles.lib"
@@ -61,7 +61,7 @@
   .importobj "compiled/STDEFEDebug.lib"
   .importobj "compiled/STDEFERun.lib"
   .importobj "compiled/STDStatusEffects.lib"
-  .notice "STD EFE and status effects space left: " + (0x80077adc-.) + " bytes"
+  .notice "STD EFE and status effects space left: " + (0x80078554-.) + " bytes"
 .endarea
 
 .org 0x80078554
@@ -83,15 +83,15 @@
 .endarea
 
 .org 0x8007af54
-.area 0x8007af88-.
-  .notice "STD retired bubble sprite and confusion scale space left: " + (0x8007af88-.) + " bytes"
-  .fill 0x8007af88-.
+.area 0x8007b028-.
+  .notice "STD retired status sprites and scales space left: " + (0x8007b028-.) + " bytes"
+  .fill 0x8007b028-.
 .endarea
 
 .org 0x8007fc20
-.area 0x8007fd10-.
-  .notice "STD retired poison and confusion pools space left: " + (0x8007fd10-.) + " bytes"
-  .fill 0x8007fd10-.
+.area 0x8007fe14-.
+  .notice "STD retired status effect pools space left: " + (0x8007fe14-.) + " bytes"
+  .fill 0x8007fe14-.
 .endarea
 
 ; STD_initializePoisonBubble
@@ -121,6 +121,22 @@
 ; STD_removeConfusionEffect
 .org 0x800663bc
   jal STD_removeConfusionEffect
+
+; STD_initializeStunEffect
+.org 0x80056e04
+  jal STD_initializeStunEffect
+
+; STD_addStunEffect
+.org 0x80066270
+  jal STD_addStunEffect
+
+; STD_removeStunEffect
+.org 0x800663cc
+  jal STD_removeStunEffect
+
+; STD_removeAllStunEffects
+.org 0x80060a04
+  jal STD_removeAllStunEffects
 
 ; EFE technique compatibility
 .org 0x8007ab1c
