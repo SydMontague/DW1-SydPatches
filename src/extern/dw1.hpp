@@ -2073,10 +2073,6 @@ extern "C"
 
     void openSaveMachine();
     void gameClearSave();
-    void openMojyamonShop();
-    void openJukebox();
-    void tickBirdraTransport();
-    void tickItemKeeper();
     bool tickOpenSaveMachine();
     bool scriptTickMainMenu();
     void tickScriptedMovement(int32_t actorId);
