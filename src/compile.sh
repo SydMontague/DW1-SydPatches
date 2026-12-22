@@ -104,6 +104,8 @@ for mode in STD VS; do
     "$MIPS_CXX" EFE/ArenaFixedCamera.cpp -o "../compiled/${mode}EFECameraCommands.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
 done
 
+"$MIPS_CXX" BTL/ItemEffects.cpp -o ../compiled/BTLItemEffects.lib $FLAGS
+
 # Shared combat sources, emitted only in their owning overlay.
 for mode in BTL STD VS; do
     "$MIPS_CXX" StatusEffects.cpp -o "../compiled/${mode}StatusEffects.lib" $FLAGS "-DSTATUS_ENTRY(name)=${mode}_##name"

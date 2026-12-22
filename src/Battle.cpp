@@ -139,8 +139,8 @@ namespace
         waitUntil([&] { return isSoundBufferLoadingDone(lastId) == 0; });
 
         BTL_initializeBattleItemParticles();
-        BTL_initializeUnk3();
-        BTL_initializeUnk2();
+        BTL_initializeBuffDisk();
+        BTL_initializeBuffRings();
         BTL_initializeFinisherAuraModel(&BTL_EMBEDDED_TEXTURE1, &BTL_FINISHER_MODEL);
 
         if (!IS_PREDEFINED_BATTLE) Partner_tickCollision();
@@ -157,7 +157,7 @@ namespace
         if (!IS_PREDEFINED_BATTLE) Partner_tickCollision();
         loadBattleDataTick();
 
-        initializeBuffModel(reinterpret_cast<TMDModel*>(&BTL_BUFF_MODEL));
+        initializeBuffModel(&BTL_BUFF_MODEL);
 
         if (!IS_PREDEFINED_BATTLE) Partner_tickCollision();
         loadBattleDataTick();

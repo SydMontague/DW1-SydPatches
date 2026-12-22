@@ -3,7 +3,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80064a80
-.area 0x8007134c-., 0
+.area 0x80072d60-., 0
   .importobj "compiled/BTLEFEFrame.lib"
   .importobj "compiled/BTLEFELifecycle.lib"
   .importobj "compiled/BTLEFEParticles.lib"
@@ -62,7 +62,8 @@
   .importobj "compiled/BTLEFERun.lib"
   .importobj "compiled/BTLStatusEffects.lib"
   .importobj "compiled/BTLCombatEffects.lib"
-  .notice "BTL EFE and combat effects space left: " + (0x8007134c-.) + " bytes"
+  .importobj "compiled/BTLItemEffects.lib"
+  .notice "BTL EFE and combat effects space left: " + (0x80072d60-.) + " bytes"
 .endarea
 
 .org 0x8007364c
@@ -78,16 +79,32 @@
 .endarea
 
 .org 0x80073738
-.area 0x80073e48-.
-  .notice "BTL retired combat effect tables space left: " + (0x80073e48-.) + " bytes"
-  .fill 0x80073e48-.
+.area 0x80073e54-.
+  .notice "BTL retired combat effect tables space left: " + (0x80073e54-.) + " bytes"
+  .fill 0x80073e54-.
 .endarea
 
 .org 0x80075040
-.area 0x800752e4-.
-  .notice "BTL retired combat effect pools space left: " + (0x800752e4-.) + " bytes"
-  .fill 0x800752e4-.
+.area 0x80075f78-.
+  .notice "BTL retired combat effect pools space left: " + (0x80075f78-.) + " bytes"
+  .fill 0x80075f78-.
 .endarea
+
+; BTL_removeAllBuffRingsEffects
+.org 0x80058fc0
+  jal BTL_removeAllBuffRingsEffects
+
+; BTL_removeAllBuffDiskEffects
+.org 0x80058fc8
+  jal BTL_removeAllBuffDiskEffects
+
+; BTL_removeAllItemParticles
+.org 0x80058fd0
+  jal BTL_removeAllItemParticles
+
+; BTL_addBuffRingsEffect
+.org 0x8005eda8
+  jal BTL_addBuffRingsEffect
 
 ; BTL_addFinisherAura
 .org 0x8005a208

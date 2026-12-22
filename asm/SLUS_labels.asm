@@ -415,9 +415,6 @@
 .definelabel BTL_battleMain, 0x8005b5f4
 .definelabel BTL_healStatusEffect, 0x8005ed08
 .definelabel BTL_removeDeathCountdown, 0x80062874
-.definelabel BTL_initializeBattleItemParticles, 0x80071678
-.definelabel BTL_initializeUnk3, 0x800721e8
-.definelabel BTL_initializeUnk2, 0x80072a3c
 .definelabel BTL_appendMoveLearnedText, 0x80062d70
 .definelabel BTL_tickBattleEndText, 0x80062f58
 .definelabel BTL_renderBattleEndText, 0x8006306c
@@ -429,8 +426,6 @@
 .definelabel BTL_battleTickFrame, 0x8005dec4
 .definelabel BTL_drawBattleEndText, 0x80062de4
 .definelabel BTL_isEndBoxTextFinished, 0x800630c0
-.definelabel BTL_addItemParticles, 0x800716b0
-.definelabel BTL_addBuffDiskEffect, 0x800721fc
 .definelabel BTL_getRemainingEnemies, 0x8005fce8
 .definelabel BTL_drawCommandShout, 0x80060ffc
 

@@ -1,3 +1,4 @@
+#include "CombatSparks.hpp"
 #include "DigimonData.hpp"
 #include "EFE/Engine.hpp"
 #include "EFE/ModelPolygon.hpp"
@@ -17,12 +18,6 @@ namespace
         int16_t duration;
     };
 
-    struct Spark
-    {
-        SVector left;
-        SVector right;
-    };
-
     struct FlatBullet
     {
         int32_t age;
@@ -38,7 +33,7 @@ namespace
 
     TMDModel* auraModel;
     dtl::array<FinisherAura, 2> auras;
-    dtl::array<Spark, 10> sparks;
+    dtl::array<CombatSpark, 10> sparks;
     BulletPool* bullets;
 
     constexpr int32_t SPARK_TICKS = 7;
@@ -91,31 +86,12 @@ namespace
                        static_cast<int16_t>(position.z)};
         const auto scale = age * 4096 / SPARK_TICKS * radius / 150;
         const auto fade  = SPARK_TICKS - age;
-        auto endpoint    = [&](const SVector& direction) {
-            auto point = center;
-            point.x += direction.x * scale / 4096;
-            point.y += direction.y * scale / 4096;
-            point.z += direction.z * scale / 4096;
-            return point;
+        const RGB8 color{
+            .red   = static_cast<uint8_t>(204 * fade / SPARK_TICKS),
+            .green = static_cast<uint8_t>(168 * fade / SPARK_TICKS),
+            .blue  = static_cast<uint8_t>(40 * fade / SPARK_TICKS),
         };
-
-        for (const auto& spark : sparks) {
-            auto* prim = static_cast<POLY_FT3*>(libgs_GsGetWorkBase());
-            libgpu_SetPolyFT3(prim);
-            libgpu_SetSemiTrans(prim, 1);
-            prim->r0    = 204 * fade / SPARK_TICKS;
-            prim->g0    = 168 * fade / SPARK_TICKS;
-            prim->b0    = 40 * fade / SPARK_TICKS;
-            prim->tpage = TEXTURE_PAGE;
-            prim->clut  = getClut(192, 489);
-            prim->u0 = prim->u2 = 48;
-            prim->v0 = prim->v1 = 168;
-            prim->u1            = 55;
-            prim->v2            = 175;
-            auto left           = endpoint(spark.left);
-            auto right          = endpoint(spark.right);
-            addScreenPolyFT3(prim, &center, &left, &right);
-        }
+        renderCombatSparks(sparks, center, scale, color);
     }
 
     void renderFinisherAura(int32_t index)
