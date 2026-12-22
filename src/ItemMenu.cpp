@@ -1,6 +1,7 @@
 #include "ItemMenu.hpp"
 #include "AtlasFont.hpp"
 #include "BitsBox.hpp"
+#include "CardShop.hpp"
 #include "Font.hpp"
 #include "Helper.hpp"
 #include "Input.hpp"
@@ -10,6 +11,7 @@
 #include "ItemMenuAmountBox.hpp"
 #include "ItemSprite.hpp"
 #include "MapData.hpp"
+#include "Math.hpp"
 #include "MusicNameList.hpp"
 #include "RecycleShop.hpp"
 #include "Script.hpp"
@@ -554,10 +556,7 @@ namespace
                               5);
         renderItemMenuItemList(menu, baseX + 26, baseY + 19, baseX + 8, baseY + 18, 1);
     }
-} // namespace
 
-extern "C"
-{
     void shopFillMeritItemList()
     {
         auto itemList              = reinterpret_cast<ItemMenuBuyEntry*>(ITEM_MENU_RIGHT->itemList);
@@ -592,7 +591,10 @@ extern "C"
             itemList++;
         }
     }
+} // namespace
 
+extern "C"
+{
     void allocateItemMenuBox(ItemMenuBox** data,
                              uint32_t bufferSize,
                              int32_t numSlots,
@@ -1123,4 +1125,117 @@ void initItemMenuBox(ItemMenuBox* menu, int8_t textboxId, uint8_t stringOffset)
     menu->prevCursor    = 0;
     for (auto i = 0; i < menu->numSlots; i++)
         menu->stringOffset[i] = stringOffset + i;
+}
+
+void openMeritShop()
+{
+    uint32_t usePreviousSelection = 0;
+    auto speaker                  = readPStat(0xFE);
+
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, CARD_DATA.size() * 2, 6, 154, 24, 6, 90);
+            allocateItemMenuBox(&ITEM_MENU_RIGHT, 256, 6, 178, 24, 6, 90);
+            showMapheadTextbox(0, speaker, 0, 1236);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            destroyItemMenuBox(&ITEM_MENU_RIGHT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            setInputRepeatMask(0);
+            createShopBitsBox(0);
+            showMapheadSelection(1, 0xFD, 3, &usePreviousSelection, 1236);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 4;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            ITEM_MENU_TYPE = 6;
+            shopFillSellCardList();
+            createCardMenu();
+            showMapheadTextbox(5, speaker, 0, 1236);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 5:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            ITEM_MENU_TYPE = 7;
+            shopFillMeritItemList();
+            createItemMenu();
+            showMapheadTextbox(6, speaker, 0, 1236);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 6:
+        {
+            triggerBoxCloseFlag(2);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 7:
+        {
+            setInputRepeatMask(0);
+            showMapheadSelection(2, 0xfd, 2, &usePreviousSelection, 0x4d4);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 8;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 8:
+        {
+            triggerBoxCloseFlag(1);
+            MERIT = min(MERIT + SHOP_VARIABLE, MAX_MERIT);
+            setCardAmount(SHOP_ITEM_TYPE, getCardAmount(SHOP_ITEM_TYPE) - 1);
+            SCRIPT_STATE_2      = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
+            playShopSoundOnlyInSavannah();
+            break;
+        }
+        case 10: setInputRepeatMask(0); [[fallthrough]];
+        case 9:
+        case 13:
+        {
+            triggerBoxCloseFlag(1);
+            SCRIPT_STATE_2      = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
+            break;
+        }
+        case 11:
+        {
+            setInputRepeatMask(0);
+            showMapheadSelection(3, 0xFD, 2, &usePreviousSelection, 1236);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 12;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 12:
+        {
+            triggerBoxCloseFlag(1);
+            MERIT = dtl::max(MERIT - SHOP_VARIABLE, MIN_MERIT);
+            giveItem(static_cast<ItemType>(SHOP_ITEM_TYPE), 1);
+            SCRIPT_STATE_2      = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
+            playShopSoundOnlyInSavannah();
+            break;
+        }
+    }
 }

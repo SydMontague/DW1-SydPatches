@@ -1714,7 +1714,6 @@ extern "C"
     extern uint8_t SHOP_AMOUNT;
     extern uint8_t MAX_SHOP_AMOUNT;
     extern int32_t SHOP_ITEM_PRICE;
-    extern bool UPDATE_SHOP_BIT_BOX;
     extern GameState* GAME_STATE_PTR;
     extern dtl::array<TextboxData, 6> TEXTBOX_DATA;
     extern uint8_t SHOP_ITEM_TYPE;
@@ -2074,15 +2073,10 @@ extern "C"
 
     void openSaveMachine();
     void gameClearSave();
-    void openMeritShop();
     void openMojyamonShop();
-    void openRecycleShop();
     void openJukebox();
     void tickBirdraTransport();
     void tickItemKeeper();
-    void openSellCardMenu();
-    void openBuyCardMenu();
-    void rollCardPack();
     bool tickOpenSaveMachine();
     bool scriptTickMainMenu();
     void tickScriptedMovement(int32_t actorId);

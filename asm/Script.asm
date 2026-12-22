@@ -1,13 +1,6 @@
 .open "work/DIGIMON/SLUS_010.32",0x80090000
 .psx
 
-;.org 0x800fb394
-;  jal isPartnerBaby
-;.org 0x800fc798
-;  jal isPartnerBaby
-.org 0x8010b808
-  jal isPartnerBaby
-
 ;.org 0x800e71f8
 ;  jal showMapHeadTextbox
 ;.org 0x800fc91c
@@ -34,18 +27,18 @@
 ;  jal showMapHeadTextbox
 ;.org 0x80109d34
 ;  jal showMapHeadTextbox
-.org 0x8010ba74
-  jal showMapHeadTextbox
-.org 0x8010bac8
-  jal showMapHeadTextbox
-.org 0x8010bbcc
-  jal showMapHeadTextbox
-.org 0x8010bcbc
-  jal showMapHeadTextbox
-.org 0x8010bd68
-  jal showMapHeadTextbox
-.org 0x8010bdb0
-  jal showMapHeadTextbox
+;.org 0x8010ba74
+;  jal showMapHeadTextbox
+;.org 0x8010bac8
+;  jal showMapHeadTextbox
+;.org 0x8010bbcc
+;  jal showMapHeadTextbox
+;.org 0x8010bcbc
+;  jal showMapHeadTextbox
+;.org 0x8010bd68
+;  jal showMapHeadTextbox
+;.org 0x8010bdb0
+;  jal showMapHeadTextbox
 .org 0x8010c024
   jal showMapHeadTextbox
 .org 0x8010c0c4
@@ -77,12 +70,12 @@
 ;  jal showMapheadSelection
 ;.org 0x80109d80
 ;  jal showMapheadSelection
-.org 0x8010bd18
-  jal showMapheadSelection
-.org 0x8010be08
-  jal showMapheadSelection
-.org 0x8010beec
-  jal showMapheadSelection
+;.org 0x8010bd18
+;  jal showMapheadSelection
+;.org 0x8010be08
+;  jal showMapheadSelection
+;.org 0x8010beec
+;  jal showMapheadSelection
 .org 0x8010c074
   jal showMapheadSelection
 .org 0x8010c388
@@ -124,14 +117,14 @@
 ;  jal readPStat
 ;.org 0x801098b8
 ;  jal readPStat
-.org 0x8010b654
-  jal readPStat
-.org 0x8010b9e4
-  jal readPStat
-.org 0x8010bb18
-  jal readPStat
-.org 0x8010bc20
-  jal readPStat
+;.org 0x8010b654
+;  jal readPStat
+;.org 0x8010b9e4
+;  jal readPStat
+;.org 0x8010bb18
+;  jal readPStat
+;.org 0x8010bc20
+;  jal readPStat
 .org 0x8010bf78
   jal readPStat
 .org 0x8010c148
@@ -155,12 +148,12 @@
 ;  jal writePStat
 ;.org 0x801098b0
 ;  jal writePStat
-.org 0x8010b934
-  jal writePStat
-.org 0x8010b968
-  jal writePStat
-.org 0x8010b99c
-  jal writePStat
+;.org 0x8010b934
+;  jal writePStat
+;.org 0x8010b968
+;  jal writePStat
+;.org 0x8010b99c
+;  jal writePStat
 .org 0x8010c404
   jal writePStat
 .org 0x8010c41c
@@ -185,20 +178,6 @@
 
 .org 0x8010cb18
   jal unsetTrigger
-
-;.org 0x80106f34
-;  jal getCardAmount
-;.org 0x801070a0
-;  jal getCardAmount
-;.org 0x80107244
-;  jal getCardAmount
-.org 0x8010be74
-  jal getCardAmount
-  
-;.org 0x80106fb4
-;  jal setCardAmount
-.org 0x8010be8c
-  jal setCardAmount
 
 .org 0x8010c1f0
   jal playBGM

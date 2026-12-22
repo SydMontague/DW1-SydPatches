@@ -1,4 +1,10 @@
+#include "BitsBox.hpp"
 #include "Helper.hpp"
+#include "Input.hpp"
+#include "Inventory.hpp"
+#include "ItemMenu.hpp"
+#include "Script.hpp"
+#include "VanillaTextbox.hpp"
 #include "extern/dw1.hpp"
 
 namespace
@@ -87,21 +93,18 @@ namespace
         ItemType::FRIDGE_KEY,
         ItemType::AS_DECODER,
     };
-}
 
-int32_t getRecycleId(ItemType type)
-{
-    for (auto i = 0; i < recycleable.size(); i++)
-        if (recycleable[i] == type) return i;
-
-    return 0xFF;
-}
-
-extern "C"
-{
     bool fillRecycleShopItemList()
     {
+        bool hasSpace             = false;
         ITEM_MENU_LEFT->itemCount = 0;
+
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
+                hasSpace = true;
+                break;
+            }
+        }
 
         for (auto i = 0; i < recycleable.size(); i++) {
             auto amount = GAME_STATE_DATA.recycleItems[i];
@@ -111,8 +114,119 @@ extern "C"
             auto ptr  = ITEM_MENU_LEFT->itemList + (ITEM_MENU_LEFT->itemCount * 2);
             ITEM_MENU_LEFT->itemCount++;
             ptr[0] = static_cast<uint8_t>(type);
-            ptr[1] = amount | (getItem(type)->value <= MONEY ? 0x80 : 0x00);
+
+            auto buyable = true;
+            if (MONEY < getItem(type)->value)
+                buyable = false;
+            else {
+                auto itemCount = getItemCount(type);
+                if (itemCount == 99 || (!hasSpace && itemCount == 0)) buyable = false;
+            }
+
+            ptr[1] = amount | (buyable ? 0x80 : 0x00);
         }
+
         return ITEM_MENU_LEFT->itemCount != 0;
+    }
+} // namespace
+
+int32_t getRecycleId(ItemType type)
+{
+    for (auto i = 0; i < recycleable.size(); i++)
+        if (recycleable[i] == type) return i;
+
+    return 0xFF;
+}
+
+void openRecycleShop()
+{
+    auto speaker = readPStat(0xFE);
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, recycleable.size() * 2, 6, 210, 24, 6, 90);
+            SHOP_ACTION_SELECTED = 0;
+            HAS_BOUGHT_ANYTHING  = 0;
+            SCRIPT_STATE_2       = 1;
+            SCRIPT_TEXTBOX_MODE  = ScriptTextboxMode::CONFIRM;
+            if (fillRecycleShopItemList()) {
+                showShopkeeperTextbox(0, speaker, 0);
+                SCRIPT_NEXT_STATE_2 = 3;
+            }
+            else {
+                showShopkeeperTextbox(1, speaker, 0);
+                SCRIPT_NEXT_STATE_2 = 2;
+            }
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            createShopBitsBox(1);
+            showShopkeepSelection(3, 0xFD, 2, &SHOP_ACTION_SELECTED);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 4;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            ITEM_MENU_TYPE = 2;
+            createItemMenu();
+            showShopkeeperTextbox(8, speaker, 0);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 5:
+        case 6:
+        {
+            triggerBoxCloseFlag(2);
+            showShopkeeperTextbox(HAS_BOUGHT_ANYTHING ? 4 : 5, speaker, 0);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 7:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+
+            showShopkeeperTextbox(isPartnerBaby() ? 13 : 10, speaker, 0);
+            HAS_BOUGHT_ANYTHING = 1;
+            SCRIPT_STATE_2      = 1;
+            // bug: buying the item at the end of the list will leave the cursor stuck there and a ghost entry that can
+            // be used to obtain an infinite amount of that item
+            SCRIPT_NEXT_STATE_2 = fillRecycleShopItemList() ? 3 : 9;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 8:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            showShopkeeperTextbox(11, speaker, 0);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 9:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            showShopkeeperTextbox(12, speaker, 0);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 6;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
     }
 }

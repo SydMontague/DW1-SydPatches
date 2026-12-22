@@ -61,26 +61,26 @@
 ;  jal triggerBoxCloseFlag
 ;.org 0x801040c8
 ;  jal triggerBoxCloseFlag
-.org 0x8010b7a4
-  jal triggerBoxCloseFlag
-.org 0x8010b800
-  jal triggerBoxCloseFlag
-.org 0x8010b880
-  jal triggerBoxCloseFlag
-.org 0x8010b8b8
-  jal triggerBoxCloseFlag
-.org 0x8010baec
-  jal triggerBoxCloseFlag
-.org 0x8010bbf0
-  jal triggerBoxCloseFlag
-.org 0x8010bdcc
-  jal triggerBoxCloseFlag
-.org 0x8010be2c
-  jal triggerBoxCloseFlag
-.org 0x8010beb8
-  jal triggerBoxCloseFlag
-.org 0x8010bf10
-  jal triggerBoxCloseFlag
+;.org 0x8010b7a4
+;  jal triggerBoxCloseFlag
+;.org 0x8010b800
+;  jal triggerBoxCloseFlag
+;.org 0x8010b880
+;  jal triggerBoxCloseFlag
+;.org 0x8010b8b8
+;  jal triggerBoxCloseFlag
+;.org 0x8010baec
+;  jal triggerBoxCloseFlag
+;.org 0x8010bbf0
+;  jal triggerBoxCloseFlag
+;.org 0x8010bdcc
+;  jal triggerBoxCloseFlag
+;.org 0x8010be2c
+;  jal triggerBoxCloseFlag
+;.org 0x8010beb8
+;  jal triggerBoxCloseFlag
+;.org 0x8010bf10
+;  jal triggerBoxCloseFlag
 .org 0x8010c0e8
   jal triggerBoxCloseFlag
 .org 0x8010c0f0

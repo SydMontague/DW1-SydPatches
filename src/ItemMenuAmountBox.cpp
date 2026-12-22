@@ -151,7 +151,6 @@ namespace
             setupBoxOrigin(speaker, &box);
             triggerBoxCloseFlag(3);
             closeTextbox(3, &box);
-            UPDATE_SHOP_BIT_BOX = true;
             playShopSoundOnlyInSavannah();
         }
 
