@@ -97,10 +97,7 @@ namespace
                 itemMenuCursorDown(ITEM_MENU_LEFT, 4);
         }
     }
-} // namespace
 
-extern "C"
-{
     void createMojyaTradeMenu()
     {
         constexpr RECT final = {
@@ -170,6 +167,80 @@ extern "C"
 
             leftItr += 2;
             rightItr += 2;
+        }
+    }
+} // namespace
+
+void openMojyamonShop(void)
+{
+    uint32_t usePreviousSelection = 0;
+    auto speaker                  = readPStat(0xfe);
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, 6, 3, 0, 0, 0, 0);
+            allocateItemMenuBox(&ITEM_MENU_RIGHT, 6, 3, 0, 0, 0, 0);
+            mojyaTradeFillItemList();
+            writePStat(0xf9, 0xff);
+            showMapheadTextbox(8, speaker, 0, 0x4d6);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_RIGHT);
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            setInputRepeatMask(0x5000);
+            createMojyaTradeMenu();
+            showMapheadTextbox(9, speaker, 0, 1238);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(0);
+            showMapheadSelection(12, 0xfd, 2, &usePreviousSelection, 1238);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 5;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 5:
+        {
+            triggerBoxCloseFlag(1);
+            auto offset = (ITEM_MENU_LEFT->scrollOffset + ITEM_MENU_LEFT->cursorOffset) * 2;
+            auto result = giveItem(static_cast<ItemType>(ITEM_MENU_RIGHT->itemList[offset]), 1);
+            if (!result) {
+                showMapheadTextbox(0xe, speaker, 0, 1238);
+            }
+            else {
+                removeItem(static_cast<ItemType>(readPStat(0xf9)), 1);
+                setMojyaItemTradedTrigger();
+                showMapheadTextbox(0xd, speaker, 0, 1238);
+            }
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            playShopSoundOnlyInSavannah();
+            break;
+        }
+        case 6:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            showMapheadTextbox(10, speaker, 0, 0x4d6);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
         }
     }
 }

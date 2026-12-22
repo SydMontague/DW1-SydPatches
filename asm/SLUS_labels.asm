@@ -8,10 +8,6 @@
 .definelabel initializeNamingBuffer,    0x8010c70c
 .definelabel newGameStateMachine,       0x8010c7ac
 .definelabel drawGlyph,                 0x8010cc28
-.definelabel openMojyamonShop,          0x8010c4b0
-.definelabel openJukebox,               0x8010c13c
-.definelabel tickBirdraTransport,       0x8010c28c
-.definelabel tickItemKeeper,            0x8010bf68
 .definelabel tickOpenSaveMachine,       0x801138b0
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c

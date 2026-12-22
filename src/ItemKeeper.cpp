@@ -187,6 +187,54 @@ namespace
         updateKeeperTextbox(0);
     }
 
+    void itemKeeperFillItemList()
+    {
+        bool hasSpace             = false;
+        auto leftItr              = ITEM_MENU_LEFT->itemList;
+        ITEM_MENU_LEFT->itemCount = 0;
+
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
+                hasSpace = true;
+                break;
+            }
+        }
+
+        // TODO use reflections once possible
+        for (auto i = 0; i < 128; i++) {
+            auto count = GAME_STATE_DATA.bank[i];
+            if (count == 0) continue;
+            ITEM_MENU_LEFT->itemCount++;
+            leftItr[0] = i;
+            leftItr[1] = count;
+
+            auto current = getItemCount(static_cast<ItemType>(i));
+            if ((hasSpace || current != 0) && current < 99) leftItr[1] |= 0x80;
+
+            leftItr += 2;
+        }
+
+        auto rightItr              = ITEM_MENU_RIGHT->itemList;
+        ITEM_MENU_RIGHT->itemCount = INVENTORY_SIZE;
+
+        // TODO use reflections once possible
+        for (auto i = 0; i < INVENTORY_SIZE; i++) {
+            auto type = INVENTORY_ITEM_TYPES[i];
+
+            if (type == ItemType::NONE) {
+                rightItr[0] = 0xFF;
+                rightItr[1] = 0;
+            }
+            else {
+                rightItr[0] = static_cast<uint8_t>(type);
+                rightItr[1] = INVENTORY_ITEM_AMOUNTS[i];
+                if (GAME_STATE_DATA.bank[static_cast<uint8_t>(type)] != 99) rightItr[1] |= 0x80;
+            }
+
+            rightItr += 2;
+        }
+    }
+
     void keeperMoveItemToInventory(int32_t amount)
     {
         auto offset = (ITEM_MENU_LEFT->scrollOffset + ITEM_MENU_LEFT->cursorOffset) * 2;
@@ -296,58 +344,6 @@ namespace
         }
     }
 
-} // namespace
-
-extern "C"
-{
-    void itemKeeperFillItemList()
-    {
-        bool hasSpace             = false;
-        auto leftItr              = ITEM_MENU_LEFT->itemList;
-        ITEM_MENU_LEFT->itemCount = 0;
-
-        for (auto i = 0; i < INVENTORY_SIZE; i++) {
-            if (INVENTORY_ITEM_TYPES[i] == ItemType::NONE) {
-                hasSpace = true;
-                break;
-            }
-        }
-
-        // TODO use reflections once possible
-        for (auto i = 0; i < 128; i++) {
-            auto count = GAME_STATE_DATA.bank[i];
-            if (count == 0) continue;
-            ITEM_MENU_LEFT->itemCount++;
-            leftItr[0] = i;
-            leftItr[1] = count;
-
-            auto current = getItemCount(static_cast<ItemType>(i));
-            if ((hasSpace || current != 0) && current < 99) leftItr[1] |= 0x80;
-
-            leftItr += 2;
-        }
-
-        auto rightItr              = ITEM_MENU_RIGHT->itemList;
-        ITEM_MENU_RIGHT->itemCount = INVENTORY_SIZE;
-
-        // TODO use reflections once possible
-        for (auto i = 0; i < INVENTORY_SIZE; i++) {
-            auto type = INVENTORY_ITEM_TYPES[i];
-
-            if (type == ItemType::NONE) {
-                rightItr[0] = 0xFF;
-                rightItr[1] = 0;
-            }
-            else {
-                rightItr[0] = static_cast<uint8_t>(type);
-                rightItr[1] = INVENTORY_ITEM_AMOUNTS[i];
-                if (GAME_STATE_DATA.bank[static_cast<uint8_t>(type)] != 99) rightItr[1] |= 0x80;
-            }
-
-            rightItr += 2;
-        }
-    }
-
     void createItemKeeperWindow()
     {
         {
@@ -378,6 +374,68 @@ extern "C"
             registerTextbox(2, 9, 6, 1, VRAMMode::END_HALF);
             initItemMenuBox(ITEM_MENU_RIGHT, 2, 10);
             updateKeeperTextbox(1);
+        }
+    }
+} // namespace
+
+void tickItemKeeper()
+{
+    uint32_t usePreviousSelection = 0;
+    auto speaker                  = readPStat(0xFE);
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, 256, 5, 136, 40, 6, 74);
+            allocateItemMenuBox(&ITEM_MENU_RIGHT, INVENTORY_SIZE * 2, 5, 136, 40, 6, 74);
+            showMapheadTextbox(0, speaker, 0, 1237);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            destroyItemMenuBox(&ITEM_MENU_RIGHT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            ITEM_KEEPER_ACTIVE_SIDE = 0;
+            showMapheadSelection(1, 253, 2, &usePreviousSelection, 1237);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 4;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN | InputButtons::BUTTON_CROSS |
+                               InputButtons::BUTTON_CIRCLE);
+            ITEM_MENU_TYPE = 5;
+            itemKeeperFillItemList();
+            createItemKeeperWindow();
+            showMapheadTextbox(3, speaker, 0, 1237);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 5:
+        {
+            showMapheadTextbox(2, speaker, 0, 1237);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 6:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            triggerBoxCloseFlag(2);
+            SCRIPT_STATE_2 = 5;
+            break;
         }
     }
 }

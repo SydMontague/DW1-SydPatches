@@ -181,26 +181,26 @@
 ;  jal setInputRepeatMask
 ;.org 0x8010bed0
 ;  jal setInputRepeatMask
-.org 0x8010c098
-  jal setInputRepeatMask
-.org 0x8010c0e0
-  jal setInputRepeatMask
-.org 0x8010c20c
-  jal setInputRepeatMask
-.org 0x8010c244
-  jal setInputRepeatMask
-.org 0x8010c358
-  jal setInputRepeatMask
-.org 0x8010c36c
-  jal setInputRepeatMask
-.org 0x8010c460
-  jal setInputRepeatMask
-.org 0x8010c598
-  jal setInputRepeatMask
-.org 0x8010c5d0
-  jal setInputRepeatMask
-.org 0x8010c6c4
-  jal setInputRepeatMask
+;.org 0x8010c098
+;  jal setInputRepeatMask
+;.org 0x8010c0e0
+;  jal setInputRepeatMask
+;.org 0x8010c20c
+;  jal setInputRepeatMask
+;.org 0x8010c244
+;  jal setInputRepeatMask
+;.org 0x8010c358
+;  jal setInputRepeatMask
+;.org 0x8010c36c
+;  jal setInputRepeatMask
+;.org 0x8010c460
+;  jal setInputRepeatMask
+;.org 0x8010c598
+;  jal setInputRepeatMask
+;.org 0x8010c5d0
+;  jal setInputRepeatMask
+;.org 0x8010c6c4
+;  jal setInputRepeatMask
 .org 0x8010c920
   jal setInputRepeatMask
 .org 0x8010c948

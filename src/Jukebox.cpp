@@ -1,6 +1,7 @@
 
 #include "Input.hpp"
 #include "ItemMenu.hpp"
+#include "Map.hpp"
 #include "Script.hpp"
 #include "Sound.hpp"
 #include "UIElements.hpp"
@@ -54,10 +55,7 @@ namespace
         renderSelectionCursor(posX + 5, posY + ITEM_MENU_LEFT->cursorOffset * 18 + 17, 202, 18, 5);
         renderItemMenuItemList(ITEM_MENU_LEFT, posX + 8, posY + 19, 0, 0, 2);
     }
-} // namespace
 
-extern "C"
-{
     void createJukeboxMenu()
     {
         constexpr RECT final{
@@ -111,6 +109,52 @@ extern "C"
                 writePStat(249, i);
                 JUKEBOX_SELECTED_TRACK = i;
             }
+        }
+    }
+} // namespace
+
+void openJukebox()
+{
+    auto speaker = readPStat(0xFE);
+
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, JUKEBOX_ENTRIES.size() * 2, 6, 0xd2, 0x18, 6, 0x5a);
+            jukeboxFillTitleList();
+            showMapheadTextbox(3, speaker, 0, 1238);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            playBGM(ACTIVE_BGM_FONT);
+            readMapTFS(CURRENT_SCREEN_ID);
+            // vanilla reads the TFS of the current map here, but that seems pointless?
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            createJukeboxMenu();
+            showMapheadTextbox(0, speaker, 0, 1238);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            showMapheadTextbox(1, speaker, 0, 1238);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_NEXT_STATE_2 = 2;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
         }
     }
 }
