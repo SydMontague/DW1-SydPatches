@@ -101,12 +101,12 @@
 ;  jal triggerBoxCloseFlag
 ;.org 0x8010c9a8
 ;  jal triggerBoxCloseFlag
-.org 0x8010c9b0
-  jal triggerBoxCloseFlag
+;.org 0x8010c9b0
+;  jal triggerBoxCloseFlag
 ;.org 0x8010c9c8
 ;  jal triggerBoxCloseFlag
-.org 0x8010c9d0
-  jal triggerBoxCloseFlag
+;.org 0x8010c9d0
+;  jal triggerBoxCloseFlag
 
 ;.org 0x800fc9dc
 ;  jal createTextbox
@@ -150,12 +150,12 @@
 ;  jal closeBox
 ;.org 0x80102de0
 ;  jal closeBox
-.org 0x8010c740
-  jal closeBox
-.org 0x8010c90c
-  jal closeBox
-.org 0x8010cb10
-  jal closeBox
+;.org 0x8010c740
+;  jal closeBox
+;.org 0x8010c90c
+;  jal closeBox
+;.org 0x8010cb10
+;  jal closeBox
 
 ;.org 0x800fb4e8
 ;  jal setupBoxOrigin
@@ -179,49 +179,6 @@
 ;  jal setupBoxOrigin
 ;.org 0x80107d68
 ;  jal setupBoxOrigin
-
-.org 0x8010c7f8
-  jal setupNewGameDialogueBox
-.org 0x8010ca34
-  jal setupNewGameDialogueBox
-
-.org 0x8010c804
-  jal showNewgameDialogue
-.org 0x8010c818
-  jal showNewgameDialogue
-.org 0x8010c840
-  jal showNewgameDialogue
-.org 0x8010c854
-  jal showNewgameDialogue
-.org 0x8010c868
-  jal showNewgameDialogue
-.org 0x8010c8c0
-  jal showNewgameDialogue
-.org 0x8010c8e8
-  jal showNewgameDialogue
-.org 0x8010c8fc
-  jal showNewgameDialogue
-.org 0x8010ca54
-  jal showNewgameDialogue
-.org 0x8010ca64
-  jal showNewgameDialogue
-.org 0x8010ca8c
-  jal showNewgameDialogue
-.org 0x8010cae0
-  jal showNewgameDialogue
-.org 0x8010cb00
-  jal showNewgameDialogue
-
-.org 0x8010c82c
-  jal showNewgameSelection
-.org 0x8010c87c
-  jal showNewgameSelection
-.org 0x8010c8d4
-  jal showNewgameSelection
-.org 0x8010ca78
-  jal showNewgameSelection
-.org 0x8010cacc
-  jal showNewgameSelection
 
 .close
 

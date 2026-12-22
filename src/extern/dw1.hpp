@@ -2084,8 +2084,6 @@ extern "C"
     void clearTextArea();
     void setTextColor(int32_t color);
     void initializeFontCLUT();
-    void initializeNamingBuffer(int32_t mode);
-    int32_t newGameStateMachine();
 }
 
 static_assert(sizeof(PositionData) == 0x88);

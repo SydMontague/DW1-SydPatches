@@ -1,17 +1,6 @@
 .open "work/DIGIMON/SLUS_010.32",0x80090000
 .psx
 
-.org 0x8010c928
-  jal setupNameSelectorBox
-.org 0x8010c930
-  jal setupNameDisplayBox
-
-.org 0x8010c9a8
-  jal closeNameSelectorBox
-.org 0x8010c9c8
-  jal closeNameSelectorBox
-
-
 ; crop name on registration (naive, needs better solution)
 .org 0x801136a0
   li a2,0x0d

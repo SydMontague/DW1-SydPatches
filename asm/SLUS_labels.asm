@@ -5,8 +5,6 @@
 .definelabel tickMainMenu,              0x8010ff1c
 .definelabel renderMainMenu,            0x80113458
 .definelabel initializeFontCLUT,        0x8010cb3c
-.definelabel initializeNamingBuffer,    0x8010c70c
-.definelabel newGameStateMachine,       0x8010c7ac
 .definelabel drawGlyph,                 0x8010cc28
 .definelabel tickOpenSaveMachine,       0x801138b0
 .definelabel scriptTickMainMenu,        0x80113a20

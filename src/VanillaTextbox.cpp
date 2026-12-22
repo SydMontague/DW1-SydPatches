@@ -578,23 +578,6 @@ extern "C"
         createTextbox(0, 0x81, &final, &origin, tickScriptDialogueBox, renderScriptDialogueBox);
         registerTextbox(0, 0, 4, 1, VRAMMode::FRONT_FULL);
     }
-
-    void showNewGameDialogue(uint32_t line, uint16_t nextState)
-    {
-        showMapheadTextbox(line, 0xFE, 0, 0x4D6);
-        SCRIPT_STATE_2      = 1;
-        SCRIPT_NEXT_STATE_2 = nextState;
-        SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
-    }
-
-    void showNewGameSelection(uint32_t line, uint16_t nextState)
-    {
-        uint32_t usePreviousSelection = 0;
-        showMapheadSelection(line, 0xFE, 2, &usePreviousSelection, 0x4D6);
-        SCRIPT_STATE_2      = 1;
-        SCRIPT_NEXT_STATE_2 = nextState;
-        SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::SELECTION;
-    }
 }
 
 void closeTextbox(int32_t id, RECT* final)

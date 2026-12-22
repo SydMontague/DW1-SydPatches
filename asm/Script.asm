@@ -72,10 +72,10 @@
 ;  jal writePStat
 ;.org 0x8010c54c
 ;  jal writePStat
-.org 0x8010c890
-  jal writePStat
-.org 0x8010c8a8
-  jal writePStat
+;.org 0x8010c890
+;  jal writePStat
+;.org 0x8010c8a8
+;  jal writePStat
 .org 0x801130fc
   jal writePStat
 .org 0x80113400
@@ -85,11 +85,11 @@
 ;  jal setTrigger
 ;.org 0x80107e54
 ;  jal setTrigger
-.org 0x8010c7e0
-  jal setTrigger
+;.org 0x8010c7e0
+;  jal setTrigger
 
-.org 0x8010cb18
-  jal unsetTrigger
+;.org 0x8010cb18
+;  jal unsetTrigger
 
 .close
 
