@@ -48,7 +48,7 @@ extern "C"
     void VS__removeHPMPBar(int32_t playerId);
     void VS__removeCommandBar(int32_t playerId);
     void VS__removeVSTimer();
-    void VS__deinitializeStun();
+    void VS_removeAllStunEffects();
     void VS__deinitializeFinisherAura();
     void VS_removeAllPoisonEffects();
     void VS__deinitializeFlatBullets();

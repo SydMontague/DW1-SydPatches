@@ -432,7 +432,6 @@
 .definelabel BTL_initializeUnk3, 0x800721e8
 .definelabel BTL_initializeUnk2, 0x80072a3c
 .definelabel BTL_initializeFinisherAuraModel, 0x8007087c
-.definelabel BTL_initializeStunEffect, 0x8006fdc4
 .definelabel BTL_appendMoveLearnedText, 0x80062d70
 .definelabel BTL_tickBattleEndText, 0x80062f58
 .definelabel BTL_renderBattleEndText, 0x8006306c
@@ -542,7 +541,6 @@
 .definelabel VS__removeHPMPBar, 0x80062570
 .definelabel VS__removeCommandBar, 0x800605c0
 .definelabel VS__removeVSTimer, 0x8005b430
-.definelabel VS__deinitializeStun, 0x8006e5b8
 .definelabel VS__deinitializeFinisherAura, 0x8006f2b0
 .definelabel VS__deinitializeFlatBullets, 0x8006f944
 .definelabel VS__cancelActiveEffect, 0x8005d688

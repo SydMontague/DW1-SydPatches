@@ -11,7 +11,7 @@ extern "C"
     extern uint8_t BTL_EMBEDDED_TEXTURE1;
     extern uint8_t BTL_FINISHER_MODEL;
     extern TMDModel BTL_CONFUSION_MODEL;
-    extern uint8_t BTL_STUN_MODEL;
+    extern TMDModel BTL_STUN_MODEL;
     extern uint8_t BTL_BUFF_MODEL;
     extern dtl::array<uint8_t, 1024> BTL_END_BOX_TEXTBUFFER;
 
@@ -25,7 +25,7 @@ extern "C"
     void BTL_initializePoisonBubble();
     void BTL_initializeFinisherAuraModel(void*, void*);
     void BTL_initializeConfusionEffect(TMDModel* model);
-    void BTL_initializeStunEffect(void*);
+    void BTL_initializeStunEffect(TMDModel* model);
     void BTL_initializeEFEEngine(void*);
     void BTL_loadMoveEFE(const int16_t* moves, int16_t* effectIds, int8_t* status);
     void BTL_appendMoveLearnedText(int move);

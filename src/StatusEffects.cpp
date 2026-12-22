@@ -1,5 +1,6 @@
 #include "Effects.hpp"
 #include "GameObjects.hpp"
+#include "Helper.hpp"
 #include "Math.hpp"
 #include "extern/dtl/optional.hpp"
 #include "extern/libgs.hpp"
@@ -7,6 +8,8 @@
 namespace
 {
     constexpr int32_t BUBBLE_LIFETIME = 40;
+    constexpr int32_t RING_LIFETIME   = 16;
+    constexpr int32_t SHRINK_TICKS    = 5;
 
     struct PoisonEmitter
     {
@@ -30,9 +33,33 @@ namespace
         dtl::array<int16_t, 3> rotations;
     };
 
+    struct StunRing
+    {
+        Entity* owner;
+        int32_t age;
+    };
+
+    enum class StunPhase : uint16_t
+    {
+        COUNTDOWN,
+        FLASH,
+        SHRINK,
+    };
+
+    struct StunCountdown
+    {
+        Entity* owner;
+        int32_t age;
+        int16_t duration;
+        StunPhase phase;
+    };
+
     dtl::array<PoisonEmitter, 4> emitters;
     dtl::array<PoisonBubble, 12> bubbles;
     dtl::array<ConfusionEffect, 4> confusionEffects;
+    dtl::array<StunRing, 25> stunRings;
+    dtl::array<StunCountdown, 5> stunCountdowns;
+    TMDModel* stunModel;
     TMDModel* confusionModel;
     Vector confusionScale{4096, 4096, 4096};
 
@@ -135,6 +162,146 @@ namespace
             renderTMDModel(confusionModel, 0, &coord, nullptr, &position, &rotation, &confusionScale);
         }
     }
+
+    int32_t stunHeight(const DigimonData& data)
+    {
+        return -data.height * 113 / 100;
+    }
+
+    void tickStunRing(int32_t index)
+    {
+        auto& ring = stunRings[index];
+        if (++ring.age < RING_LIFETIME) return;
+
+        ring.owner = nullptr;
+        removeObject(ObjectID::STUN_SUB_FX, index);
+    }
+
+    void renderStunRing(int32_t index)
+    {
+        const auto& ring     = stunRings[index];
+        const auto& location = ring.owner->posData->location;
+        const auto& data     = *getDigimonData(ring.owner->type);
+        Vector position{
+            .x = static_cast<int16_t>(location.x),
+            .y = static_cast<int16_t>(lerp(stunHeight(data), location.y, 0, RING_LIFETIME - 1, ring.age)),
+            .z = static_cast<int16_t>(location.z),
+        };
+
+        auto radiusScale = data.radius * 16384 / 350;
+        if (ring.age < 4) radiusScale = lerp(radiusScale / 10, radiusScale, 0, 4, ring.age);
+
+        Vector scale{radiusScale, 12288, radiusScale};
+        SVector rotation{};
+        GsCOORDINATE2 coord;
+        renderTMDModel(stunModel, 0, &coord, nullptr, &position, &rotation, &scale);
+    }
+
+    [[gnu::optimize("Os")]]
+    void addStunRing(Entity* owner)
+    {
+        const auto slot = findFreeSlot(stunRings);
+        if (!slot.has_value()) return;
+
+        stunRings[*slot] = {.owner = owner, .age = 0};
+        addObject(ObjectID::STUN_SUB_FX, *slot, tickStunRing, renderStunRing);
+    }
+
+    void removeStunCountdown(int32_t index)
+    {
+        // Existing rings keep following the fighter until they expire.
+        stunCountdowns[index].owner = nullptr;
+        removeObject(ObjectID::STUN_EFFECT, index);
+    }
+
+    [[gnu::optimize("Os")]]
+    void tickStunCountdown(int32_t index)
+    {
+        auto& countdown = stunCountdowns[index];
+        ++countdown.age;
+        switch (countdown.phase) {
+            case StunPhase::COUNTDOWN:
+                if (countdown.age % 6 == 0) addStunRing(countdown.owner);
+                if (countdown.age < countdown.duration) return;
+                countdown.phase = StunPhase::FLASH;
+                countdown.age   = 1;
+                break;
+            case StunPhase::FLASH:
+                if (countdown.age < 8) return;
+                countdown.phase = StunPhase::SHRINK;
+                countdown.age   = 1;
+                break;
+            case StunPhase::SHRINK:
+                if (countdown.age >= SHRINK_TICKS) removeStunCountdown(index);
+                break;
+        }
+    }
+
+    [[gnu::optimize("Os")]]
+    void renderStunCountdown(int32_t index)
+    {
+        const auto& countdown = stunCountdowns[index];
+        const auto& location  = countdown.owner->posData->location;
+        const auto y          = stunHeight(*getDigimonData(countdown.owner->type));
+        const auto screen     = getMapPosition(location.x, y, location.z);
+
+        int32_t hundredths = 0;
+        int16_t scale      = 4096;
+        int16_t panelClut  = 480;
+        switch (countdown.phase) {
+            case StunPhase::COUNTDOWN: hundredths = (countdown.duration - countdown.age) * 5; break;
+            case StunPhase::FLASH: panelClut += countdown.age % 2; break;
+            case StunPhase::SHRINK: scale = lerp(4096, 204, 0, SHRINK_TICKS, countdown.age); break;
+        }
+
+        // The digits and both panels share a fixed ordering bucket and scale.
+        GsSPRITE sprite{
+            .attribute = 0x50000000,
+            .x         = screen.screenX,
+            .y         = screen.screenY,
+            .width     = 8,
+            .height    = 9,
+            .tpage     = 0x3E,
+            .v         = 183,
+            .clutX     = 256,
+            .clutY     = 482,
+            .r         = 128,
+            .g         = 128,
+            .b         = 128,
+            .my        = 38,
+            .scaleX    = scale,
+            .scaleY    = scale,
+        };
+        auto drawDigit = [&sprite](int32_t digit, int16_t pivot) {
+            sprite.u  = digit * sprite.width;
+            sprite.mx = pivot;
+            libgs_GsSortSprite(&sprite, ACTIVE_ORDERING_TABLE, 34);
+        };
+        drawDigit(hundredths / 1000 % 10, 14);
+        drawDigit(hundredths / 100 % 10, 7);
+
+        sprite.width  = 4;
+        sprite.height = 7;
+        sprite.v      = 150;
+        sprite.my     = 37;
+        drawDigit(hundredths / 10 % 10, -2);
+        drawDigit(hundredths % 10, -8);
+
+        sprite.width  = 40;
+        sprite.height = 22;
+        sprite.u      = 0;
+        sprite.v      = 128;
+        sprite.clutY  = panelClut;
+        sprite.mx     = 20;
+        sprite.my     = 44;
+        libgs_GsSortSprite(&sprite, ACTIVE_ORDERING_TABLE, 34);
+
+        sprite.width = 12;
+        sprite.u     = 40;
+        sprite.mx    = 6;
+        sprite.my    = 22;
+        libgs_GsSortSprite(&sprite, ACTIVE_ORDERING_TABLE, 34);
+    }
 } // namespace
 
 extern "C"
@@ -206,5 +373,42 @@ extern "C"
 
         confusionEffects[index].owner = nullptr;
         removeObject(ObjectID::CONFUSION_EFFECT, index);
+    }
+
+    void STATUS_ENTRY(initializeStunEffect)(TMDModel* model)
+    {
+        for (auto& countdown : stunCountdowns)
+            countdown.owner = nullptr;
+        for (auto& ring : stunRings)
+            ring.owner = nullptr;
+        stunModel = model;
+        libgs_GsMapModelingData(&model->flags);
+    }
+
+    [[gnu::optimize("Os")]]
+    int32_t STATUS_ENTRY(addStunEffect)(Entity* owner, int16_t duration)
+    {
+        const auto slot = findFreeSlot(stunCountdowns);
+        if (!slot.has_value()) return -1;
+
+        stunCountdowns[*slot] = {.owner = owner, .age = 0, .duration = duration, .phase = StunPhase::COUNTDOWN};
+        addObject(ObjectID::STUN_EFFECT, *slot, tickStunCountdown, renderStunCountdown);
+        return *slot;
+    }
+
+    void STATUS_ENTRY(removeStunEffect)(int32_t index, Entity* owner)
+    {
+        if (index < 0 || index >= stunCountdowns.size() || stunCountdowns[index].owner != owner) return;
+        removeStunCountdown(index);
+    }
+
+    void STATUS_ENTRY(removeAllStunEffects)()
+    {
+        for (int32_t i = 0; i < stunRings.size(); ++i) {
+            stunRings[i].owner = nullptr;
+            removeObject(ObjectID::STUN_SUB_FX, i);
+        }
+        for (int32_t i = 0; i < stunCountdowns.size(); ++i)
+            removeStunCountdown(i);
     }
 }

@@ -196,7 +196,7 @@ namespace
     void VS__deinitializeStatusEffects()
     {
         if (PARTNER_ENTITY.type == NPC_ENTITIES[0].type) VS__removePlayerMarker();
-        VS__deinitializeStun();
+        VS_removeAllStunEffects();
         VS__deinitializeFinisherAura();
         VS_removeAllPoisonEffects();
         VS__deinitializeFlatBullets();
