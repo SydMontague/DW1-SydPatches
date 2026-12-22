@@ -3,7 +3,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80064a80
-.area 0x8006ffb4-., 0
+.area 0x8007134c-., 0
   .importobj "compiled/BTLEFEFrame.lib"
   .importobj "compiled/BTLEFELifecycle.lib"
   .importobj "compiled/BTLEFEParticles.lib"
@@ -61,13 +61,8 @@
   .importobj "compiled/BTLEFEDebug.lib"
   .importobj "compiled/BTLEFERun.lib"
   .importobj "compiled/BTLStatusEffects.lib"
-  .notice "BTL EFE and status effects space left: " + (0x8006ffb4-.) + " bytes"
-.endarea
-
-.org 0x8006ffb4
-.area 0x80070064-.
-  .notice "BTL retired aura model coloring space left: " + (0x80070064-.) + " bytes"
-  .fill 0x80070064-.
+  .importobj "compiled/BTLCombatEffects.lib"
+  .notice "BTL EFE and combat effects space left: " + (0x8007134c-.) + " bytes"
 .endarea
 
 .org 0x8007364c
@@ -83,16 +78,40 @@
 .endarea
 
 .org 0x80073738
-.area 0x8007380c-.
-  .notice "BTL retired status sprites and scales space left: " + (0x8007380c-.) + " bytes"
-  .fill 0x8007380c-.
+.area 0x80073e48-.
+  .notice "BTL retired combat effect tables space left: " + (0x80073e48-.) + " bytes"
+  .fill 0x80073e48-.
 .endarea
 
 .org 0x80075040
-.area 0x80075234-.
-  .notice "BTL retired status effect pools space left: " + (0x80075234-.) + " bytes"
-  .fill 0x80075234-.
+.area 0x800752e4-.
+  .notice "BTL retired combat effect pools space left: " + (0x800752e4-.) + " bytes"
+  .fill 0x800752e4-.
 .endarea
+
+; BTL_addFinisherAura
+.org 0x8005a208
+  jal BTL_addFinisherAura
+.org 0x8005d890
+  jal BTL_addFinisherAura
+
+; BTL_removeFinisherAura
+.org 0x800579d0
+  jal BTL_removeFinisherAura
+.org 0x8005c964
+  jal BTL_removeFinisherAura
+
+; BTL_removeAllFinisherAuras
+.org 0x80058fa8
+  jal BTL_removeAllFinisherAuras
+
+; BTL_addFlatBullet
+.org 0x8005ab0c
+  jal BTL_addFlatBullet
+
+; BTL_removeAllFlatBullets
+.org 0x80058fe8
+  jal BTL_removeAllFlatBullets
 
 ; BTL_addPoisonEffect
 .org 0x8005e408
@@ -207,18 +226,6 @@
 ; EFE model color subopcode
 .org 0x80073378
   .word BTL_setEFEModelObjectColor
-
-; BTL_initializeFinisherAuraModel
-.org 0x800709c4
-  jal BTL_setTMDObjectColor
-.org 0x800709d4
-  jal BTL_setTMDObjectColor
-.org 0x800709e4
-  jal BTL_setTMDObjectColor
-.org 0x800709f4
-  jal BTL_setTMDObjectColor
-.org 0x80070a04
-  jal BTL_setTMDObjectColor
 
 ; EFE UV animation subopcodes
 .org 0x80073308

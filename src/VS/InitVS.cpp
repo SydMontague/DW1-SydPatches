@@ -197,9 +197,9 @@ namespace
     {
         if (PARTNER_ENTITY.type == NPC_ENTITIES[0].type) VS__removePlayerMarker();
         VS_removeAllStunEffects();
-        VS__deinitializeFinisherAura();
+        VS_removeAllFinisherAuras();
         VS_removeAllPoisonEffects();
-        VS__deinitializeFlatBullets();
+        VS_removeAllFlatBullets();
         for (int32_t i = 0; i <= ENEMY_COUNT; i++) {
             auto* fighter = &COMBAT_DATA_PTR->fighter[i];
             auto* entity =

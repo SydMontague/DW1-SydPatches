@@ -139,13 +139,14 @@ for mode in BTL STD VS; do
         -DEFE_initializeParticleEmitters=${mode}_initializeParticleEmitters
         -DEFE_tickParticleEmitters=${mode}_tickParticleEmitters
         -DEFE_renderParticleEmitters=${mode}_renderParticleEmitters
-        -DEFE_initializeAuraProjectiles=${mode}_initializeAuraProjectiles
-        -DEFE_removeAllAuraProjectiles=${mode}_removeAllAuraProjectiles
+        -DEFE_initializeFlatBullets=${mode}_initializeFlatBullets
+        -DEFE_removeAllFlatBullets=${mode}_removeAllFlatBullets
         -DEFE_tickUVAnimation=${mode}_tickEFEUVAnimation
         -DEFE_runScript=${mode}_runEFEScript
         -DEFE_clearSoundChannels=${mode}_clearEFESoundChannels
         -DEFE_stopSounds=${mode}_stopEFESounds
     )
+    "$MIPS_CXX" CombatEffects.cpp -o "../compiled/${mode}CombatEffects.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Loading.cpp EFE/Engine.cpp "-DEFE_ARENA=$arena" \
         -o "../compiled/${mode}EFELifecycle.lib" $FLAGS "${bindings[@]}"
     "$MIPS_CXX" EFE/Frame.cpp -o "../compiled/${mode}EFEFrame.lib" $FLAGS "${bindings[@]}"

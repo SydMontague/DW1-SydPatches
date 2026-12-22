@@ -58,7 +58,7 @@ extern "C"
         // Vanilla callers unload before removing the engine. Own both steps here
         // so repeated initialization also releases the previous engine's files.
         unloadAllSlots();
-        EFE_removeAllAuraProjectiles();
+        EFE_removeAllFlatBullets();
         // Resident flash callbacks also borrow the engine's prefix storage.
         for (int32_t i = 0; i < 12; i++) {
             removeObject(ObjectID::EFE_FLASH, i);

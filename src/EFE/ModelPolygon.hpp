@@ -1,6 +1,8 @@
 #pragma once
 
-#include "../extern/stddef.hpp"
+#include "Helpers.hpp"
+
+extern "C" void EFE_ENTRY(setTMDObjectColor)(int32_t index, const int32_t* color, TMDModel* model);
 
 // GsLinkObject4 replaces the length bytes at each run head with the run count.
 // The polygon mode and gradation flag survive linking.

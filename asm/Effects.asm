@@ -23,13 +23,9 @@
 .org 0x8006f2a0
   jal translateConditionFXToEntity
 
-.org 0x8007102c
-  jal addScreenPolyFT4
 .org 0x80072194
   jal addScreenPolyFT4
 
-.org 0x80070854
-  jal addScreenPolyFT3
 .org 0x80072a14
   jal addScreenPolyFT3
 
@@ -39,12 +35,6 @@
 .org 0x8006f378
   jal renderTMDModel
 .org 0x8006fda0
-  jal renderTMDModel
-.org 0x800703b4
-  jal renderTMDModel
-.org 0x800703e0
-  jal renderTMDModel
-.org 0x80070450
   jal renderTMDModel
 .org 0x80071ce8
   jal renderTMDModel
@@ -69,23 +59,12 @@
 .org 0x80077840
   jal translateConditionFXToEntity
 
-.org 0x80078df4
-  jal addScreenPolyFT3
-.org 0x800795cc
-  jal addScreenPolyFT4
-
 .org 0x80077598
   jal renderSprite
 
 .org 0x80077918
   jal renderTMDModel
 .org 0x80078340
-  jal renderTMDModel
-.org 0x80078954
-  jal renderTMDModel
-.org 0x80078980
-  jal renderTMDModel
-.org 0x800789f0
   jal renderTMDModel
 
 
@@ -104,23 +83,12 @@
 .org 0x8006d910
   jal translateConditionFXToEntity
 
-.org 0x8006eec4
-  jal addScreenPolyFT3
-.org 0x8006f69c
-  jal addScreenPolyFT4
-
 .org 0x8006d668
   jal renderSprite
 
 .org 0x8006d9e8
   jal renderTMDModel
 .org 0x8006e410
-  jal renderTMDModel
-.org 0x8006ea24
-  jal renderTMDModel
-.org 0x8006ea50
-  jal renderTMDModel
-.org 0x8006eac0
   jal renderTMDModel
 
 

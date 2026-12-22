@@ -6,6 +6,7 @@ extern "C"
 {
     enum class ObjectID : uint16_t
     {
+        FLAT_BULLET          = 377,
         ENTITY_TEXT          = 402,
         THROWN_ITEM          = 404,
         DROPPED_ITEM         = 405,

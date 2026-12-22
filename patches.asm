@@ -30,7 +30,6 @@
 .include "asm/Sound.asm"
 .include "asm/Camera.asm"
 .include "asm/Tournament.asm"
-.include "asm/DigimonData.asm"
 .include "asm/Transformation.asm"
 .include "asm/CombatCommon.asm"
 .include "asm/DOOA.asm"

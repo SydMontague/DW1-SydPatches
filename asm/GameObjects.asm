@@ -302,10 +302,6 @@
   jal addObject
 .org 0x8006fec4
   jal addObject
-.org 0x80070be0
-  jal addObject
-.org 0x800712ac
-  jal addObject
 .org 0x8007181c
   jal addObject
 .org 0x80071d74
@@ -349,16 +345,6 @@
 .org 0x8006ff30
   jal removeObject
 .org 0x8006ff84
-  jal removeObject
-.org 0x800700ac
-  jal removeObject
-.org 0x80070c10
-  jal removeObject
-.org 0x80070cdc
-  jal removeObject
-.org 0x80070df4
-  jal removeObject
-.org 0x8007131c
   jal removeObject
 .org 0x800714d0
   jal removeObject
@@ -582,10 +568,6 @@
   jal addObject
 .org 0x80078464
   jal addObject
-.org 0x80079180
-  jal addObject
-.org 0x8007984c
-  jal addObject
 
 
 .org 0x80057784
@@ -661,16 +643,6 @@
 .org 0x800784d0
   jal removeObject
 .org 0x80078524
-  jal removeObject
-.org 0x8007864c
-  jal removeObject
-.org 0x800791b0
-  jal removeObject
-.org 0x8007927c
-  jal removeObject
-.org 0x80079394
-  jal removeObject
-.org 0x800798bc
   jal removeObject
 
 .close
@@ -813,10 +785,6 @@
   jal addObject
 .org 0x8006e534
   jal addObject
-.org 0x8006f250
-  jal addObject
-.org 0x8006f91c
-  jal addObject
 
 .org 0x800571f8
   jal removeObject
@@ -865,16 +833,6 @@
 .org 0x8006e5a0
   jal removeObject
 .org 0x8006e5f4
-  jal removeObject
-.org 0x8006e71c
-  jal removeObject
-.org 0x8006f280
-  jal removeObject
-.org 0x8006f34c
-  jal removeObject
-.org 0x8006f464
-  jal removeObject
-.org 0x8006f98c
   jal removeObject
 
 .close

@@ -387,12 +387,6 @@
 .definelabel EFE_FILE_BASE, 0x80134d18
 .definelabel EFE_SLOT_INDEX, 0x80134cd4
 .definelabel EFE_SUBEFFECT_INDEX, 0x80134cd0
-.definelabel BTL_initializeAuraProjectiles, 0x80071048
-.definelabel STD_initializeAuraProjectiles, 0x800795e8
-.definelabel VS_initializeAuraProjectiles, 0x8006f6b8
-.definelabel BTL_removeAllAuraProjectiles, 0x800712d4
-.definelabel STD_removeAllAuraProjectiles, 0x80079874
-.definelabel VS_removeAllAuraProjectiles, 0x8006f944
 .definelabel EFE_FLASH_DATA, 0x80134cc0
 .definelabel FLASH_INSTANCE, 0x80134cc4
 .definelabel LOCAL_MAP_OBJECTS, 0x8013c060
@@ -424,7 +418,6 @@
 .definelabel BTL_initializeBattleItemParticles, 0x80071678
 .definelabel BTL_initializeUnk3, 0x800721e8
 .definelabel BTL_initializeUnk2, 0x80072a3c
-.definelabel BTL_initializeFinisherAuraModel, 0x8007087c
 .definelabel BTL_appendMoveLearnedText, 0x80062d70
 .definelabel BTL_tickBattleEndText, 0x80062f58
 .definelabel BTL_renderBattleEndText, 0x8006306c
@@ -534,16 +527,12 @@
 .definelabel VS__removeHPMPBar, 0x80062570
 .definelabel VS__removeCommandBar, 0x800605c0
 .definelabel VS__removeVSTimer, 0x8005b430
-.definelabel VS__deinitializeFinisherAura, 0x8006f2b0
-.definelabel VS__deinitializeFlatBullets, 0x8006f944
 .definelabel VS__cancelActiveEffect, 0x8005d688
 .definelabel VS__resetDumbCooldownTimers, 0x8005e238
 .definelabel VS__addFinisherBar, 0x800605d8
-.definelabel VS__addFinisherAura, 0x8006f1c4
 .definelabel VS__canUseAOE, 0x8005d120
 .definelabel VS__castAttackEffect, 0x8005d280
 .definelabel VS__addFinisherValue, 0x8005d7e0
-.definelabel VS__addFlatBullet, 0x8006f708
 .definelabel VS__removeWinLossWindow, 0x80063224
 .definelabel VS__startBattle, 0x80058148
 
@@ -651,6 +640,7 @@
 .definelabel libgpu_SetDrawLoad, 0x80092c18
 .definelabel libgpu_AddPrim, 0x80092ad4
 .definelabel libgpu_GetClut, 0x80092abc
+.definelabel libgpu_SetPolyFT3, 0x80092b60
 .definelabel libgpu_SetPolyFT4, 0x80092b88
 .definelabel libgpu_SetPolyF4, 0x80092b74
 .definelabel libgpu_SetLineF2, 0x80092bc4

@@ -4,6 +4,7 @@
 extern "C"
 {
     void getDrawingOffsetCopy(int32_t* offsetX, int32_t* offsetY);
+    void addScreenPolyFT3(POLY_FT3* prim, SVector* vec1, SVector* vec2, SVector* vec3);
     void addScreenPolyFT4(POLY_FT4* prim, SVector* vec1, SVector* vec2, SVector* vec3, SVector* vec4);
     void renderParticleFlash(ParticleFlashData* data);
     void translateConditionFXToEntity(Entity* entity, SVector* out);
