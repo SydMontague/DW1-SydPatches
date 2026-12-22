@@ -2,6 +2,12 @@
 
 #include "Loading.hpp"
 
+inline uint8_t* advanceToNextWord(uint8_t* arena)
+{
+    // Vanilla reserves a whole word even when the input is already aligned.
+    return arena + (4 - (reinterpret_cast<uint32_t>(arena) & 3));
+}
+
 extern "C"
 {
     void EFE_tickEngine(int32_t);
@@ -13,8 +19,8 @@ extern "C"
     void EFE_tickParticleEmitters();
     void EFE_renderParticleEmitters();
     uint8_t* initializeFlashData(uint8_t* arena);
-    uint8_t* EFE_initializeAuraProjectiles(uint8_t* arena);
-    void EFE_removeAllAuraProjectiles();
+    uint8_t* EFE_initializeFlatBullets(uint8_t* arena);
+    void EFE_removeAllFlatBullets();
     void EFE_tickUVAnimation(int32_t index);
     void EFE_clearSoundChannels();
     void EFE_stopSounds();

@@ -20,18 +20,12 @@
 .org 0x80056d60
   jal initializeAttackObjects
 
-.org 0x80070ddc
-  jal addAttackObject
-
 .org 0x8005c804
   jal popAttackObject
 .close
 
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
-
-.org 0x8006f44c
-  jal addAttackObject
 
 .org 0x8005c448
   jal popAttackObject
@@ -43,9 +37,6 @@
 
 .org 0x8005e97c
   jal initializeAttackObjects
-
-.org 0x8007937c
-  jal addAttackObject
 
 .org 0x80064864
   jal popAttackObject

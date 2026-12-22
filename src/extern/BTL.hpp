@@ -9,7 +9,7 @@ extern "C"
     extern const dtl::array<EFEComparison, 6> BTL_EFE_COMPARISONS;
 
     extern uint8_t BTL_EMBEDDED_TEXTURE1;
-    extern uint8_t BTL_FINISHER_MODEL;
+    extern TMDModel BTL_FINISHER_MODEL;
     extern TMDModel BTL_CONFUSION_MODEL;
     extern TMDModel BTL_STUN_MODEL;
     extern uint8_t BTL_BUFF_MODEL;
@@ -23,7 +23,7 @@ extern "C"
     void BTL_initializeUnk3();
     void BTL_initializeUnk2();
     void BTL_initializePoisonBubble();
-    void BTL_initializeFinisherAuraModel(void*, void*);
+    void BTL_initializeFinisherAuraModel(uint8_t* texture, TMDModel* model);
     void BTL_initializeConfusionEffect(TMDModel* model);
     void BTL_initializeStunEffect(TMDModel* model);
     void BTL_initializeEFEEngine(void*);

@@ -184,7 +184,7 @@ namespace
             fighter->flatAttackTimer--;
             if (fighter->flatAttackTimer == 0) entity->animFlag &= 0xFE;
             if (fighter->flatAttackTimer == 10) entity->flatSprite = 0;
-            if (fighter->flatAttackTimer == 28) VS__addFlatBullet(entity);
+            if (fighter->flatAttackTimer == 28) VS_addFlatBullet(entity);
         }
 
         if ((entity->animFlag & 1) != 0) return;
@@ -392,7 +392,7 @@ namespace
                         VS__addFinisherBar(id);
                         startAnimation(entity, data->queuedAnim);
                         entity->animFlag &= 0xfe;
-                        VS__ACTIVE_FINISHER_AURA_ID = VS__addFinisherAura(entity, FINISHER_CHARGE_TIME);
+                        VS__ACTIVE_FINISHER_AURA_ID = VS_addFinisherAura(entity, FINISHER_CHARGE_TIME);
                         VS__FINISHER_TIMER          = FINISHER_CHARGE_TIME;
                         return false;
                     }

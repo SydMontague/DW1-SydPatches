@@ -3,7 +3,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x8006d168
-.area 0x80078554-., 0
+.area 0x800798ec-., 0
   .importobj "compiled/STDEFEFrame.lib"
   .importobj "compiled/STDEFELifecycle.lib"
   .importobj "compiled/STDEFEParticles.lib"
@@ -61,13 +61,8 @@
   .importobj "compiled/STDEFEDebug.lib"
   .importobj "compiled/STDEFERun.lib"
   .importobj "compiled/STDStatusEffects.lib"
-  .notice "STD EFE and status effects space left: " + (0x80078554-.) + " bytes"
-.endarea
-
-.org 0x80078554
-.area 0x80078604-.
-  .notice "STD retired aura model coloring space left: " + (0x80078604-.) + " bytes"
-  .fill 0x80078604-.
+  .importobj "compiled/STDCombatEffects.lib"
+  .notice "STD EFE and combat effects space left: " + (0x800798ec-.) + " bytes"
 .endarea
 
 .org 0x8007ae68
@@ -83,16 +78,42 @@
 .endarea
 
 .org 0x8007af54
-.area 0x8007b028-.
-  .notice "STD retired status sprites and scales space left: " + (0x8007b028-.) + " bytes"
-  .fill 0x8007b028-.
+.area 0x8007b664-.
+  .notice "STD retired combat effect tables space left: " + (0x8007b664-.) + " bytes"
+  .fill 0x8007b664-.
 .endarea
 
 .org 0x8007fc20
-.area 0x8007fe14-.
-  .notice "STD retired status effect pools space left: " + (0x8007fe14-.) + " bytes"
-  .fill 0x8007fe14-.
+.area 0x8007fec4-.
+  .notice "STD retired combat effect pools space left: " + (0x8007fec4-.) + " bytes"
+  .fill 0x8007fec4-.
 .endarea
+
+; STD_initializeFinisherAuraModel
+.org 0x80056de4
+  jal STD_initializeFinisherAuraModel
+
+; STD_addFinisherAura
+.org 0x80061dd0
+  jal STD_addFinisherAura
+.org 0x80065634
+  jal STD_addFinisherAura
+
+; STD_removeFinisherAura
+.org 0x800649b0
+  jal STD_removeFinisherAura
+
+; STD_removeAllFinisherAuras
+.org 0x80060a0c
+  jal STD_removeAllFinisherAuras
+
+; STD_addFlatBullet
+.org 0x8006270c
+  jal STD_addFlatBullet
+
+; STD_removeAllFlatBullets
+.org 0x80060a1c
+  jal STD_removeAllFlatBullets
 
 ; STD_initializePoisonBubble
 .org 0x80056dec
@@ -219,18 +240,6 @@
 ; EFE model color subopcode
 .org 0x8007ab94
   .word STD_setEFEModelObjectColor
-
-; STD_initializeFinisherAuraModel
-.org 0x80078f64
-  jal STD_setTMDObjectColor
-.org 0x80078f74
-  jal STD_setTMDObjectColor
-.org 0x80078f84
-  jal STD_setTMDObjectColor
-.org 0x80078f94
-  jal STD_setTMDObjectColor
-.org 0x80078fa4
-  jal STD_setTMDObjectColor
 
 ; EFE UV animation subopcodes
 .org 0x8007ab24

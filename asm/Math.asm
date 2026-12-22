@@ -41,9 +41,6 @@
 .org 0x8005cf74
   jal addWithLimit
 
-.org 0x80070d4c
-  jal findAABBHitEntity
-
 .org 0x80057cc4
   jal random
 .org 0x80058178
@@ -127,12 +124,8 @@
   jal sin
 .org 0x8006f2b4
   jal sin
-.org 0x80070254
-  jal sin
 
 .org 0x8006f2f8
-  jal cos
-.org 0x80070120
   jal cos
 
 .org 0x8005c274
@@ -153,10 +146,6 @@
 .org 0x8006fc54
   jal lerp
 .org 0x8006fd08
-  jal lerp
-.org 0x80070118
-  jal lerp
-.org 0x800701c0
   jal lerp
 .org 0x80071434
   jal lerp
@@ -204,9 +193,6 @@
 
 .org 0x8006472c
   jal addWithLimit
-
-.org 0x800792ec
-  jal findAABBHitEntity
 
 .org 0x80056f54
   jal random
@@ -331,12 +317,8 @@
   jal sin
 .org 0x80077854
   jal sin
-.org 0x800787f4
-  jal sin
 
 .org 0x80077898
-  jal cos
-.org 0x800786c0
   jal cos
 
 .org 0x80059c60
@@ -380,10 +362,6 @@
   jal lerp
 .org 0x800782a8
   jal lerp
-.org 0x800786b8
-  jal lerp
-.org 0x80078760
-  jal lerp
 
 .org 0x800774c0
   jal worldPosToScreenPos
@@ -402,9 +380,6 @@
 
 .org 0x8005c334
   jal addWithLimit
-
-.org 0x8006f3bc
-  jal findAABBHitEntity
 
 .org 0x8005990c
   jal random
@@ -471,12 +446,8 @@
   jal sin
 .org 0x8006d924
   jal sin
-.org 0x8006e8c4
-  jal sin
 
 .org 0x8006d968
-  jal cos
-.org 0x8006e790
   jal cos
 
 .org 0x800591a4
@@ -519,10 +490,6 @@
 .org 0x8006e2c4
   jal lerp
 .org 0x8006e378
-  jal lerp
-.org 0x8006e788
-  jal lerp
-.org 0x8006e830
   jal lerp
 
 .org 0x8006d590

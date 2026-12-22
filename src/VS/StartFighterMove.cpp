@@ -31,7 +31,7 @@ void VS__tickDigimonAttackSelf(DigimonEntity* self, DigimonEntity* other, Fighte
             entityLookAtLocation(self, &other->posData->location);
             startAnimation(self, fighter->queuedAnim);
             self->animFlag &= 0xfe;
-            VS__ACTIVE_FINISHER_AURA_ID = VS__addFinisherAura(self, FINISHER_CHARGE_TIME);
+            VS__ACTIVE_FINISHER_AURA_ID = VS_addFinisherAura(self, FINISHER_CHARGE_TIME);
             VS__FINISHER_TIMER          = FINISHER_CHARGE_TIME;
             return;
         }

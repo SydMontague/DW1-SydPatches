@@ -49,19 +49,19 @@ extern "C"
     void VS__removeCommandBar(int32_t playerId);
     void VS__removeVSTimer();
     void VS_removeAllStunEffects();
-    void VS__deinitializeFinisherAura();
+    void VS_removeAllFinisherAuras();
     void VS_removeAllPoisonEffects();
-    void VS__deinitializeFlatBullets();
+    void VS_removeAllFlatBullets();
     void VS__cancelActiveEffect(DigimonEntity* entity, FighterData* fighter);
     void VS_removeEFEEngine();
     void VS__resetDumbCooldownTimers(FighterData* fighter);
     void VS__tickDigimonAttackSelf(DigimonEntity* self, DigimonEntity* other, FighterData* fighter);
     void VS__addFinisherBar(int32_t fighterId);
-    int32_t VS__addFinisherAura(DigimonEntity* entity, uint16_t duration);
+    int32_t VS_addFinisherAura(Entity* owner, int16_t duration);
     int32_t VS__canUseAOE(DigimonEntity* self, FighterData* data);
     void VS__castAttackEffect(DigimonEntity* self, DigimonEntity* other, FighterData* data);
     void VS__addFinisherValue(FighterData* fighter, int32_t value);
-    void VS__addFlatBullet(DigimonEntity* entity);
+    int32_t VS_addFlatBullet(Entity* owner);
     void VS__removeWinLossWindow();
     void VS__startBattle();
 }

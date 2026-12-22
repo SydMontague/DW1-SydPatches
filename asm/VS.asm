@@ -9,7 +9,7 @@
 
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80063238
-.area 0x8006e624-., 0
+.area 0x8006f9bc-., 0
   .importobj "compiled/VSEFEFrame.lib"
   .importobj "compiled/VSEFELifecycle.lib"
   .importobj "compiled/VSEFEParticles.lib"
@@ -67,13 +67,8 @@
   .importobj "compiled/VSEFEDebug.lib"
   .importobj "compiled/VSEFERun.lib"
   .importobj "compiled/VSStatusEffects.lib"
-  .notice "VS EFE and status effects space left: " + (0x8006e624-.) + " bytes"
-.endarea
-
-.org 0x8006e624
-.area 0x8006e6d4-.
-  .notice "VS retired aura model coloring space left: " + (0x8006e6d4-.) + " bytes"
-  .fill 0x8006e6d4-.
+  .importobj "compiled/VSCombatEffects.lib"
+  .notice "VS EFE and combat effects space left: " + (0x8006f9bc-.) + " bytes"
 .endarea
 
 .org 0x80070e94
@@ -89,16 +84,24 @@
 .endarea
 
 .org 0x80070f80
-.area 0x80071054-.
-  .notice "VS retired status sprites and scales space left: " + (0x80071054-.) + " bytes"
-  .fill 0x80071054-.
+.area 0x80071690-.
+  .notice "VS retired combat effect tables space left: " + (0x80071690-.) + " bytes"
+  .fill 0x80071690-.
 .endarea
 
 .org 0x80072fc0
-.area 0x800731b4-.
-  .notice "VS retired status effect pools space left: " + (0x800731b4-.) + " bytes"
-  .fill 0x800731b4-.
+.area 0x80073264-.
+  .notice "VS retired combat effect pools space left: " + (0x80073264-.) + " bytes"
+  .fill 0x80073264-.
 .endarea
+
+; VS_initializeFinisherAuraModel
+.org 0x80056e24
+  jal VS_initializeFinisherAuraModel
+
+; VS_removeFinisherAura
+.org 0x8005c590
+  jal VS_removeFinisherAura
 
 ; VS_initializePoisonBubble
 .org 0x80056e2c
@@ -249,18 +252,6 @@
 ; EFE model color subopcode
 .org 0x80070bc0
   .word VS_setEFEModelObjectColor
-
-; VS_initializeFinisherAuraModel
-.org 0x8006f034
-  jal VS_setTMDObjectColor
-.org 0x8006f044
-  jal VS_setTMDObjectColor
-.org 0x8006f054
-  jal VS_setTMDObjectColor
-.org 0x8006f064
-  jal VS_setTMDObjectColor
-.org 0x8006f074
-  jal VS_setTMDObjectColor
 
 ; EFE UV animation subopcodes
 .org 0x80070b50

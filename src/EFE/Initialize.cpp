@@ -1,15 +1,6 @@
 #include "../GameObjects.hpp"
 #include "Engine.hpp"
 
-namespace
-{
-    uint8_t* advanceToNextWord(uint8_t* arena)
-    {
-        // Vanilla reserves a whole word even when the input is already aligned.
-        return arena + (4 - (reinterpret_cast<uint32_t>(arena) & 3));
-    }
-} // namespace
-
 extern "C"
 {
     [[gnu::optimize("Os")]]
@@ -25,12 +16,12 @@ extern "C"
             EFE_SLOT_BASE[i].uvCount    = 0;
         }
         // Particles return arena + 9156; flash reserves 12 word-aligned records.
-        // Aura aligns internally and returns another 288 bytes; keep vanilla padding.
+        // The flat bullet pool starts at the next word and reserves 288 bytes.
         arena           = advanceToNextWord(arena + sizeof(EFELoading::Slot) * 16);
         arena           = EFE_initializeParticleEmitters(arena);
         arena           = advanceToNextWord(arena);
         arena           = initializeFlashData(arena);
-        arena           = EFE_initializeAuraProjectiles(arena);
+        arena           = EFE_initializeFlatBullets(arena);
         arena           = advanceToNextWord(arena);
         EFE_FILE_BASE   = arena;
         EFE_FILE_CURSOR = arena;

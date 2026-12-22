@@ -314,6 +314,7 @@ extern "C"
         prim->code   = 0x3C;
     }
 
+    void libgpu_SetPolyFT3(POLY_FT3* prim);
     void libgpu_SetPolyFT4(POLY_FT4* prim);
     void libgpu_SetPolyF4(POLY_F4* prim);
     void libgpu_SetLineF2(LINE_F2* prim);
