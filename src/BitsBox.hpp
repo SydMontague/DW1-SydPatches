@@ -3,5 +3,5 @@
 
 extern "C"
 {
-    void createShopBitsBox(int32_t isMerit);
+    void createShopBitsBox(int32_t isBits);
 }

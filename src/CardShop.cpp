@@ -1,5 +1,6 @@
 
 
+#include "Input.hpp"
 #include "ItemMenu.hpp"
 #include "Math.hpp"
 #include "Script.hpp"
@@ -43,10 +44,7 @@ namespace
 
         return true;
     }
-} // namespace
 
-extern "C"
-{
     int32_t rollCard()
     {
         auto rarity = getRarity();
@@ -74,7 +72,7 @@ extern "C"
         showMapheadTextbox(line, 0xFD, 0, 1235);
     }
 
-    bool hasAnyCardToBuy()
+    bool fillCardItemList()
     {
         auto ptr                  = ITEM_MENU_LEFT->itemList;
         ITEM_MENU_LEFT->itemCount = 6;
@@ -93,27 +91,128 @@ extern "C"
 
         return hasAny;
     }
+} // namespace
 
-    bool shopFillSellCardList()
-    {
-        auto ptr                  = ITEM_MENU_LEFT->itemList;
-        ITEM_MENU_LEFT->itemCount = 64;
-        bool hasAny               = false;
+bool shopFillSellCardList()
+{
+    auto ptr                  = ITEM_MENU_LEFT->itemList;
+    ITEM_MENU_LEFT->itemCount = 64;
+    bool hasAny               = false;
 
-        for (auto i = 1; i < CARD_DATA.size() - 1; i++) {
-            auto amount = getCardAmount(i);
-            if (amount == 0) {
-                ptr[0] = 0xFF;
-                ptr[1] = 0;
+    for (auto i = 1; i < CARD_DATA.size() - 1; i++) {
+        auto amount = getCardAmount(i);
+        if (amount == 0) {
+            ptr[0] = 0xFF;
+            ptr[1] = 0;
+        }
+        else {
+            ptr[0] = i;
+            ptr[1] = amount;
+            hasAny = true;
+        }
+        ptr += 2;
+    }
+
+    return hasAny;
+}
+
+void rollCardPack()
+{
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        case 1:
+        case 2:
+        {
+            writePStat(0xF9, rollCard());
+            showCardTextbox();
+            SCRIPT_NEXT_STATE_2 = SCRIPT_STATE_2 + 1;
+            SCRIPT_STATE_2      = 4;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
+            break;
+        }
+        case 3: ACTIVE_INSTRUCTION = 0; break;
+    }
+}
+
+void openBuyCardMenu()
+{
+    auto speaker = readPStat(0xFE);
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, GAME_STATE_DATA.dailySingleCards.size() * 2, 6, 178, 24, 6, 90);
+            if (fillCardItemList()) {
+                SCRIPT_STATE_2      = 3;
+                SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
             }
             else {
-                ptr[0] = i;
-                ptr[1] = amount;
-                hasAny = true;
+                showMapheadTextbox(1, speaker, 0, 1235);
+                SCRIPT_STATE_2      = 1;
+                SCRIPT_NEXT_STATE_2 = 2;
+                SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::CONFIRM;
             }
-            ptr += 2;
+            break;
         }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            ITEM_MENU_TYPE = 3;
+            createCardMenu();
+            showMapheadTextbox(0, speaker, 0, 1235);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            SCRIPT_STATE_2 = 2;
+            break;
+        }
+    }
+}
 
-        return hasAny;
+void openSellCardMenu()
+{
+    auto speaker = readPStat(0xFE);
+    switch (SCRIPT_STATE_2) {
+        case 0:
+        {
+            allocateItemMenuBox(&ITEM_MENU_LEFT, CARD_DATA.size() * 2, 6, 210, 24, 6, 90);
+            shopFillSellCardList();
+            SCRIPT_STATE_2      = 3;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
+            break;
+        }
+        case 2:
+        {
+            destroyItemMenuBox(&ITEM_MENU_LEFT);
+            ACTIVE_INSTRUCTION = 0;
+            break;
+        }
+        case 3:
+        {
+            setInputRepeatMask(InputButtons::BUTTON_UP | InputButtons::BUTTON_DOWN);
+            ITEM_MENU_TYPE = 4;
+            createCardMenu();
+            showMapheadTextbox(8, speaker, 0, 1235);
+            SCRIPT_STATE_2      = 1;
+            SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::BACKGROUND;
+            break;
+        }
+        case 4:
+        {
+            setInputRepeatMask(0);
+            triggerBoxCloseFlag(1);
+            SCRIPT_STATE_2 = 2;
+            break;
+        }
     }
 }

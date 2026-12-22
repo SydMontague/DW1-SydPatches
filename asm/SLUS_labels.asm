@@ -8,15 +8,10 @@
 .definelabel initializeNamingBuffer,    0x8010c70c
 .definelabel newGameStateMachine,       0x8010c7ac
 .definelabel drawGlyph,                 0x8010cc28
-.definelabel openMeritShop,             0x8010bc10
 .definelabel openMojyamonShop,          0x8010c4b0
-.definelabel openRecycleShop,           0x8010b648
 .definelabel openJukebox,               0x8010c13c
 .definelabel tickBirdraTransport,       0x8010c28c
 .definelabel tickItemKeeper,            0x8010bf68
-.definelabel openSellCardMenu,          0x8010bb0c
-.definelabel openBuyCardMenu,           0x8010b9d8
-.definelabel rollCardPack,              0x8010b8f4
 .definelabel tickOpenSaveMachine,       0x801138b0
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c
@@ -83,7 +78,6 @@
 .definelabel SHOP_AMOUNT, 0x80134f81
 .definelabel MAX_SHOP_AMOUNT, 0x80134f80
 .definelabel SHOP_ITEM_PRICE, 0x80134f7c
-.definelabel UPDATE_SHOP_BIT_BOX, 0x80134f84
 .definelabel GAME_STATE_PTR, 0x80134fb8
 .definelabel TEXTBOX_DATA, 0x801be810
 .definelabel SHOP_ITEM_TYPE, 0x80134f78

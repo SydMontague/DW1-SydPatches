@@ -34,8 +34,8 @@
 ;  jal giveItem
 ;.org 0x80108b68
 ;  jal giveItem
-.org 0x8010bf3c
-  jal giveItem
+;.org 0x8010bf3c
+;  jal giveItem
 .org 0x8010c648
   jal giveItem
 

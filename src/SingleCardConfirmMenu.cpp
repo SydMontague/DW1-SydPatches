@@ -81,7 +81,6 @@ namespace
                     setCardAmount(cardType, amount + 1);
                     MONEY -= CARD_PRICES[CARD_DATA[cardType].rarity];
                     GAME_STATE_PTR->dailySingleCards[menu->cursorOffset] = 0xFF;
-                    UPDATE_SHOP_BIT_BOX                                  = 1;
                     SCRIPT_STATE_2                                       = 4;
                     playShopSoundOnlyInSavannah();
                 }
