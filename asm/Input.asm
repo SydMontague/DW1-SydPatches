@@ -201,10 +201,10 @@
 ;  jal setInputRepeatMask
 ;.org 0x8010c6c4
 ;  jal setInputRepeatMask
-.org 0x8010c920
-  jal setInputRepeatMask
-.org 0x8010c948
-  jal setInputRepeatMask
+;.org 0x8010c920
+;  jal setInputRepeatMask
+;.org 0x8010c948
+;  jal setInputRepeatMask
 
 .close
 

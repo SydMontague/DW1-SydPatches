@@ -22,6 +22,8 @@
 #include "Map.hpp"
 #include "MapObjects.hpp"
 #include "Model.hpp"
+#include "Naming.hpp"
+#include "NewGameScript.hpp"
 #include "ParticleFX.hpp"
 #include "Partner.hpp"
 #include "Pause.hpp"

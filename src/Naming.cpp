@@ -1,6 +1,7 @@
 
 #include "AtlasFont.hpp"
 #include "GameObjects.hpp"
+#include "Helper.hpp"
 #include "Input.hpp"
 #include "Sound.hpp"
 #include "UIBox.hpp"
@@ -302,22 +303,36 @@ namespace
     }
 } // namespace
 
-extern "C"
+void setupNameSelectorBox()
 {
-    void setupNameSelectorBox()
-    {
-        auto jijiPos = getJijimonPosition();
-        name         = dtl::make_unique<NameSelctorBox>(jijiPos.screenX, jijiPos.screenY, (NAMING_BOX_FLAG & 2) != 0);
-        preview      = dtl::make_unique<NamePreviewBox>(jijiPos.screenX, jijiPos.screenY, (NAMING_BOX_FLAG & 2) != 0);
-        addObject(ObjectID::NAMING_BOX, 0, tickNamingBox, renderNamingBox);
+    auto jijiPos = getJijimonPosition();
+    name         = dtl::make_unique<NameSelctorBox>(jijiPos.screenX, jijiPos.screenY, (NAMING_BOX_FLAG & 2) != 0);
+    preview      = dtl::make_unique<NamePreviewBox>(jijiPos.screenX, jijiPos.screenY, (NAMING_BOX_FLAG & 2) != 0);
+    addObject(ObjectID::NAMING_BOX, 0, tickNamingBox, renderNamingBox);
+}
+
+void closeNameSelectorBox()
+{
+    name->close();
+    preview->close();
+}
+
+void initializeNamingBuffer(int32_t mode)
+{
+    if ((mode & 2) == 0) {
+        NAMING_BUFFER[0] = 0;
+        SCRIPT_STATE_2   = 0;
+    }
+    else {
+        closeBox(0);
+        SCRIPT_STATE_2 = 20;
+        if ((mode & 1) == 0)
+            strncpy(NAMING_BUFFER.data(), getDigimonData(DigimonType::TAMER)->name, NAMING_BUFFER.size());
+        else
+            strncpy(NAMING_BUFFER.data(), PARTNER_ENTITY.name, NAMING_BUFFER.size());
     }
 
-    void closeNameSelectorBox()
-    {
-        printf("Close\n");
-        name->close();
-        preview->close();
-    }
-
-    void setupNameDisplayBox() {}
+    NAMING_BOX_FLAG     = mode;
+    ACTIVE_INSTRUCTION  = 100;
+    SCRIPT_TEXTBOX_MODE = ScriptTextboxMode::NONE;
 }

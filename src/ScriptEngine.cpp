@@ -21,6 +21,8 @@
 #include "MojyaTrade.hpp"
 #include "MonochromonMoodBubble.hpp"
 #include "NPCEntity.hpp"
+#include "Naming.hpp"
+#include "NewGameScript.hpp"
 #include "NinjamonEffect.hpp"
 #include "Partner.hpp"
 #include "RecycleShop.hpp"

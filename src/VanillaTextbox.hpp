@@ -20,6 +20,7 @@ extern "C"
     void setupDialogueBox(int32_t speaker);
     bool setupBoxOrigin(int32_t speaker, RECT* result);
     void renderConfirmPrompt(int32_t instanceId);
+    void setupNewGameDialogueBox();
 }
 
 void closeTextbox(int32_t id, RECT* final);
