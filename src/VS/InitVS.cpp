@@ -334,7 +334,7 @@ namespace
         FLEE_DISABLED               = 1;
         NO_AI_FLAG                  = 0;
         VS__TIMER_ACTIVE            = 0;
-        VS__DISABLE_HITTING         = 0;
+        ARENA_DISABLE_HITTING       = 0;
 
         for (int32_t i = 0; i < 2; i++) {
             COMBAT_DATA_PTR->player.entityIds[i]             = i + 1;

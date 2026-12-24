@@ -756,7 +756,7 @@ void VS__tickDigimonAI(int32_t playerId)
         VS__faintDigimon(entity, &fighter, playerId);
         if (targetFighter.hpDamageBuffer < targetEntity->stats.currentHP) VS__trySetAttackerCamera(entity, 5, 0);
 
-        VS__DISABLE_HITTING = 1;
+        ARENA_DISABLE_HITTING = 1;
         return;
     }
 

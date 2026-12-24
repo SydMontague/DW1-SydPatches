@@ -1,6 +1,24 @@
 .open "work/DIGIMON/BTL_REL.BIN",0x80052ae0
 .psx
 
+.org 0x8005bbe4
+.area 0x8005bdd8-.
+  .notice "BTL retired hit chance space left: " + (0x8005bdd8-.) + " bytes"
+  .fill 0x8005bdd8-.
+.endarea
+
+.org 0x8005beb8
+.area 0x8005c644-., 0
+  .importobj "compiled/BTLCombatRules.lib"
+  .notice "BTL combat rules space left: " + (0x8005c644-.) + " bytes"
+.endarea
+
+.org 0x8005c70c
+.area 0x8005c798-.
+  .notice "BTL retired hit animation space left: " + (0x8005c798-.) + " bytes"
+  .fill 0x8005c798-.
+.endarea
+
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80064a80
 .area 0x80072d60-., 0
@@ -89,6 +107,24 @@
   .notice "BTL retired combat effect pools space left: " + (0x80075f78-.) + " bytes"
   .fill 0x80075f78-.
 .endarea
+
+; BTL_calculateHitChance
+.org 0x8005c92c
+  jal BTL_calculateHitChance
+
+; BTL_calculateDamage
+.org 0x8005c9cc
+  jal BTL_calculateDamage
+.org 0x8005cd00
+  jal BTL_calculateDamage
+
+; BTL_handleHitReaction
+.org 0x8005ca78
+  jal BTL_handleHitReaction
+
+; BTL_applyMoveStatus
+.org 0x8005cac8
+  jal BTL_applyMoveStatus
 
 ; BTL_removeAllBuffRingsEffects
 .org 0x80058fc0

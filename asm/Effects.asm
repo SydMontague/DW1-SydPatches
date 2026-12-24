@@ -13,8 +13,6 @@
 .open "work/DIGIMON/BTL_REL.BIN",0x80052ae0
 .psx
 
-.org 0x8005c774
-  jal createParticleFX
 .org 0x8005cca8
   jal createParticleFX
 
@@ -49,8 +47,6 @@
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
 
-.org 0x800647d4
-  jal createParticleFX
 .org 0x80064d38
   jal createParticleFX
 
@@ -73,8 +69,6 @@
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
 
-.org 0x8005c3bc
-  jal createParticleFX
 .org 0x8005c88c
   jal createParticleFX
 

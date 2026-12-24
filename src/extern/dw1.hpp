@@ -1948,6 +1948,7 @@ extern "C"
     extern FishingData* FISHING_DATA_PTR;
     extern dtl::array<DR_OFFSET, 2> DR_OFFSETS;
     extern int32_t NO_AI_FLAG;
+    extern int32_t ARENA_DISABLE_HITTING;
     extern Entity* FINISHING_ENTITY;
     extern bool FLEE_DISABLED;
     extern uint32_t FIRST_SCREEN_PRESSED_START;
@@ -1986,7 +1987,6 @@ extern "C"
     extern dtl::array<int16_t, 2> VS__STARTING_HP;
     extern dtl::array<int32_t, 2> VS__AOE_TIMER;
     extern int32_t VS__TIMER_ACTIVE;
-    extern int32_t VS__DISABLE_HITTING;
     extern int16_t VS__DEFAULT_CAM_MIN_DISTANCE;
     extern int32_t VS__CAMERA_STATE;
     extern int8_t VS__TIMER;
