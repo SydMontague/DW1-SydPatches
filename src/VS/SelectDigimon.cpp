@@ -6,6 +6,7 @@
 #include "../Math.hpp"
 #include "../Sound.hpp"
 #include "../UIBox.hpp"
+#include "../VanillaText.hpp"
 #include "../extern/VS.hpp"
 #include "../extern/dtl/array.hpp"
 #include "../extern/dw1.hpp"

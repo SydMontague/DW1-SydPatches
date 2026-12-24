@@ -29,6 +29,7 @@ extern "C"
 {
     [[deprecated]]
     void drawString(const char* string, int32_t x, int32_t y);
+    int32_t drawString2(const uint8_t* str, int32_t x, int32_t y, int32_t unused);
     void drawEntityText(int32_t color, int32_t digitCount, int32_t x, int32_t y, int32_t value, int32_t layer);
     [[deprecated("renderStringNew")]]
     void renderString(int32_t colorId,
@@ -44,4 +45,8 @@ extern "C"
     uint16_t convertAsciiToJis(uint8_t input);
     uint8_t* intToStringSJIS(uint8_t* buffer, int32_t value, uint32_t digitCount, bool padNumber);
     void closeAllTextboxes();
+    void clearTextArea();
+    void clearTextSubArea(const RECT* rect);
+    void clearVRAMArea(int16_t x, int16_t y, int16_t width, int16_t height);
+    void clearTextSubArea2(int16_t x, int16_t y, int16_t width, int16_t height);
 }

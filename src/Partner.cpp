@@ -31,6 +31,7 @@
 #include "Sound.hpp"
 #include "Tamer.hpp"
 #include "Utils.hpp"
+#include "VanillaText.hpp"
 #include "constants.hpp"
 #include "extern/DOOA.hpp"
 #include "extern/EVL.hpp"

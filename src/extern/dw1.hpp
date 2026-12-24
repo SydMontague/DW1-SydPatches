@@ -2076,13 +2076,8 @@ extern "C"
     bool tickOpenSaveMachine();
     bool scriptTickMainMenu();
     void tickScriptedMovement(int32_t actorId);
-    int16_t drawGlyph(uint16_t codepoint, uint32_t posX, uint32_t posY);
-    int32_t drawString2(const uint8_t* str, int32_t x, int32_t y, int32_t unused);
     void tickMainMenu(int32_t instanceId);
     void renderMainMenu(int32_t instanceId);
-    void clearTextSubArea(RECT* rect);
-    void clearTextArea();
-    void setTextColor(int32_t color);
     void initializeFontCLUT();
 }
 

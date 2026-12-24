@@ -1,11 +1,5 @@
-.definelabel clearTextSubArea,          0x8010cbc4
-.definelabel drawString,                0x8010cf24
-.definelabel clearTextArea,             0x8010cb90
-.definelabel setTextColor,              0x8010cc0c
 .definelabel tickMainMenu,              0x8010ff1c
 .definelabel renderMainMenu,            0x80113458
-.definelabel initializeFontCLUT,        0x8010cb3c
-.definelabel drawGlyph,                 0x8010cc28
 .definelabel tickOpenSaveMachine,       0x801138b0
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c

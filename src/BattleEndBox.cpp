@@ -169,8 +169,6 @@ namespace
     {
         if (statsBox.getState() != UIBox::State::OPENED) return;
 
-        auto previous_color = COLORCODE_LOWBITS;
-        setTextColor(1);
         bool first = true;
         for (int32_t i = 0; i < 6; i++) {
             auto stat      = static_cast<Stat>(i);
@@ -213,7 +211,6 @@ namespace
             getAtlasVanilla().renderSlow(format("%d", INITIAL_COMBAT_STATS[0].get(stat)).data(), depth, settings);
         }
 
-        setTextColor(previous_color);
         drawLine2P(0xfad990, BOX_X + 0x7a, STATS_BOX_Y + 2, BOX_X + 0x7a, STATS_BOX_Y + STATS_BOX_HEIGHT - 3, depth, 0);
         drawLine2P(0x20202, BOX_X + 0x7b, STATS_BOX_Y + 2, BOX_X + 0x7b, STATS_BOX_Y + STATS_BOX_HEIGHT - 3, depth, 0);
 

@@ -107,11 +107,25 @@ namespace
         initializeLoadedNPCModels();
     }
 
-    void initializeCustomFontCLUTs()
+    void initializeFontCLUTs()
     {
         constexpr dtl::array<uint16_t, 16> noShadow{0x0000, 0x7FFF};
         constexpr dtl::array<uint16_t, 16> shadow{0x0000, 0x7FFF, 0x8000};
         constexpr dtl::array<uint16_t, 16> greyShadow{0x0000, 0x8000, 0x7FFF};
+        constexpr dtl::array<uint16_t, 16> vanilla{
+            0x0000,
+            0x6b5a,
+            0x7c00,
+            0x14dc,
+            0x6a7f,
+            0x4b73,
+            0x7eb2,
+            0x03ff,
+            0x0400,
+            0x4210,
+            0x2e3c,
+        };
+
         constexpr RECT rectNoShadow{
             .x      = 208,
             .y      = 489,
@@ -130,9 +144,11 @@ namespace
             .width  = 16,
             .height = 1,
         };
+        static constexpr RECT rectVanilla{.x = 208, .y = 488, .width = 16, .height = 1};
         libgpu_LoadImage(&rectNoShadow, noShadow.data());
         libgpu_LoadImage(&rectShadow, shadow.data());
         libgpu_LoadImage(&rectGreyShadow, greyShadow.data());
+        libgpu_LoadImage(&rectVanilla, vanilla.data());
     }
 
     void customInit()
@@ -675,8 +691,7 @@ int32_t main()
     initializeGsTMDMap();
     initializeFileReadQueue();
     initializeAttackObjects();
-    initializeFontCLUT();
-    initializeCustomFontCLUTs();
+    initializeFontCLUTs();
     // fillEFEXTable(); does nothing
     initializeFadeData();
     initializeScripts();

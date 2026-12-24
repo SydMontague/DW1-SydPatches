@@ -56,17 +56,6 @@ extern "C"
         dest[count] = 0;
     }
 
-    void clearTextSubArea2(int16_t x, int16_t y, int16_t width, int16_t height)
-    {
-        RECT rect = {
-            .x      = x,
-            .y      = y,
-            .width  = width,
-            .height = height,
-        };
-        clearTextSubArea(&rect);
-    }
-
     size_t strnlen_s(const char* str, size_t size)
     {
         if (str == nullptr) return 0;

@@ -2,6 +2,7 @@
 #include "CurlingTypes.hpp"
 
 #include "../Camera.hpp"
+#include "../Font.hpp"
 #include "../GameObjects.hpp"
 #include "../Input.hpp"
 #include "../Map.hpp"
