@@ -15,6 +15,7 @@
 #include "ThrownItem.hpp"
 #include "UIElements.hpp"
 #include "Utils.hpp"
+#include "VanillaText.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/libgs.hpp"

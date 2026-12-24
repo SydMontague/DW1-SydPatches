@@ -145,6 +145,12 @@ extern "C"
         .getCodePoint  = getCodePointVanilla,
     };
 
+    void setTextColor(int32_t color)
+    {
+        COLORCODE_HIGHBITS = (color & 0xF) << 4;
+        COLORCODE_LOWBITS  = (color & 0xF);
+    }
+
     uint16_t drawStringNew2(Font* font, const char* string, int16_t start_x, int16_t start_y)
     {
         return drawStringNew(font, reinterpret_cast<const uint8_t*>(string), start_x, start_y);
@@ -207,5 +213,31 @@ extern "C"
         libgs_GsSetWorkBase(base + 1);
 
         if (hasShadow) renderStringNew(-1, posX + 1, posY + 1, uvWidth, uvHeight, uvX, uvY, offset, 0);
+    }
+
+    int16_t drawGlyph(uint16_t codepoint, uint32_t posX, uint32_t posY)
+    {
+        if (posX >= 244 || posY >= 244) return 0;
+
+        auto render_area = getRenderArea(12, 12);
+        memset(render_area, 0, 12 * 12);
+
+        codepoint = ((codepoint & 0xFF) << 8) | ((codepoint >> 8) & 0xFF);
+
+        auto result = drawGlyphNew(&vanillaFont, codepoint, render_area, 0, 12);
+        RECT rect{
+            .x      = static_cast<int16_t>((posX / 4) + 704),
+            .y      = static_cast<int16_t>(posY + 256),
+            .width  = 3,
+            .height = 11,
+        };
+        libgpu_LoadImage(&rect, render_area);
+
+        return result;
+    }
+
+    void drawString(const char* string, int32_t x, int32_t y)
+    {
+        drawStringNew2(&vanillaFont, string, 704 + (x / 4), y + 256);
     }
 }

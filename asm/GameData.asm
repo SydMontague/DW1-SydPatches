@@ -46,12 +46,12 @@
 .endarea
 
 .org 0x800ec520
-.area 0x8010cb3c-.
+.area 0x8010d034-.
   .importobj "compiled/CustomUI.lib"
   .importobj "compiled/Cave5.lib"
 
-  .notice "Cave5 Empty space left: " + (0x8010cb3c-.) + " bytes"
-  .fill 0x8010cb3c-.
+  .notice "Cave5 Empty space left: " + (0x8010d034-.) + " bytes"
+  .fill 0x8010d034-.
 .endarea
 
 ;;; Initialized memory, in vanilla only for data
@@ -174,17 +174,12 @@ EVO_PATHS_DATA:
   .notice "Empty space left: " + (0x80153cc8-.) + " bytes"
 .endarea
 
+; override vanilla glyph rendering area
+.org 0x801be958
+.area 0x801bf768-.
 
-;;; TODO: patches, need to be moved somewhere else / deleted when reimplemented
-
-.org drawString
-  sra a1,a1,2
-  addiu a3,a2,256
-  addiu a2,a1,704
-  move a1,a0
-  li.u a0,vanillaFont
-  j drawStringNew
-  li.l a0,vanillaFont
+  .notice "Empty space left: " + (0x801bf768-.) + " bytes"
+.endarea
 
 ; fix CARD_DATA entry for Machinedramon not having set the correct digimonId
 .org 0x801300dc

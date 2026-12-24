@@ -73,4 +73,7 @@ extern "C"
                          int16_t uvY,
                          int32_t offset,
                          int32_t hasShadow);
+
+    void setTextColor(int32_t color);
+    int16_t drawGlyph(uint16_t codepoint, uint32_t posX, uint32_t posY);
 }

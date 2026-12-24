@@ -222,6 +222,45 @@ extern "C"
         return buffer;
     }
 
+    void clearTextSubArea(const RECT* rect)
+    {
+        auto local = RECT{
+            .x      = static_cast<int16_t>((rect->x / 4) + 704),
+            .y      = static_cast<int16_t>(rect->y + 256),
+            .width  = static_cast<int16_t>(rect->width / 4),
+            .height = rect->height,
+        };
+        libgpu_ClearImage(&local, 0, 0, 0);
+    }
+
+    void clearVRAMArea(int16_t x, int16_t y, int16_t width, int16_t height)
+    {
+        RECT rect = {
+            .x      = x,
+            .y      = y,
+            .width  = width,
+            .height = height,
+        };
+        libgpu_ClearImage(&rect, 0, 0, 0);
+    }
+
+    void clearTextSubArea2(int16_t x, int16_t y, int16_t width, int16_t height)
+    {
+        RECT rect = {
+            .x      = x,
+            .y      = y,
+            .width  = width,
+            .height = height,
+        };
+        clearTextSubArea(&rect);
+    }
+
+    void clearTextArea()
+    {
+        static constexpr RECT TEXT_AREA{.x = 0, .y = 0, .width = 256, .height = 256};
+        clearTextSubArea(&TEXT_AREA);
+    }
+
     int32_t drawString2(const uint8_t* str, int32_t x, int32_t y, int32_t unused)
     {
         auto posX = 0;

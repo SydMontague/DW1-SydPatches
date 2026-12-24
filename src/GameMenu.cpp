@@ -19,6 +19,7 @@
 #include "Tamer.hpp"
 #include "UIElements.hpp"
 #include "Utils.hpp"
+#include "VanillaText.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/libgs.hpp"
@@ -277,7 +278,7 @@ extern "C"
 
     void drawGameMenu()
     {
-        clearTextSubArea2(GAME_MENU_TEXT_DRAW_X, GAME_MENU_TEXT_DRAW_Y, 256, 32);
+        clearTextSubArea2(0, 0, 256, 32);
 
         for (auto& entry : gameMenuLabels)
             drawTextSprite(entry);

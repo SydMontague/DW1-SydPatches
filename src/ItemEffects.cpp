@@ -3,6 +3,7 @@
 #include "Math.hpp"
 #include "Partner.hpp"
 #include "Tamer.hpp"
+#include "VanillaText.hpp"
 #include "constants.hpp"
 #include "extern/dw1.hpp"
 

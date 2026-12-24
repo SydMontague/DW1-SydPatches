@@ -6,6 +6,7 @@
 #include "Sound.hpp"
 #include "UIBox.hpp"
 #include "Utils.hpp"
+#include "VanillaText.hpp"
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 #include "extern/libgs.hpp"
@@ -724,5 +725,5 @@ void SimpleTextSprite::render(int32_t posX, int32_t posY, int32_t color, int32_t
 
 void SimpleTextSprite::clear()
 {
-    clearTextSubArea2(uvX, uvY, uvWidth, uvHeight);
+    clearVRAMArea(uvX, uvY, uvWidth / 4, uvHeight);
 }
