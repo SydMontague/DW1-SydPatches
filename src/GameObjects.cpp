@@ -1,9 +1,30 @@
-
 #include "GameObjects.hpp"
 
-#include "Timestamp.hpp"
+#include "Font.hpp"
 #include "extern/dw1.hpp"
-#include "extern/libgpu.hpp"
+
+namespace
+{
+    enum class ObjectPass
+    {
+        RENDER,
+        TICK,
+        COMBAT_TICK,
+    };
+
+    void runObjectCallbacks(ObjectPass pass)
+    {
+        const auto callback = pass == ObjectPass::RENDER ? &Object::render : &Object::tick;
+        for (auto& obj : WORLD_OBJECTS) {
+            if (obj.objectId == ObjectID::NONE) continue;
+            if (auto fn = obj.*callback) fn(obj.instanceId);
+        }
+
+        // Combat builds packets in the other buffer and waits before swapping.
+        // Queued text still borrows its upload buffer across callbacks.
+        if (pass != ObjectPass::RENDER) finishDrawing(pass == ObjectPass::COMBAT_TICK);
+    }
+} // namespace
 
 extern "C"
 {
@@ -53,25 +74,17 @@ extern "C"
 
     void tickObjects()
     {
-        auto start = getTimestamp();
+        runObjectCallbacks(ObjectPass::TICK);
+    }
 
-        for (auto& obj : WORLD_OBJECTS)
-            if (obj.objectId != ObjectID::NONE && obj.tick) obj.tick(obj.instanceId);
-
-        uint32_t diff1 = getTimestamp() - start;
-        // sync all draw operations to make sure they're finished before the game tries to render them
-        libgpu_DrawSync(0);
-        uint32_t diff2 = getTimestamp() - start;
-        // printf("Tick  : %dµs | %dµs\n", diff2, diff2 - diff1);
+    void tickCombatObjects()
+    {
+        runObjectCallbacks(ObjectPass::COMBAT_TICK);
     }
 
     void renderObjects()
     {
-        auto start = getTimestamp();
-        for (auto& obj : WORLD_OBJECTS)
-            if (obj.objectId != ObjectID::NONE && obj.render) obj.render(obj.instanceId);
-        uint32_t diff = getTimestamp() - start;
-        // printf("Render: %dµs\n", diff);
+        runObjectCallbacks(ObjectPass::RENDER);
     }
 
     void initializeAttackObjects()

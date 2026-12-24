@@ -271,10 +271,13 @@
 .psx
 
 .org 0x8005df2c
-  jal tickObjects
+  jal tickCombatObjects
 
 .org 0x8005df34
   jal renderObjects
+
+.org 0x8005df68
+  jal finishDrawing
 
 .org 0x8005b24c
   j addObject
@@ -503,10 +506,13 @@
 .psx
 
 .org 0x8006507c
-  jal tickObjects
+  jal tickCombatObjects
 
 .org 0x80065084
   jal renderObjects
+
+.org 0x800650b8
+  jal finishDrawing
 
 .org 0x80057ff8
   jal addObject
@@ -734,10 +740,13 @@
 .psx
 
 .org 0x8005d74c
-  jal tickObjects
+  jal tickCombatObjects
 
 .org 0x8005d754
   jal renderObjects
+
+.org 0x8005d788
+  jal finishDrawing
 
 .org 0x80056e9c
   jal addObject
