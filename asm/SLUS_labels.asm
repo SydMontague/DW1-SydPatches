@@ -121,6 +121,7 @@
 .definelabel SAVED_CURRENT_SCREEN, 0x80155725
 .definelabel SAVED_PARTNER_TYPE, 0x80155670
 .definelabel UNUSED_BIT_TEXT, 0x801555a8
+.definelabel SPECIAL_EFFECTIVENESS, 0x80125f70
 .definelabel MOVE_LEARN_CHANCES, 0x80125fa4
 .definelabel INITIAL_COMBAT_STATS, 0x8013d610
 .definelabel STATS_GAINS, 0x8013d468
@@ -400,6 +401,12 @@
 .definelabel GSOT_TAGS_1, 0x80159b68
 
 // BTL_REL
+.definelabel BTL_getAttackTech, 0x8005b6ec
+.definelabel BTL_resetFighterAction, 0x8005eb0c
+.definelabel BTL_addPoisonStatusVisual, 0x8005eb28
+.definelabel BTL_addConfusionStatusVisual, 0x8005eb70
+.definelabel BTL_addStunStatusVisual, 0x8005ebe4
+.definelabel BTL_removeStatusEffects, 0x8005ec7c
 .definelabel BTL_battleMain, 0x8005b5f4
 .definelabel BTL_healStatusEffect, 0x8005ed08
 .definelabel BTL_removeDeathCountdown, 0x80062874
@@ -475,12 +482,22 @@
 .definelabel DoOA_getSequenceState, 0x80084810
 
 // STD_REL
+.definelabel STD_DISABLE_HITTING, 0x80135118
+.definelabel STD_getAttackTech, 0x800637e0
+.definelabel STD_resetFighterAction, 0x80066854
+.definelabel STD_addPoisonStatusVisual, 0x80066870
+.definelabel STD_addConfusionStatusVisual, 0x800668b8
+.definelabel STD_addStunStatusVisual, 0x8006692c
+.definelabel STD_removeStatusEffects, 0x800669c4
 .definelabel STD_Tamer_tickTournament, 0x80069688
 .definelabel STD_NPCEntity_tickTournament, 0x80069700
 .definelabel STD_Partner_tickTournament, 0x800696e4
 .definelabel STD_tournamentMain, 0x800579d8
 
 // VS_REL
+.definelabel VS_addPoisonStatusVisual, 0x8005e254
+.definelabel VS_addConfusionStatusVisual, 0x8005e29c
+.definelabel VS_addStunStatusVisual, 0x8005e310
 .definelabel VS__setupIntroCamera, 0x8005a498
 .definelabel VS__tickFrame, 0x8005d6dc
 .definelabel VS__addTimer, 0x8005b2fc

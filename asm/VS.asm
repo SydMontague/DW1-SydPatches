@@ -1,6 +1,18 @@
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
 
+.org 0x8005b95c
+.area 0x8005c234-., 0
+  .importobj "compiled/VSCombatRules.lib"
+  .notice "VS combat rules space left: " + (0x8005c234-.) + " bytes"
+.endarea
+
+.org 0x8005c374
+.area 0x8005c3dc-.
+  .notice "VS retired hit animation space left: " + (0x8005c3dc-.) + " bytes"
+  .fill 0x8005c3dc-.
+.endarea
+
 .org 0x8005cef8
 .area 0x8005d120-., 0
   .importobj "compiled/VSStartFighterMove.lib"
@@ -94,6 +106,24 @@
   .notice "VS retired combat effect pools space left: " + (0x80073264-.) + " bytes"
   .fill 0x80073264-.
 .endarea
+
+; VS_calculateHitChance
+.org 0x8005c55c
+  jal VS_calculateHitChance
+
+; VS_calculateDamage
+.org 0x8005c604
+  jal VS_calculateDamage
+.org 0x8005c8e4
+  jal VS_calculateDamage
+
+; VS_handleHitReaction
+.org 0x8005c65c
+  jal VS_handleHitReaction
+
+; VS_applyMoveStatus
+.org 0x8005c6ac
+  jal VS_applyMoveStatus
 
 ; VS_initializeFinisherAuraModel
 .org 0x80056e24
