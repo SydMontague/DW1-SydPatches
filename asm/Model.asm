@@ -49,10 +49,6 @@
   jal startAnimation
 .org 0x8005a520
   jal startAnimation
-.org 0x8005be94
-  jal startAnimation
-.org 0x8005c3a0
-  jal startAnimation
 .org 0x8005caac
   jal startAnimation
 .org 0x8005e098
@@ -115,10 +111,6 @@
   jal startAnimation
 .org 0x8005b1a4
   j startAnimation
-.org 0x8005c2a4
-  jal startAnimation
-.org 0x8005c744
-  jal startAnimation
 .org 0x8005cec8
   jal startAnimation
 .org 0x8005d878
@@ -210,10 +202,6 @@
   j startAnimation
 .org 0x80063500
   j startAnimation
-.org 0x8006428c
-  jal startAnimation
-.org 0x800647a4
-  jal startAnimation
 .org 0x80064f58
   jal startAnimation
 .org 0x8006561c

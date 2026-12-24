@@ -1,6 +1,18 @@
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
 
+.org 0x80063cd8
+.area 0x8006462c-., 0
+  .importobj "compiled/STDCombatRules.lib"
+  .notice "STD combat rules space left: " + (0x8006462c-.) + " bytes"
+.endarea
+
+.org 0x8006476c
+.area 0x800647f8-.
+  .notice "STD retired hit animation space left: " + (0x800647f8-.) + " bytes"
+  .fill 0x800647f8-.
+.endarea
+
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x8006d168
 .area 0x800798ec-., 0
@@ -88,6 +100,24 @@
   .notice "STD retired combat effect pools space left: " + (0x8007fec4-.) + " bytes"
   .fill 0x8007fec4-.
 .endarea
+
+; STD_calculateHitChance
+.org 0x80064978
+  jal STD_calculateHitChance
+
+; STD_calculateDamage
+.org 0x80064a64
+  jal STD_calculateDamage
+.org 0x80064d90
+  jal STD_calculateDamage
+
+; STD_handleHitReaction
+.org 0x80064b08
+  jal STD_handleHitReaction
+
+; STD_applyMoveStatus
+.org 0x80064b58
+  jal STD_applyMoveStatus
 
 ; STD_initializeFinisherAuraModel
 .org 0x80056de4

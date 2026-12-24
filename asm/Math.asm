@@ -59,18 +59,6 @@
   jal random
 .org 0x8005be2c
   jal random
-.org 0x8005c050
-  jal random
-.org 0x8005c174
-  jal random
-.org 0x8005c1a8
-  jal random
-.org 0x8005c4bc
-  jal random
-.org 0x8005c564
-  jal random
-.org 0x8005c5ac
-  jal random
 .org 0x8005c974
   jal random
 .org 0x8005cbc0
@@ -127,15 +115,6 @@
 
 .org 0x8006f2f8
   jal cos
-
-.org 0x8005c274
-  jal atan
-.org 0x8005c318
-  jal atan
-.org 0x8005c3ac
-  jal atan
-.org 0x8005c42c
-  jal atan
 
 .org 0x8006eef0
   jal lerp
@@ -250,18 +229,6 @@
   jal random
 .org 0x800630b8
   jal random
-.org 0x80064038
-  jal random
-.org 0x8006415c
-  jal random
-.org 0x80064190
-  jal random
-.org 0x800644a4
-  jal random
-.org 0x8006454c
-  jal random
-.org 0x80064594
-  jal random
 .org 0x800649c0
   jal random
 .org 0x80064a44
@@ -329,14 +296,6 @@
   jal atan
 .org 0x8005b78c
   jal atan
-.org 0x8006425c
-  jal atan
-.org 0x80064300
-  jal atan
-.org 0x80064394
-  jal atan
-.org 0x80064414
-  jal atan
 
 .org 0x8005ac64
   jal lerp
@@ -386,16 +345,6 @@
 .org 0x8005994c
   jal random
 .org 0x80059a20
-  jal random
-.org 0x8005bcc8
-  jal random
-.org 0x8005bd24
-  jal random
-.org 0x8005c0ac
-  jal random
-.org 0x8005c154
-  jal random
-.org 0x8005c19c
   jal random
 .org 0x8005c5a0
   jal random
@@ -457,14 +406,6 @@
 .org 0x800595fc
   jal atan
 .org 0x8005aa0c
-  jal atan
-.org 0x8005be64
-  jal atan
-.org 0x8005bf08
-  jal atan
-.org 0x8005bf9c
-  jal atan
-.org 0x8005c01c
   jal atan
 
 .org 0x80059ee0
