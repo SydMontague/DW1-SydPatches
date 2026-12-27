@@ -38,9 +38,6 @@
 .open "work/DIGIMON/BTL_REL.BIN",0x80052ae0
 .psx
 
-.org 0x8005cf74
-  jal addWithLimit
-
 .org 0x80057cc4
   jal random
 .org 0x80058178
@@ -169,9 +166,6 @@
 
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
-
-.org 0x8006472c
-  jal addWithLimit
 
 .org 0x80056f54
   jal random
@@ -336,9 +330,6 @@
 
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
-
-.org 0x8005c334
-  jal addWithLimit
 
 .org 0x8005990c
   jal random

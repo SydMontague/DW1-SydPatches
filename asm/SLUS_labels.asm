@@ -510,7 +510,6 @@
 .definelabel VS__trySetAttackerCamera, 0x800598e4
 .definelabel VS__setMoveAnim, 0x8005cdb4
 .definelabel VS__setChargeupFlag, 0x8005ce3c
-.definelabel VS__canAffordMove, 0x8005cb20
 .definelabel VS__getMoveCommandModerate, 0x8005ef18
 .definelabel VS__getMoveCommandAttack, 0x8005eea0
 .definelabel VS__getMoveCommandYourCall, 0x8005ef90

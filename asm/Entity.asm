@@ -125,8 +125,6 @@
   jal addEntityText
 .org 0x8005cd90
   jal addEntityText
-.org 0x8005cf8c
-  jal addEntityText
 .org 0x8005e7c4
   jal addEntityText
 
@@ -144,8 +142,6 @@
 .org 0x8005a6cc
   jal entityGetTechFromAnim
 .org 0x8005b7a4
-  jal entityGetTechFromAnim
-.org 0x8005d3a8
   jal entityGetTechFromAnim
 .org 0x8005d688
   jal entityGetTechFromAnim
@@ -278,8 +274,6 @@
 .org 0x8006311c
   jal collisionGrace
 
-.org 0x80064744
-  jal addEntityText
 .org 0x80064b24
   jal addEntityText
 .org 0x80064e20
@@ -305,8 +299,6 @@
 .org 0x80063898
   jal entityGetTechFromAnim
 .org 0x80064a1c
-  jal entityGetTechFromAnim
-.org 0x8006514c
   jal entityGetTechFromAnim
 .org 0x8006542c
   jal entityGetTechFromAnim
@@ -351,8 +343,6 @@
 .org 0x8005ca94
   jal entityLookAtLocation
 
-.org 0x8005c34c
-  jal addEntityText
 .org 0x8005c678
   jal addEntityText
 .org 0x8005c974
@@ -361,8 +351,6 @@
   jal addEntityText
 
 .org 0x8005b51c
-  jal entityGetTechFromAnim
-.org 0x8005cb54
   jal entityGetTechFromAnim
 .org 0x8005cde4
   jal entityGetTechFromAnim

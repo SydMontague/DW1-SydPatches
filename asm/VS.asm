@@ -1,16 +1,28 @@
 .open "work/DIGIMON/VS_REL.BIN",0x80052ae0
 .psx
 
+.org 0x8005b54c
+.area 0x8005b95c-., 0
+  .importobj "compiled/VSCombatMoves.lib"
+  .notice "VS combat moves space left: " + (0x8005b95c-.) + " bytes"
+.endarea
+
 .org 0x8005b95c
 .area 0x8005c234-., 0
   .importobj "compiled/VSCombatRules.lib"
   .notice "VS combat rules space left: " + (0x8005c234-.) + " bytes"
 .endarea
 
-.org 0x8005c374
+.org 0x8005c2fc
 .area 0x8005c3dc-.
-  .notice "VS retired hit animation space left: " + (0x8005c3dc-.) + " bytes"
+  .notice "VS retired stat boost and hit animation space left: " + (0x8005c3dc-.) + " bytes"
   .fill 0x8005c3dc-.
+.endarea
+
+.org 0x8005cb20
+.area 0x8005cd64-.
+  .notice "VS retired move eligibility space left: " + (0x8005cd64-.) + " bytes"
+  .fill 0x8005cd64-.
 .endarea
 
 .org 0x8005cef8
@@ -106,6 +118,14 @@
   .notice "VS retired combat effect pools space left: " + (0x80073264-.) + " bytes"
   .fill 0x80073264-.
 .endarea
+
+; VS_applyBuffMove
+.org 0x8005c508
+  jal VS_applyBuffMove
+
+; VS_isMoveUsable
+.org 0x8005e4b4
+  jal VS_isMoveUsable
 
 ; VS_calculateHitChance
 .org 0x8005c55c
