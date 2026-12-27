@@ -698,17 +698,17 @@ namespace
         fighter->speedBuffer = dtl::min(fighter->speedBuffer + (stats->speed / 100 + 1), 100);
     }
 
-    bool hasAffordableMoves(DigimonEntity* entity, FighterData* fighter, dtl::array<uint16_t, 4>& array)
+    bool hasUsableMoves(DigimonEntity* entity, const FighterData* fighter, dtl::array<uint16_t, 4>& usable)
     {
-        bool hasAMove = false;
+        bool anyUsable = false;
 
         for (int32_t i = 0; i < 4; i++) {
-            auto result = VS__canAffordMove(entity, fighter, i);
-            array[i]    = result;
-            hasAMove |= result;
+            const auto result = VS_isMoveUsable(entity, fighter, i);
+            usable[i]         = result;
+            anyUsable |= result;
         }
 
-        return hasAMove;
+        return anyUsable;
     }
 } // namespace
 
@@ -785,7 +785,7 @@ void VS__tickDigimonAI(int32_t playerId)
         auto slotId = static_cast<int32_t>(currentCommand) - 8;
         if ((currentCommand == BattleCommand::ATTACK1 || currentCommand == BattleCommand::ATTACK2 ||
              currentCommand == BattleCommand::ATTACK3) &&
-            VS__canAffordMove(entity, &fighter, slotId)) {
+            VS_isMoveUsable(entity, &fighter, slotId)) {
             fighter.targetId = targetId;
             if (entity->stats.moves[slotId] != fighter.queuedAnim || fighter.moveRange < 1)
                 VS__setMoveAnim(entity, &fighter, playerId, slotId);
@@ -819,23 +819,23 @@ void VS__tickDigimonAI(int32_t playerId)
     auto currentCommand  = COMBAT_DATA_PTR->player.currentCommand[playerId];
     int32_t selectedMove = -1;
     if (currentCommand == BattleCommand::MODERATOR) {
-        dtl::array<uint16_t, 4> dummy;
-        if (!hasAffordableMoves(entity, &fighter, dummy)) {
+        dtl::array<uint16_t, 4> usable;
+        if (!hasUsableMoves(entity, &fighter, usable)) {
             fighter.cooldown           = 80;
             fighter.flags.isOnChargeup = true;
             return;
         }
-        selectedMove             = VS__getMoveCommandModerate(playerId, dummy.data());
+        selectedMove             = VS__getMoveCommandModerate(playerId, usable.data());
         entity->stats.chargeMode = 2;
     }
     else if (currentCommand == BattleCommand::ATTACK) {
-        dtl::array<uint16_t, 4> dummy;
-        if (!hasAffordableMoves(entity, &fighter, dummy)) {
+        dtl::array<uint16_t, 4> usable;
+        if (!hasUsableMoves(entity, &fighter, usable)) {
             fighter.cooldown           = 80;
             fighter.flags.isOnChargeup = true;
             return;
         }
-        selectedMove             = VS__getMoveCommandAttack(playerId, dummy.data());
+        selectedMove             = VS__getMoveCommandAttack(playerId, usable.data());
         entity->stats.chargeMode = 0;
     }
     if (selectedMove == -1)

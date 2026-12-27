@@ -1,3 +1,4 @@
+#include "CombatMoves.hpp"
 #include "GameObjects.hpp"
 #include "Helper.hpp"
 #include "Math.hpp"
@@ -20,11 +21,9 @@ namespace
     }
 
 #ifdef COMBAT_VS
-    constexpr bool IS_VS               = true;
     constexpr auto removeStatusEffects = VS__removeAllStatusFX;
     constexpr auto resetFighterAction  = VS__resetDumbCooldownTimers;
 #else
-    constexpr bool IS_VS               = false;
     constexpr auto removeStatusEffects = COMBAT_ENTRY(removeStatusEffects);
     constexpr auto resetFighterAction  = COMBAT_ENTRY(resetFighterAction);
 #endif
@@ -32,15 +31,9 @@ namespace
     constexpr int NEUTRAL_AFFINITY         = 10;
     constexpr int NEUTRAL_EFFECTIVENESS    = 3 * NEUTRAL_AFFINITY;
     constexpr int FINISHER_BASE_CHARGE     = 40;
-    constexpr int COUNTER_MOVE             = 45;
     constexpr int MAX_STAT_DIFFERENCE      = 500;
     constexpr int DAMAGE_VARIATION_PERCENT = 10;
     constexpr int MAX_DAMAGE               = 9999;
-
-    constexpr bool isFinisher(int32_t moveId)
-    {
-        return moveId >= 58 && moveId <= 112;
-    }
 
     int32_t getEffectiveness(Special attack, const DigimonData& target)
     {

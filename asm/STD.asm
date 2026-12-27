@@ -1,16 +1,28 @@
 .open "work/DIGIMON/STD_REL.BIN",0x80052ae0
 .psx
 
+.org 0x800638c8
+.area 0x80063cd8-., 0
+  .importobj "compiled/STDCombatMoves.lib"
+  .notice "STD combat moves space left: " + (0x80063cd8-.) + " bytes"
+.endarea
+
 .org 0x80063cd8
 .area 0x8006462c-., 0
   .importobj "compiled/STDCombatRules.lib"
   .notice "STD combat rules space left: " + (0x8006462c-.) + " bytes"
 .endarea
 
-.org 0x8006476c
+.org 0x800646f4
 .area 0x800647f8-.
-  .notice "STD retired hit animation space left: " + (0x800647f8-.) + " bytes"
+  .notice "STD retired stat boost and hit animation space left: " + (0x800647f8-.) + " bytes"
   .fill 0x800647f8-.
+.endarea
+
+.org 0x80065118
+.area 0x800653ac-.
+  .notice "STD retired move eligibility space left: " + (0x800653ac-.) + " bytes"
+  .fill 0x800653ac-.
 .endarea
 
 ; Shared combat sources are emitted only in this owning overlay.
@@ -100,6 +112,18 @@
   .notice "STD retired combat effect pools space left: " + (0x8007fec4-.) + " bytes"
   .fill 0x8007fec4-.
 .endarea
+
+; STD_applyBuffMove
+.org 0x80064924
+  jal STD_applyBuffMove
+
+; STD_isMoveUsable
+.org 0x8005fa80
+  jal STD_isMoveUsable
+.org 0x80062c58
+  jal STD_isMoveUsable
+.org 0x80066ad0
+  jal STD_isMoveUsable
 
 ; STD_calculateHitChance
 .org 0x80064978
