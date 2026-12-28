@@ -6,27 +6,40 @@
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 
-constexpr RGB8 TEXT_COLOR_WHITE        = {.red = 0xd6, .green = 0xd6, .blue = 0xd6};
+// Vanilla Text Colors, converted from the FONT_CLUT
+constexpr RGB8 TEXTBOX_COLOR_NONE       = {.red = 0x00, .green = 0x00, .blue = 0x00};
+constexpr RGB8 TEXTBOX_COLOR_WHITE      = {.red = 0xd6, .green = 0xd6, .blue = 0xd6};
+constexpr RGB8 TEXTBOX_COLOR_BLUE       = {.red = 0x00, .green = 0x00, .blue = 0xff};
+constexpr RGB8 TEXTBOX_COLOR_RED        = {.red = 0xE7, .green = 0x31, .blue = 0x29};
+constexpr RGB8 TEXTBOX_COLOR_PINK       = {.red = 0xFF, .green = 0x32, .blue = 0x86};
+constexpr RGB8 TEXTBOX_COLOR_GREEN      = {.red = 0x9C, .green = 0xDE, .blue = 0x94};
+constexpr RGB8 TEXTBOX_COLOR_LIGHT_BLUE = {.red = 0x94, .green = 0xAD, .blue = 0xFF};
+constexpr RGB8 TEXTBOX_COLOR_YELLOW     = {.red = 0xFF, .green = 0xFF, .blue = 0x00};
+constexpr RGB8 TEXTBOX_COLOR_BLACK      = {.red = 0x00, .green = 0x00, .blue = 0x08};
+constexpr RGB8 TEXTBOX_COLOR_GREY       = {.red = 0x84, .green = 0x84, .blue = 0x84};
+constexpr RGB8 TEXTBOX_COLOR_ORANGE     = {.red = 0xE7, .green = 0x8C, .blue = 0x5A};
+
+constexpr RGB8 TEXT_COLOR_WHITE        = TEXTBOX_COLOR_WHITE;
 constexpr RGB8 TEXT_COLOR_PURE_WHITE   = {.red = 0xff, .green = 0xff, .blue = 0xff};
 constexpr RGB8 TEXT_COLOR_BLUE         = {.red = 0x29, .green = 0x8e, .blue = 0xd6};
 constexpr RGB8 TEXT_COLOR_YELLOW       = {.red = 0xFF, .green = 0xFF, .blue = 0x53};
 constexpr RGB8 TEXT_COLOR_LIGHT_YELLOW = {.red = 0xFF, .green = 0xFA, .blue = 0x75};
 constexpr RGB8 TEXT_COLOR_LIGHT_BLUE   = {.red = 0xAF, .green = 0xFF, .blue = 0xFF};
-constexpr RGB8 TEXT_COLOR_GREY         = {.red = 0x84, .green = 0x84, .blue = 0x84};
+constexpr RGB8 TEXT_COLOR_GREY         = TEXTBOX_COLOR_GREY;
 constexpr RGB8 TEXT_COLOR_LIGHT_GREY   = {.red = 0xb7, .green = 0xb7, .blue = 0xb7};
-constexpr RGB8 TEXT_COLOR_PINK         = {.red = 0xFF, .green = 0x32, .blue = 0x85};
+constexpr RGB8 TEXT_COLOR_PINK         = TEXTBOX_COLOR_PINK;
 constexpr RGB8 TEXT_COLOR_GREEN        = {.red = 0x32, .green = 0xFF, .blue = 0x32};
 constexpr RGB8 TEXT_COLOR_X_BLUE       = {.red = 0x78, .green = 0x7c, .blue = 0xcf}; // PS1 X Button
 
 struct AtlasString
 {
     dtl::runtime_array<SPRT> data{};
+    int16_t width{};
+    int16_t height{};
     uint8_t tpage{};
-    uint8_t width{};
-    uint8_t height{};
 
     AtlasString() {};
-    AtlasString(dtl::runtime_array<SPRT> data, uint8_t tpage, uint8_t width, uint8_t height)
+    AtlasString(dtl::runtime_array<SPRT> data, uint8_t tpage, int16_t width, int16_t height)
         : data(dtl::move(data))
         , tpage(tpage)
         , width(width)
@@ -72,9 +85,20 @@ public:
     void renderSlow(const char* string, int32_t depth, const RenderSettings& settings) const;
     void renderSlow(const uint8_t* string, int32_t depth, const RenderSettings& settings) const;
     int32_t getWidth(const uint8_t* string) const;
+    int32_t getLineWidth(const uint8_t* string) const;
+    int32_t getHeight(const uint8_t* string) const;
 
 private:
-    Position getPosition(const uint8_t* string, const RenderSettings& settings) const;
+    struct FillResult
+    {
+        int32_t count;
+        int32_t areaWidth;
+        int32_t areaHeight;
+    };
+
+    FillResult fillSPRT(SPRT* dst, const uint8_t* string, const RenderSettings& settings) const;
+    int32_t getLineStartX(const uint8_t* string, const RenderSettings& settings) const;
+    int32_t getStartY(int32_t areaHeight, const RenderSettings& settings) const;
 
     Font* font;
     dtl::runtime_array<AtlasGlyph> glyphs;
