@@ -118,6 +118,47 @@ namespace
         return prim;
     }
 
+    constexpr bool isControlChar(uint16_t codepoint)
+    {
+        if (codepoint == '\n') return true;
+        if (codepoint >= 0xE000 && codepoint < 0xE040) return true;
+
+        return false;
+    }
+
+    constexpr int32_t countGlyphs(const uint8_t* string)
+    {
+
+        auto count = 0;
+        JISIterator itr{string};
+        while (auto codepoint = *itr++) {
+            if (!isControlChar(codepoint)) count++;
+        }
+        return count;
+    }
+
+    // mapped to 0xE000-0xE03F, as that area is unused in ShiftJIS and a private use area in Unicode
+    constexpr dtl::array<RGB8, 0x40> COLOR_MAPPING{{
+        // vanilla colors from CLUT
+        TEXTBOX_COLOR_NONE,
+        TEXTBOX_COLOR_WHITE,
+        TEXTBOX_COLOR_BLUE,
+        TEXTBOX_COLOR_RED,
+        TEXTBOX_COLOR_PINK,
+        TEXTBOX_COLOR_GREEN,
+        TEXTBOX_COLOR_LIGHT_BLUE,
+        TEXTBOX_COLOR_YELLOW,
+        TEXTBOX_COLOR_BLACK,
+        TEXTBOX_COLOR_GREY,
+        TEXTBOX_COLOR_ORANGE,
+        TEXTBOX_COLOR_NONE, // UNUSED/FREE
+        TEXTBOX_COLOR_NONE, // UNUSED/FREE
+        TEXTBOX_COLOR_NONE, // UNUSED/FREE
+        TEXTBOX_COLOR_NONE, // UNUSED/FREE
+        TEXTBOX_COLOR_NONE, // UNUSED/FREE
+        // other custom colors
+    }};
+
 } // namespace
 
 const AtlasFont& getAtlas5px()
@@ -187,40 +228,51 @@ void AtlasFont::init(Font* f, int32_t x, int32_t y, int32_t maxWidth)
 
 int32_t AtlasFont::getWidth(const uint8_t* string) const
 {
-    auto size = jis_len(string).first;
+    JISIterator itr{string};
+    auto width    = 0;
+    auto maxWidth = 0;
+
+    while (auto codepoint = *itr++) {
+        if (codepoint == '\n') {
+            maxWidth = dtl::max(maxWidth, width);
+            width    = 0;
+        }
+        if (!isControlChar(codepoint)) {
+            auto index = font->getGlyphIndex(codepoint);
+            width += glyphs[index].width;
+        }
+    }
+
+    return dtl::max(maxWidth, width);
+}
+
+int32_t AtlasFont::getLineWidth(const uint8_t* string) const
+{
     JISIterator itr{string};
     auto width = 0;
 
-    for (int32_t i = 0; i < size; i++) {
-        auto index = font->getGlyphIndex(*itr++);
-        width += glyphs[index].width;
+    while (auto codepoint = *itr++) {
+        if (codepoint == '\n') return width;
+
+        if (!isControlChar(codepoint)) {
+            auto index = font->getGlyphIndex(codepoint);
+            width += glyphs[index].width;
+        }
     }
 
     return width;
 }
 
-Position AtlasFont::getPosition(const uint8_t* string, const RenderSettings& settings) const
+int32_t AtlasFont::getHeight(const uint8_t* string) const
 {
-    int16_t x = settings.x;
-    int16_t y = settings.y;
-    if (settings.width > 0 && settings.alignX != AlignmentX::LEFT) {
-        auto width = getWidth(string);
-        switch (settings.alignX) {
-            case AlignmentX::LEFT: x += 0; break;
-            case AlignmentX::CENTER: x += (settings.width - width) / 2; break;
-            case AlignmentX::RIGHT: x += (settings.width - width); break;
-        }
+    JISIterator itr{string};
+    auto height = font->height;
+
+    while (auto codepoint = *itr++) {
+        if (codepoint == '\n') height += font->height + 1;
     }
 
-    if (settings.height > 0) {
-        switch (settings.alignY) {
-            case AlignmentY::TOP: y += 0; break;
-            case AlignmentY::CENTER: y += (settings.height - font->height) / 2; break;
-            case AlignmentY::BOTTOM: y += (settings.height - font->height); break;
-        }
-    }
-
-    return {x, y};
+    return height;
 }
 
 void AtlasFont::renderSlow(const char* string, int32_t depth, const RenderSettings& settings) const
@@ -228,26 +280,84 @@ void AtlasFont::renderSlow(const char* string, int32_t depth, const RenderSettin
     renderSlow(reinterpret_cast<const uint8_t*>(string), depth, settings);
 }
 
-void AtlasFont::renderSlow(const uint8_t* string, int32_t depth, const RenderSettings& settings) const
+int32_t AtlasFont::getLineStartX(const uint8_t* string, const RenderSettings& settings) const
 {
-    auto pos  = getPosition(string, settings);
-    auto size = jis_len(string).first;
-    JISIterator itr{string};
+    auto x = settings.x;
 
-    auto* prim2 = reinterpret_cast<SPRT*>(libgs_GsGetWorkBase());
-    for (int32_t i = 0; i < size; i++) {
-        auto index = font->getGlyphIndex(*itr++);
-        auto glyph = glyphs[index];
-        prim2[i]   = getSPRT(glyph.rect, pos.x, pos.y, settings.color, settings.baseClut);
-        pos.x += glyph.width;
-        addPrim(ACTIVE_ORDERING_TABLE->origin + depth, reinterpret_cast<GsOT_TAG*>(prim2 + i));
+    if (settings.width <= 0) return x;
+    if (settings.alignX == AlignmentX::LEFT) return x;
+
+    const auto lineWidth = getLineWidth(string);
+    switch (settings.alignX) {
+        case AlignmentX::LEFT: x += 0; break;
+        case AlignmentX::CENTER: x += (settings.width - lineWidth) / 2; break;
+        case AlignmentX::RIGHT: x += (settings.width - lineWidth); break;
     }
 
-    auto* prim   = reinterpret_cast<DR_TPAGE*>(prim2 + size);
-    prim->tag[3] = 1;
-    prim->code   = 0xe1000400 | tpage;
-    addPrim(ACTIVE_ORDERING_TABLE->origin + depth, reinterpret_cast<GsOT_TAG*>(&prim->tag));
-    libgs_GsSetWorkBase(prim + 1);
+    return x;
+}
+
+int32_t AtlasFont::getStartY(int32_t areaHeight, const RenderSettings& settings) const
+{
+    auto y = settings.y;
+
+    if (settings.height <= 0) return y;
+    if (settings.alignY == AlignmentY::TOP) return y;
+
+    switch (settings.alignY) {
+        case AlignmentY::TOP: y += 0; break;
+        case AlignmentY::CENTER: y += (settings.height - areaHeight) / 2; break;
+        case AlignmentY::BOTTOM: y += (settings.height - areaHeight); break;
+    }
+
+    return y;
+}
+
+AtlasFont::FillResult AtlasFont::fillSPRT(SPRT* prim, const uint8_t* string, const RenderSettings& settings) const
+{
+    const auto stringHeight = getHeight(string);
+    auto startX             = getLineStartX(string, settings);
+    auto currentY           = getStartY(stringHeight, settings);
+    auto color              = settings.color;
+    auto maxWidth           = 0;
+    auto currentWidth       = 0;
+    auto count              = 0;
+    JISIterator itr{string};
+
+    while (auto codepoint = *itr++) {
+        if (codepoint == '\n') {
+            maxWidth     = dtl::max(currentWidth, maxWidth);
+            currentWidth = 0;
+            startX       = getLineStartX(itr.string, settings);
+            currentY += font->height + 1;
+        }
+        else if (codepoint >= 0xE000 && codepoint < 0xE040) {
+            color = COLOR_MAPPING[codepoint & 0x3F];
+        }
+        else {
+            auto index        = font->getGlyphIndex(codepoint);
+            const auto& glyph = glyphs[index];
+            *prim++           = getSPRT(glyph.rect, startX + currentWidth, currentY, color, settings.baseClut);
+            currentWidth += glyph.width;
+            count++;
+        }
+    }
+
+    return {count, dtl::max(currentWidth, maxWidth), stringHeight};
+}
+
+void AtlasFont::renderSlow(const uint8_t* string, int32_t depth, const RenderSettings& settings) const
+{
+    auto* sprtPrims = reinterpret_cast<SPRT*>(libgs_GsGetWorkBase());
+    auto result     = fillSPRT(sprtPrims, string, settings);
+    for (auto i = 0; i < result.count; i++)
+        addPrim(ACTIVE_ORDERING_TABLE->origin + depth, reinterpret_cast<GsOT_TAG*>(sprtPrims + i));
+
+    auto* tpagePrim   = reinterpret_cast<DR_TPAGE*>(sprtPrims + result.count);
+    tpagePrim->tag[3] = 1;
+    tpagePrim->code   = 0xe1000400 | tpage;
+    addPrim(ACTIVE_ORDERING_TABLE->origin + depth, reinterpret_cast<GsOT_TAG*>(&tpagePrim->tag));
+    libgs_GsSetWorkBase(tpagePrim + 1);
 }
 
 AtlasString AtlasFont::render(const char* string, const RenderSettings& settings) const
@@ -257,19 +367,9 @@ AtlasString AtlasFont::render(const char* string, const RenderSettings& settings
 
 AtlasString AtlasFont::render(const uint8_t* string, const RenderSettings& settings) const
 {
-    auto pos  = getPosition(string, settings);
-    auto size = jis_len(string).first;
-    JISIterator itr{string};
-    dtl::runtime_array<SPRT> data(size);
-    auto totalWidth = 0;
-
-    for (int32_t i = 0; i < size; i++) {
-        auto index        = font->getGlyphIndex(*itr++);
-        const auto& glyph = glyphs[index];
-        data[i]           = getSPRT(glyph.rect, pos.x + totalWidth, pos.y, settings.color, settings.baseClut);
-        totalWidth += glyph.width;
-    }
-    return AtlasString(dtl::move(data), tpage, totalWidth, font->height);
+    dtl::runtime_array<SPRT> data(countGlyphs(string));
+    auto result = fillSPRT(data.data(), string, settings);
+    return AtlasString(dtl::move(data), tpage, result.areaWidth, result.areaHeight);
 }
 
 void AtlasString::enableShadow(bool enabled)
