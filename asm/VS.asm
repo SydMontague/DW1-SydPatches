@@ -31,6 +31,12 @@
   .notice "VS move start space left: " + (0x8005d120-.) + " bytes"
 .endarea
 
+.org 0x8005d280
+.area 0x8005d688-., 0
+  .importobj "compiled/VSCombatMoveExecution.lib"
+  .notice "VS move execution space left: " + (0x8005d688-.) + " bytes"
+.endarea
+
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80063238
 .area 0x8006f9bc-., 0
@@ -390,10 +396,6 @@
   .word VS_divideVectorByScalar
 .org 0x80070d90
   .word VS_maskVectorByScalar
-
-; VS_startEFE
-.org 0x8005d528
-  jal VS_startEFE
 
 ; VS_stopEFESubEffect
 .org 0x8005d6b4

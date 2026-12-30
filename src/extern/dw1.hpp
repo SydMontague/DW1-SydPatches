@@ -588,7 +588,7 @@ extern "C"
         int16_t currentHP;
         int16_t currentMP;
         int16_t unk1;
-        uint8_t unk2_1;
+        int8_t activeSubEffect;
         uint8_t isHit;
         int16_t vabId;
         uint8_t chargeMode;

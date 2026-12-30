@@ -113,6 +113,8 @@ for mode in BTL STD VS; do
         "-DCOMBAT_ENTRY(name)=${mode}_##name" "-DCOMBAT_${mode}"
     "$MIPS_CXX" CombatMoves.cpp -o "../compiled/${mode}CombatMoves.lib" $FLAGS \
         "-DCOMBAT_ENTRY(name)=${mode}_##name" "-DCOMBAT_${mode}"
+    "$MIPS_CXX" CombatMoveExecution.cpp -o "../compiled/${mode}CombatMoveExecution.lib" $FLAGS \
+        "-DCOMBAT_ENTRY(name)=${mode}_##name" "-DCOMBAT_${mode}"
     "$MIPS_CXX" "${mode}/EFEControl.cpp" -o "../compiled/${mode}EFEControl.lib" $FLAGS "-DEFE_ENTRY(name)=${mode}_##name"
     "$MIPS_CXX" EFE/Arithmetic.cpp -o "../compiled/${mode}EFEArithmetic.lib" $FLAGS \
         -DEFE_applyVariableOperator=${mode}_applyEFEVariableOperator

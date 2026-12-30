@@ -149,8 +149,6 @@
   jal entityGetTechFromAnim
 .org 0x8005d99c
   jal entityGetTechFromAnim
-.org 0x8005da28
-  jal entityGetTechFromAnim
 .org 0x8005e034
   jal entityGetTechFromAnim
 .org 0x8005f038
@@ -308,10 +306,6 @@
   jal entityGetTechFromAnim
 .org 0x80065840
   jal entityGetTechFromAnim
-.org 0x800658e0
-  jal entityGetTechFromAnim
-.org 0x80065ce0
-  jal entityGetTechFromAnim
 .org 0x80065e68
   jal entityGetTechFromAnim
 .org 0x80066c30
@@ -357,10 +351,6 @@
 .org 0x8005d138
   jal entityGetTechFromAnim
 .org 0x8005d20c
-  jal entityGetTechFromAnim
-.org 0x8005d2ac
-  jal entityGetTechFromAnim
-.org 0x8005d5d4
   jal entityGetTechFromAnim
 .org 0x8005d84c
   jal entityGetTechFromAnim

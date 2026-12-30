@@ -59,7 +59,7 @@ extern "C"
     void VS__addFinisherBar(int32_t fighterId);
     int32_t VS_addFinisherAura(Entity* owner, int16_t duration);
     int32_t VS__canUseAOE(DigimonEntity* self, FighterData* data);
-    void VS__castAttackEffect(DigimonEntity* self, DigimonEntity* other, FighterData* data);
+    void VS_executeMove(DigimonEntity* self, DigimonEntity* other, FighterData* data);
     void VS__addFinisherValue(FighterData* fighter, int32_t value);
     int32_t VS_addFlatBullet(Entity* owner);
     void VS__removeWinLossWindow();

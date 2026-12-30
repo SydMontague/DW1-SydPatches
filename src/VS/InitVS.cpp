@@ -138,9 +138,9 @@ namespace
         int8_t isBusy;
         int32_t moveCount = 0;
         for (int32_t i = 0; i < 2; i++) {
-            auto entity          = getFighterEntity(i);
-            entity->stats.unk1   = -1;
-            entity->stats.unk2_1 = 0xFF;
+            auto entity                   = getFighterEntity(i);
+            entity->stats.unk1            = -1;
+            entity->stats.activeSubEffect = -1;
             for (auto& move : entity->stats.moves) {
                 if (move == 0xFF) continue;
 

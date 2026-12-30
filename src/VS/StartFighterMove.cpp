@@ -50,5 +50,5 @@ void VS__tickDigimonAttackSelf(DigimonEntity* self, DigimonEntity* other, Fighte
     if (flattened)
         fighter->flatAttackTimer = 30;
     else
-        VS__castAttackEffect(self, other, fighter);
+        VS_executeMove(self, other, fighter);
 }

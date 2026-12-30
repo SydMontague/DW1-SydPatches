@@ -175,8 +175,8 @@ namespace
         for (int32_t i = 0; i <= ENEMY_COUNT; i++) {
             auto* entity =
                 reinterpret_cast<DigimonEntity*>(ENTITY_TABLE.getEntityById(COMBAT_DATA_PTR->player.entityIds[i]));
-            entity->stats.unk1   = -1;
-            entity->stats.unk2_1 = 0xFF;
+            entity->stats.unk1            = -1;
+            entity->stats.activeSubEffect = -1;
 
             for (auto& move : entity->stats.moves) {
                 if (move == 0xFF) continue;
