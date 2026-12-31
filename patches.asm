@@ -50,3 +50,4 @@
 .include "asm/Movie.asm"
 .include "asm/GameState.asm"
 .include "asm/VanillaTextbox.asm"
+.include "asm/MainMenu.asm"

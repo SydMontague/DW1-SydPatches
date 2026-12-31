@@ -523,7 +523,7 @@ extern "C"
         drawLine2P(color1, x3, y3 + 1, x4, y4 + 1, layer, 0);
     }
 
-    void renderUIBoxBorder(RECT* size, int32_t layer)
+    void renderUIBoxBorder(const RECT* size, int32_t layer)
     {
         static constexpr Sprite BORDER_CORNER_SPRITES[] = {
             {.uvX = 0x78, .uvV = 0x90, .width = 4, .height = 4, .texture_page = 5, .clut = getClut(0x60, 0x1ec)},

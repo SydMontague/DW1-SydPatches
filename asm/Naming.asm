@@ -47,29 +47,6 @@
 ; terminate area name
 .org 0x8011290c
   sb zero,0x2c(v0)
-;;;
-;;; adjust rendering, to put Digimon name on new line
-; dont render name behind player
-.org 0x8010fb3c
-  nop
-.org 0x8010f050
-  nop
-; render partner type below player name
-.org 0x8010fb50
-  addiu a0,s0,0x18
-.org 0x8010f080
-  addiu a0,v0,0x18
-; draw more of the player name
-.org 0x8010d974
-  li v0,0x80
-.org 0x8010dcfc
-  li v0,0x80
-; dont draw behind player name
-.org 0x8010d9c4
-  nop
-.org 0x8010dd48
-  nop
-;;;
 
 ;;; fix savegame related name stuff
 .org 0x8011397c
@@ -106,13 +83,6 @@
 .org 0x801108f4
   addiu a0,a0,0x1930
   jal strcat
-;;;
-
-;;; a bit more space in the battle registration
-.org 0x8010fd48
-  li a1,0x04
-.org 0x8010fd94
-  li a1,0x04
 ;;;
 
 .close

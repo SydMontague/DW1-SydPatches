@@ -6,6 +6,18 @@
 #include "extern/dw1.hpp"
 #include "extern/libgpu.hpp"
 
+constexpr auto COLORCODE_NONE       = "\xE0\x00";
+constexpr auto COLORCODE_WHITE      = "\xE0\x01";
+constexpr auto COLORCODE_BLUE       = "\xE0\x02";
+constexpr auto COLORCODE_RED        = "\xE0\x03";
+constexpr auto COLORCODE_PINK       = "\xE0\x04";
+constexpr auto COLORCODE_GREEN      = "\xE0\x05";
+constexpr auto COLORCODE_LIGHT_BLUE = "\xE0\x06";
+constexpr auto COLORCODE_YELLOW     = "\xE0\x07";
+constexpr auto COLORCODE_BLACK      = "\xE0\x08";
+constexpr auto COLORCODE_GREY       = "\xE0\x09";
+constexpr auto COLORCODE_ORANGE     = "\xE0\x0A";
+
 // Vanilla Text Colors, converted from the FONT_CLUT
 constexpr RGB8 TEXTBOX_COLOR_NONE       = {.red = 0x00, .green = 0x00, .blue = 0x00};
 constexpr RGB8 TEXTBOX_COLOR_WHITE      = {.red = 0xd6, .green = 0xd6, .blue = 0xd6};

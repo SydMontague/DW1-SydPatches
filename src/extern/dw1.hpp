@@ -1691,6 +1691,83 @@ extern "C"
         uint8_t track;
     };
 
+    struct MenuData
+    {
+        int8_t selectedIndex;
+        uint8_t maxIndex;
+        uint8_t initialIndex;
+        int8_t scrollOffset;
+        int8_t maxScroll;
+        uint16_t selectorOffset;
+        RECT selector;
+    };
+
+    struct SaveSlotInfo
+    {
+        uint32_t isFilled;
+        dtl::array<uint8_t, 20> playerName;
+        dtl::array<uint8_t, 20> digimonName;
+        dtl::array<uint8_t, 24> mapName;
+    };
+
+    struct Savegame
+    {
+        int32_t mainState;
+        Vector playerPos;
+        Vector partnerPos;
+        dtl::array<PoopPile, 100> worldPoop;
+        int32_t money;
+        int32_t partnerType;
+        uint8_t masteredMoves[16];
+        uint16_t currentFrame;
+        uint16_t lastHandledFrame;
+        int16_t year;
+        int16_t day;
+        int16_t hour;
+        int16_t minute;
+        uint16_t playtimeFrames;
+        uint16_t playtimeHours;
+        uint16_t playtimeMinutes;
+        // uint16_t pad;
+        PartnerPara partnerPara;
+        int16_t merit;
+        int16_t battlesStarted;
+        int16_t battlesFled;
+        int16_t tournamentsWon;
+        int16_t tournamentWins;
+        int16_t tournamentsLost;
+        Stats stats;
+        dtl::array<uint8_t, 380> scriptState;
+        dtl::array<uint8_t, 30> inventoryAmounts;
+        dtl::array<uint8_t, 30> inventoryTypes;
+        dtl::array<uint8_t, 30> inventoryTexts;
+        uint8_t inventorySize;
+        char playerName[20];
+        char digimonName[20];
+        int8_t partnerLives;
+        int8_t tamerLevel;
+        uint8_t raisedCount;
+        int8_t isNpcOnMap[8];
+        uint8_t currentScreen;
+        uint8_t previousScreen;
+        uint8_t currentExit;
+        uint8_t previousExit;
+        int8_t tamerWaypointX[30];
+        int8_t tamerWaypointY[30];
+        int8_t tamerPreviousTileX;
+        int8_t tamerPreviousTileY;
+        int8_t tamerWaypointCurrent;
+        int8_t tamerWaypointCount;
+        int8_t tamerStartTileX;
+        int8_t tamerStartTileY;
+        int8_t tamerWaypointActive;
+        uint8_t unknown4E1[0x1B];
+        int32_t checksum;
+        RegisteredDigimon registeredDigimon[40];
+    };
+
+    static_assert(sizeof(Savegame) == 0xF00);
+    static_assert(sizeof(MenuData) == 0x10);
     static_assert(sizeof(BirdraTarget) == 8);
     static_assert(sizeof(GameState) == 0x29C);
     static_assert(sizeof(ItemMenuBuyEntry) == 2);
@@ -1705,6 +1782,10 @@ extern "C"
     extern EvolutionPath EVO_PATHS_DATA[];
     extern EvoRequirements EVO_REQ_DATA[];
 
+    extern Savegame SAVEGAME;
+    extern Savegame SAVEGAME_BACKUP;
+    extern int32_t SAVE_SLOT_SCROLL_OFFSET;
+    extern dtl::array<SaveSlotInfo, 15> SAVEGAME_SLOT_INFO;
     extern dtl::array<uint8_t, 20> NAMING_BUFFER;
     extern dtl::array<JukeboxEntry, 63> JUKEBOX_ENTRIES;
     extern uint8_t JUKEBOX_SELECTED_TRACK;
@@ -1924,7 +2005,7 @@ extern "C"
     extern uint8_t SELECTED_MEDAL;
     extern uint8_t MEDAL_SELECTOR_INDEX;
     extern uint8_t SELECTED_CARD;
-    extern uint8_t* MOVE_NAMES[122];
+    extern dtl::array<const uint8_t*, 122> MOVE_NAMES;
     extern GsOT* FRAMEBUFFER_OT[2];
     extern GsOT_TAG* FRAMEBUFFER0_ORIGIN;
     extern GsOT_TAG* FRAMEBUFFER1_ORIGIN;
@@ -2052,6 +2133,10 @@ extern "C"
     // TODO: should be array to array<uint8_t, 64>, but we might want to get rid of it entirely
     extern dtl::array<uint8_t, 64 * 21> TEXTBOX_LINES_BUFFER;
     extern uint8_t NAMING_BOX_FLAG;
+    extern dtl::array<int8_t, 80> MENU_RENDER_MAPPING;
+    extern dtl::array<MenuData, 22> MENU_DATA;
+    extern uint32_t MEMORY_CARD_ERROR_ID;
+    extern int32_t BATTLE_SELECT_PLAYER_ID;
 
     // TODO can be relocated
     extern dtl::array<uint8_t, 2048> MEDAL_MESH;
@@ -2070,7 +2155,13 @@ extern "C"
     extern SectionData SECTION_DATA;
     extern dtl::array<SVector, 177> CONDITION_FX_OFFSETS;
     extern uint16_t ACTIVE_MAP_SCRIPT;
+    extern uint32_t CONNECTED_CARDS;
+    extern int32_t MENU_ACTIVE_TIME;
+    extern uint32_t NEW_CARDS;
+    extern uint32_t SAVING_STATE;
 
+    void renderMenuSelector(MenuData* menu);
+    void tickMainMenuOld();
     void openSaveMachine();
     void gameClearSave();
     bool tickOpenSaveMachine();

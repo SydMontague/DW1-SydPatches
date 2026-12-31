@@ -46,12 +46,12 @@
 .endarea
 
 .org 0x800ec520
-.area 0x8010d034-.
+.area 0x8010fde4-.
   .importobj "compiled/CustomUI.lib"
   .importobj "compiled/Cave5.lib"
 
-  .notice "Cave5 Empty space left: " + (0x8010d034-.) + " bytes"
-  .fill 0x8010d034-.
+  .notice "Cave5 Empty space left: " + (0x8010fde4-.) + " bytes"
+  .fill 0x8010fde4-.
 .endarea
 
 ;;; Initialized memory, in vanilla only for data
@@ -134,6 +134,13 @@ EVO_PATHS_DATA:
 .area 0x801307e0-., 0
 
   .notice "Empty space left: " + (0x801307e0-.) + " bytes"
+.endarea
+
+; main menu strings
+.org 0x80130fe8
+.area 0x801315f8-., 0
+
+  .notice "Empty space left: " + (0x801315f8-.) + " bytes"
 .endarea
 
 ; override some triangle menu data

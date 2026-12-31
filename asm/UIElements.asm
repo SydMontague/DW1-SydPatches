@@ -98,8 +98,6 @@
 ;.org 0x80100460
 ;  jal createAnimatedUIBox
 
-.org 0x8010d300
-  jal renderUIBoxBorder
 
 ;.org 0x800ee720
 ;  jal drawLine3P
