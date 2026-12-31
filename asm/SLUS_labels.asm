@@ -1,11 +1,23 @@
-.definelabel tickMainMenu,              0x8010ff1c
-.definelabel renderMainMenu,            0x80113458
 .definelabel tickOpenSaveMachine,       0x801138b0
 .definelabel scriptTickMainMenu,        0x80113a20
 .definelabel openSaveMachine,           0x8011381c
 .definelabel gameClearSave,             0x801139ac
+.definelabel renderMenuSelector,        0x801136c8
+.definelabel tickMainMenuOld,           0x8010ff1c
 
 
+.definelabel MENU_ACTIVE_TIME, 0x80135048
+.definelabel NEW_CARDS, 0x80135050
+.definelabel SAVING_STATE, 0x80135058
+.definelabel SAVEGAME, 0x80131b2c
+.definelabel SAVEGAME_BACKUP, 0x80132a2c
+.definelabel BATTLE_SELECT_PLAYER_ID, 0x8013505c
+.definelabel MEMORY_CARD_ERROR_ID, 0x80135040
+.definelabel SAVE_SLOT_SCROLL_OFFSET, 0x80135038
+.definelabel SAVEGAME_SLOT_INFO, 0x801bf768
+.definelabel MENU_RENDER_MAPPING, 0x80131818
+.definelabel MENU_DATA, 0x801316b8
+.definelabel CONNECTED_CARDS, 0x80135030
 .definelabel NAMING_BOX_FLAG, 0x80134f8e
 .definelabel NAMING_BUFFER, 0x801b1d1c
 .definelabel ITEM_KEEPER_ACTIVE_SIDE, 0x80134f90
@@ -641,6 +653,7 @@
 .definelabel libgpu_SetPolyFT3, 0x80092b60
 .definelabel libgpu_SetPolyFT4, 0x80092b88
 .definelabel libgpu_SetPolyF4, 0x80092b74
+.definelabel libgpu_SetPolyG4, 0x80092b9c
 .definelabel libgpu_SetLineF2, 0x80092bc4
 .definelabel libgpu_SetLineF3, 0x80092bd8
 .definelabel libgpu_SetLineF4, 0x80092bf8
