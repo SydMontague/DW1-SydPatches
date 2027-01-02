@@ -532,7 +532,7 @@
 .definelabel VS__removeHPMPBar, 0x80062570
 .definelabel VS__removeCommandBar, 0x800605c0
 .definelabel VS__removeVSTimer, 0x8005b430
-.definelabel VS__cancelActiveEffect, 0x8005d688
+.definelabel VS_cancelActiveEffect, 0x8005d688
 .definelabel VS__resetDumbCooldownTimers, 0x8005e238
 .definelabel VS__addFinisherBar, 0x800605d8
 .definelabel VS__canUseAOE, 0x8005d120

@@ -14,6 +14,12 @@ extern "C"
     extern dtl::array<EFEOpcodeHandler, 97> STD_EFE_SUBOPCODES;
     extern const dtl::array<EFEComparison, 6> STD_EFE_COMPARISONS;
 
+    extern int32_t STD_CAMERA_STATE;
+    extern DigimonEntity* STD_CAMERA_ATTACKER;
+
+    int32_t STD_startEFE(int32_t slot);
+    void STD_cancelActiveEffect(DigimonEntity* entity, FighterData* fighter);
+    void STD_trySetAttackerCamera(DigimonEntity* entity, int32_t random, int32_t range);
     void STD_Tamer_tickTournament(int32_t instanceId);
     void STD_NPCEntity_tickTournament(int32_t instanceId);
     void STD_Partner_tickTournament(int32_t instanceId);

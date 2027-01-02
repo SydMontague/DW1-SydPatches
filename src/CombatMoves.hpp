@@ -8,9 +8,16 @@ constexpr bool IS_VS = true;
 constexpr bool IS_VS = false;
 #endif
 
-constexpr int COUNTER_MOVE    = 45;
-constexpr int FIRST_FINISHER  = 58;
-constexpr int REQUIRES_TARGET = 1;
+#ifdef COMBAT_BTL
+constexpr bool IS_BATTLE = true;
+#else
+constexpr bool IS_BATTLE = false;
+#endif
+
+constexpr int32_t COUNTER_MOVE     = 45;
+constexpr int32_t FIRST_FINISHER   = 58;
+constexpr int32_t REQUIRES_TARGET  = 1;
+constexpr int32_t MIN_SPEED_BUFFER = -155;
 
 constexpr bool isFinisher(int32_t moveId)
 {

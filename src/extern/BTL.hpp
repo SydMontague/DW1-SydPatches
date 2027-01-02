@@ -16,6 +16,9 @@ extern "C"
     extern dtl::array<uint8_t, 1024> BTL_END_BOX_TEXTBUFFER;
 
     BattleResult BTL_battleMain();
+    bool BTL_isFighterDefeated(int32_t fighterId);
+    int32_t BTL_startEFE(int32_t slot);
+    void BTL_cancelActiveEffect(DigimonEntity* entity, FighterData* fighter);
     void BTL_healStatusEffect(bool isVarious);
     void BTL_removeDeathCountdown();
 

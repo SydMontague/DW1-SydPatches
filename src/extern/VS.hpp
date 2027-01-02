@@ -9,6 +9,7 @@ extern "C"
     extern dtl::array<EFEOpcodeHandler, 97> VS_EFE_SUBOPCODES;
     extern const dtl::array<EFEComparison, 6> VS_EFE_COMPARISONS;
 
+    extern DigimonEntity* VS_CAMERA_ATTACKER;
     extern Vector INTRO_TARGET_POS;
     extern dtl::array<dtl::array<uint8_t, 14>, 116> VS__INTRO_DIGIMON_NAMES;
     extern dtl::array<int8_t, 5> VS__SELECTED_P1;
@@ -52,7 +53,8 @@ extern "C"
     void VS_removeAllFinisherAuras();
     void VS_removeAllPoisonEffects();
     void VS_removeAllFlatBullets();
-    void VS__cancelActiveEffect(DigimonEntity* entity, FighterData* fighter);
+    int32_t VS_startEFE(int32_t slot);
+    void VS_cancelActiveEffect(DigimonEntity* entity, FighterData* fighter);
     void VS_removeEFEEngine();
     void VS__resetDumbCooldownTimers(FighterData* fighter);
     void VS__tickDigimonAttackSelf(DigimonEntity* self, DigimonEntity* other, FighterData* fighter);

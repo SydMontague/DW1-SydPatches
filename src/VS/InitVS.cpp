@@ -204,7 +204,7 @@ namespace
             auto* fighter = &COMBAT_DATA_PTR->fighter[i];
             auto* entity =
                 reinterpret_cast<DigimonEntity*>(ENTITY_TABLE.getEntityById(COMBAT_DATA_PTR->player.entityIds[i]));
-            VS__cancelActiveEffect(entity, fighter);
+            VS_cancelActiveEffect(entity, fighter);
         }
         VS_removeEFEEngine();
     }
