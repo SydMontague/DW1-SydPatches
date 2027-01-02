@@ -1,8 +1,6 @@
 #include "Control.hpp"
 #include "Loading.hpp"
 
-extern Entity* EFE_ROOT_SOURCE;
-extern Entity* EFE_ROOT_TARGET;
 extern int16_t EFE_SUBEFFECT_SPAWNED;
 
 extern "C"

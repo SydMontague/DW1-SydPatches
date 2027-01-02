@@ -25,6 +25,12 @@
   .fill 0x800653ac-.
 .endarea
 
+.org 0x800658b4
+.area 0x80065da8-., 0
+  .importobj "compiled/STDCombatMoveExecution.lib"
+  .notice "STD move execution space left: " + (0x80065da8-.) + " bytes"
+.endarea
+
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x8006d168
 .area 0x800798ec-., 0
@@ -124,6 +130,14 @@
   jal STD_isMoveUsable
 .org 0x80066ad0
   jal STD_isMoveUsable
+
+; STD_executeMove
+.org 0x80061e28
+  jal STD_executeMove
+.org 0x80061ed8
+  jal STD_executeMove
+.org 0x80065720
+  jal STD_executeMove
 
 ; STD_calculateHitChance
 .org 0x80064978
@@ -394,10 +408,6 @@
 ; STD_removeEFEEngine
 .org 0x80060a84
   jal STD_removeEFEEngine
-
-; STD_startEFE
-.org 0x80065c34
-  jal STD_startEFE
 
 ; STD_stopEFESubEffect
 .org 0x80065dd4

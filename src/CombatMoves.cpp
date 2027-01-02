@@ -41,20 +41,6 @@ namespace
         if (brain >= 700) return 95;
         return 100;
     }
-
-    int32_t getMoveCost(const DigimonEntity* entity, const Move& move)
-    {
-        int32_t cost = move.mpCost * 3;
-        if constexpr (!IS_VS) {
-            // Battle and Tournament charge enemies the full MP cost when the move starts.
-            if (entity != ENTITY_TABLE.partner) return cost;
-            const auto& condition = PARTNER_PARA.condition;
-            if (condition.isInjured || condition.isSick) cost += cost / 2;
-        }
-
-        // Vanilla checked a rounded-down discount before the surcharge. Round down the final charge as execution does.
-        return cost * getCostPercent(entity->stats.brain) / 100;
-    }
 } // namespace
 
 extern "C"
@@ -90,9 +76,21 @@ extern "C"
 
         const auto* move = getMove(moveId);
         if (move->range == Range::SELF && fighter->buffsRemaining == 0) return false;
-        constexpr int REQUIRES_TARGET = 1;
         if (fighter->targetId == 0xFF && (move->unk3 & REQUIRES_TARGET)) return false;
 
-        return entity->stats.currentMP >= getMoveCost(entity, *move);
+        return entity->stats.currentMP >= COMBAT_ENTRY(getMoveCost)(entity, *move);
+    }
+
+    [[gnu::optimize("Os")]]
+    int32_t COMBAT_ENTRY(getMoveCost)(const DigimonEntity* entity, const Move& move)
+    {
+        int32_t cost = move.mpCost * 3;
+        if (!IS_VS && entity == ENTITY_TABLE.partner) {
+            const auto& condition = PARTNER_PARA.condition;
+            if (condition.isInjured || condition.isSick) cost += cost / 2;
+        }
+
+        // Unlike vanilla, apply the Brains discount to NPCs too. Round down only after the surcharge and discount.
+        return cost * getCostPercent(entity->stats.brain) / 100;
     }
 }

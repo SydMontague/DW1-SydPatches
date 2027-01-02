@@ -86,7 +86,10 @@
 .definelabel VS_DISCIPLINE, 0x80135278
 .definelabel VS__TIMER, 0x80135288
 .definelabel VS__DEFAULT_CAM_MIN_DISTANCE, 0x80135294
+.definelabel STD_CAMERA_STATE, 0x801350ec
+.definelabel STD_CAMERA_ATTACKER, 0x80135128
 .definelabel VS__CAMERA_STATE, 0x80135268
+.definelabel VS_CAMERA_ATTACKER, 0x80135298
 .definelabel VS__DAMAGE, 0x80135280
 .definelabel VS__IS_DRAW, 0x80134f40
 .definelabel VS__ACTIVE_FINISHER_AURA_ID, 0x80134f4c
@@ -402,6 +405,8 @@
 
 // BTL_REL
 .definelabel BTL_getAttackTech, 0x8005b6ec
+.definelabel BTL_cancelActiveEffect, 0x8005de70
+.definelabel BTL_isFighterDefeated, 0x800601ac
 .definelabel BTL_resetFighterAction, 0x8005eb0c
 .definelabel BTL_addPoisonStatusVisual, 0x8005eb28
 .definelabel BTL_addConfusionStatusVisual, 0x8005eb70
@@ -482,7 +487,9 @@
 .definelabel DoOA_getSequenceState, 0x80084810
 
 // STD_REL
+.definelabel STD_trySetAttackerCamera, 0x8005a55c
 .definelabel STD_getAttackTech, 0x800637e0
+.definelabel STD_cancelActiveEffect, 0x80065da8
 .definelabel STD_resetFighterAction, 0x80066854
 .definelabel STD_addPoisonStatusVisual, 0x80066870
 .definelabel STD_addConfusionStatusVisual, 0x800668b8
@@ -525,11 +532,10 @@
 .definelabel VS__removeHPMPBar, 0x80062570
 .definelabel VS__removeCommandBar, 0x800605c0
 .definelabel VS__removeVSTimer, 0x8005b430
-.definelabel VS__cancelActiveEffect, 0x8005d688
+.definelabel VS_cancelActiveEffect, 0x8005d688
 .definelabel VS__resetDumbCooldownTimers, 0x8005e238
 .definelabel VS__addFinisherBar, 0x800605d8
 .definelabel VS__canUseAOE, 0x8005d120
-.definelabel VS__castAttackEffect, 0x8005d280
 .definelabel VS__addFinisherValue, 0x8005d7e0
 .definelabel VS__removeWinLossWindow, 0x80063224
 .definelabel VS__startBattle, 0x80058148

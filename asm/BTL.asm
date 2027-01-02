@@ -31,6 +31,12 @@
   .fill 0x8005d608-.
 .endarea
 
+.org 0x8005d9fc
+.area 0x8005de70-., 0
+  .importobj "compiled/BTLCombatMoveExecution.lib"
+  .notice "BTL move execution space left: " + (0x8005de70-.) + " bytes"
+.endarea
+
 ; Shared combat sources are emitted only in this owning overlay.
 .org 0x80064a80
 .area 0x80072d60-., 0
@@ -131,6 +137,14 @@
   jal BTL_isMoveUsable
 .org 0x8005eed8
   jal BTL_isMoveUsable
+
+; BTL_executeMove
+.org 0x8005a260
+  jal BTL_executeMove
+.org 0x8005a310
+  jal BTL_executeMove
+.org 0x8005d95c
+  jal BTL_executeMove
 
 ; BTL_calculateHitChance
 .org 0x8005c92c
@@ -395,10 +409,6 @@
 ; BTL_removeEFEEngine
 .org 0x80059050
   jal BTL_removeEFEEngine
-
-; BTL_startEFE
-.org 0x8005ddc4
-  jal BTL_startEFE
 
 ; BTL_stopEFESubEffect
 .org 0x8005de9c

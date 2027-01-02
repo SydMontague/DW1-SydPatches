@@ -588,7 +588,7 @@ extern "C"
         int16_t currentHP;
         int16_t currentMP;
         int16_t unk1;
-        uint8_t unk2_1;
+        int8_t activeSubEffect;
         uint8_t isHit;
         int16_t vabId;
         uint8_t chargeMode;
@@ -1897,6 +1897,8 @@ extern "C"
     extern int32_t EFE_HIT_ENTITY_INDEX;
     extern int32_t EFE_TARGET_INDEX;
     extern int32_t EFE_SCRIPT_RESULT;
+    extern Entity* EFE_ROOT_SOURCE;
+    extern Entity* EFE_ROOT_TARGET;
     extern EFESubEffect* EFE_CURRENT_SUBEFFECT;
     extern EFEInstance* EFE_PARENT_INSTANCE;
     extern uint32_t* EFE_RETURN_STACK;

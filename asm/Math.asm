@@ -231,8 +231,6 @@
   jal random
 .org 0x80064d9c
   jal random
-.org 0x80065d68
-  jal random
 .org 0x800664b0
   jal random
 .org 0x800667e4
@@ -344,8 +342,6 @@
 .org 0x8005c7a4
   jal random
 .org 0x8005c8f0
-  jal random
-.org 0x8005d648
   jal random
 .org 0x8005de94
   jal random

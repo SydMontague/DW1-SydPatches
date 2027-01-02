@@ -401,7 +401,7 @@ namespace
                 if (!VS__canUseAOE(entity, data)) {
                     startAnimation(entity, data->queuedAnim);
                     data->flags.isAttacking = true;
-                    VS__castAttackEffect(entity, other, data);
+                    VS_executeMove(entity, other, data);
                     return false;
                 }
 
@@ -418,7 +418,7 @@ namespace
 
                 startAnimation(entity, data->queuedAnim);
                 data->flags.isAttacking = true;
-                VS__castAttackEffect(entity, other, data);
+                VS_executeMove(entity, other, data);
                 return false;
             }
 
